@@ -84,6 +84,7 @@ class WorkerTokenClient:
         *,
         api_key: str,
         base_url: str,
+        worker_name: str | None = None,
         timeout: float = 10.0,
     ) -> None:
         if not api_key:
@@ -94,13 +95,17 @@ class WorkerTokenClient:
         self._base_url = _require_secure_url(
             base_url.rstrip("/"), secure="https", insecure="http", what="base_url"
         )
+        self._worker_name = worker_name
         self._timeout = timeout
 
     def fetch(self) -> WorkerToken:
         """Fetch a fresh registration token plus ws_url / agent_name."""
+        body: dict[str, Any] = {}
+        if self._worker_name is not None:
+            body["worker_name"] = self._worker_name
         resp = httpx.post(
             f"{self._base_url}{_REGISTRATION_TOKEN_PATH}",
-            json={},
+            json=body,
             headers={"Authorization": f"Bearer {self._api_key}"},
             timeout=self._timeout,
         )
@@ -244,6 +249,7 @@ def run_worker(
     *,
     api_key: str | None = None,
     base_url: str | None = None,
+    worker_name: str | None = None,
     setup_fnc: Callable[..., Any] | None = None,
     **server_kwargs: Any,
 ) -> None:
@@ -253,6 +259,8 @@ def run_worker(
     engineer. ``api_key`` defaults to ``MISTRAL_API_KEY``; ``base_url`` to
     ``MISTRAL_AUDIO_BASE_URL`` and then to ``https://api.mistral.ai``. ``base_url``
     must be ``https`` (``http`` only for localhost) since it carries the API key.
+    ``worker_name`` registers a named worker that sessions select with the same
+    ``worker_name``; without it the worker is the workspace's default custom worker.
     """
     cli = importlib.import_module("livekit.agents").cli
 
@@ -266,7 +274,9 @@ def run_worker(
         or os.environ.get("MISTRAL_AUDIO_BASE_URL", "")
         or "https://api.mistral.ai"
     )
-    client = WorkerTokenClient(api_key=resolved_api_key, base_url=base_url)
+    client = WorkerTokenClient(
+        api_key=resolved_api_key, base_url=base_url, worker_name=worker_name
+    )
 
     # Initial fetch resolves ws_url + agent_name (stable); token is re-fetched
     # per connect via the provider so a short TTL never blocks reconnection.

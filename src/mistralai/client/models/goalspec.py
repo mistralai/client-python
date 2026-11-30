@@ -23,6 +23,7 @@ class GoalSpecTypedDict(TypedDict):
     max: NotRequired[Nullable[float]]
     values: NotRequired[Nullable[List[Any]]]
     metric: NotRequired[Nullable[str]]
+    min_coverage: NotRequired[Nullable[float]]
 
 
 class GoalSpec(BaseModel):
@@ -38,13 +39,19 @@ class GoalSpec(BaseModel):
 
     metric: OptionalNullable[str] = UNSET
 
+    min_coverage: OptionalNullable[float] = UNSET
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["operator", "value", "min", "max", "values", "metric"])
-        nullable_fields = set(["operator", "value", "min", "max", "values", "metric"])
+        optional_fields = set(
+            ["operator", "value", "min", "max", "values", "metric", "min_coverage"]
+        )
+        nullable_fields = set(
+            ["operator", "value", "min", "max", "values", "metric", "min_coverage"]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

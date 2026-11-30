@@ -172,3 +172,18 @@ an `audio` callback and, after `await session.connect()`, call `session.send_aud
 Custom worker authentication is retained at
 `mistralai.extra.voice_agents.worker`; install `livekit-agents` explicitly when
 using that worker helper. It is not required for the client runtime.
+
+## Custom workers
+
+`run_worker()` registers your own LiveKit worker with only a Mistral API key.
+Sessions reach it through `worker_name`, which must match on both sides. Custom
+workers must be enabled for the workspace.
+
+```python
+run_worker(entrypoint, worker_name="voicebot")              # the worker
+await client.audio.sessions.init(worker_name="voicebot")   # a session it runs
+```
+
+Leave `worker_name` out of `run_worker()` to register the workspace's default
+custom worker, which `init(worker_name="")` selects. Without `worker_name`,
+`init()` uses the managed worker.

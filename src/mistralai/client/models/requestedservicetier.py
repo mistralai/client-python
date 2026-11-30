@@ -6,5 +6,7 @@ from typing import Literal
 
 RequestedServiceTier = Literal[
     "auto",
+    "priority",
+    "fast",
     "standard_only",
 ]

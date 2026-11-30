@@ -3,6 +3,9 @@
 from __future__ import annotations
 from mistralai.client.types import (
     BaseModel,
+    Nullable,
+    OptionalNullable,
+    UNSET,
     UNSET_SENTINEL,
     current_exclude_none,
     serialize_with_info,
@@ -13,12 +16,15 @@ import pydantic
 from pydantic import model_serializer
 from pydantic.functional_validators import AfterValidator
 from typing import Literal, Optional
-from typing_extensions import Annotated, TypedDict
+from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class UnsupportedStatisticsTypedDict(TypedDict):
     count: int
     type: Literal["unsupported"]
+    expected_count: NotRequired[Nullable[int]]
+    task_error_count: NotRequired[Nullable[int]]
+    scorer_error_count: NotRequired[Nullable[int]]
 
 
 class UnsupportedStatistics(BaseModel):
@@ -32,12 +38,23 @@ class UnsupportedStatistics(BaseModel):
         pydantic.Field(alias="type"),
     ] = "unsupported"
 
+    expected_count: OptionalNullable[int] = UNSET
+
+    task_error_count: OptionalNullable[int] = UNSET
+
+    scorer_error_count: OptionalNullable[int] = UNSET
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["type"])
+        optional_fields = set(
+            ["type", "expected_count", "task_error_count", "scorer_error_count"]
+        )
+        nullable_fields = set(
+            ["expected_count", "task_error_count", "scorer_error_count"]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -48,9 +65,17 @@ class UnsupportedStatistics(BaseModel):
             if k not in serialized and n not in serialized and skip_filtered:
                 continue
             val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
 
             if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
                     m[k] = val
 
         return m

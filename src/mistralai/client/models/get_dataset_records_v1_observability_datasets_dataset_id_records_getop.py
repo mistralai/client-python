@@ -3,6 +3,9 @@
 from __future__ import annotations
 from mistralai.client.types import (
     BaseModel,
+    Nullable,
+    OptionalNullable,
+    UNSET,
     UNSET_SENTINEL,
     current_exclude_none,
     serialize_with_info,
@@ -19,6 +22,10 @@ class GetDatasetRecordsV1ObservabilityDatasetsDatasetIDRecordsGetRequestTypedDic
 ):
     dataset_id: str
     r"""Dataset UUID or workspace-scoped slug. UUID-shaped values are always interpreted as dataset IDs."""
+    split: NotRequired[Nullable[str]]
+    r"""Only the records of this split: those whose label at `split_path` equals it, as text."""
+    split_path: NotRequired[str]
+    r"""Where the split label is read in each record: `payload` or `properties`, then the nested keys, separated by dots. Only used with `split`."""
     page_size: NotRequired[int]
     page: NotRequired[int]
 
@@ -28,6 +35,18 @@ class GetDatasetRecordsV1ObservabilityDatasetsDatasetIDRecordsGetRequest(BaseMod
         str, FieldMetadata(path=PathParamMetadata(style="simple", explode=False))
     ]
     r"""Dataset UUID or workspace-scoped slug. UUID-shaped values are always interpreted as dataset IDs."""
+
+    split: Annotated[
+        OptionalNullable[str],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
+    ] = UNSET
+    r"""Only the records of this split: those whose label at `split_path` equals it, as text."""
+
+    split_path: Annotated[
+        Optional[str],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
+    ] = "properties.split"
+    r"""Where the split label is read in each record: `payload` or `properties`, then the nested keys, separated by dots. Only used with `split`."""
 
     page_size: Annotated[
         Optional[int],
@@ -44,7 +63,8 @@ class GetDatasetRecordsV1ObservabilityDatasetsDatasetIDRecordsGetRequest(BaseMod
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["page_size", "page"])
+        optional_fields = set(["split", "split_path", "page_size", "page"])
+        nullable_fields = set(["split"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -55,9 +75,17 @@ class GetDatasetRecordsV1ObservabilityDatasetsDatasetIDRecordsGetRequest(BaseMod
             if k not in serialized and n not in serialized and skip_filtered:
                 continue
             val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
 
             if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
                     m[k] = val
 
         return m

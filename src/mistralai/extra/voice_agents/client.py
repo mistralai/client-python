@@ -44,6 +44,7 @@ async def init(
     welcome_message: OptionalNullable[str] = UNSET,
     agent_id: OptionalNullable[str] = UNSET,
     agent_version: OptionalNullable[int] = UNSET,
+    worker_name: Optional[str] = None,
     audio_interface: Optional[AudioInterface] = None,
     retries: OptionalNullable[utils.RetryConfig] = UNSET,
     server_url: Optional[str] = None,
@@ -62,6 +63,10 @@ async def init(
     A decorated FunctionHandler in tools submits its declaration and also
     registers its handler, without needing a separate function_handlers entry.
     connect() checks the handlers against the session's function tools.
+
+    worker_name routes the session to a custom worker: "" for the workspace's
+    default one, or the name it registered with in run_worker(). None keeps the
+    managed worker.
     """
     declared_handlers: list[FunctionHandler] = []
     if isinstance(tools, Unset):
@@ -121,10 +126,12 @@ async def init(
     async def delete_remote_session(session_id: str) -> None:
         await sessions.close_async(session_id=session_id, **options)
 
+    # Sent only when given: omitting it is how a session asks for the managed worker.
+    routing: dict[str, Any] = {} if worker_name is None else {"worker_name": worker_name}
     response = await sessions.create_async(
         llm=llm, tts=tts, stt=stt, turn=turn, instructions=instructions,
         tools=cast(Any, declarations), welcome_message=welcome_message,
-        agent_id=agent_id, agent_version=agent_version, **options,
+        agent_id=agent_id, agent_version=agent_version, **options, **routing,
     )
     return VoiceAgentSession(
         response, delete_remote_session=delete_remote_session,

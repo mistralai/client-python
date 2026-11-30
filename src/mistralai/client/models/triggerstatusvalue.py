@@ -11,6 +11,7 @@ TriggerStatusValue = Union[
         "SUBMISSION_FAILED",
         "TRIGGERED",
         "TRIGGER_FAILED",
+        "SKIPPED",
     ],
     UnrecognizedStr,
 ]

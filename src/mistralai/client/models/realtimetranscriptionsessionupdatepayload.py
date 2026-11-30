@@ -28,7 +28,7 @@ class RealtimeTranscriptionSessionUpdatePayloadTypedDict(TypedDict):
     context_bias: NotRequired[Nullable[List[str]]]
     r"""Anticipated phrases or terms to bias transcription towards. Replaces the current list. Can be updated after audio starts: takes effect after the next input_audio.flush, or from the next utterance if no audio was sent since the last flush."""
     language: NotRequired[Nullable[str]]
-    r"""ISO-639-1 code of the input audio language. Set before audio starts."""
+    r"""BCP 47 language tag of the input audio (e.g. 'fr'). Set before audio starts."""
     speaker_references: NotRequired[Nullable[Dict[str, str]]]
     r"""Reference audio for known speakers, keyed by speaker name. Predicted speakers are matched against these references. Requires diarize. Set before sending audio."""
     turn_detection: NotRequired[Nullable[TurnDetectionConfigTypedDict]]
@@ -49,7 +49,7 @@ class RealtimeTranscriptionSessionUpdatePayload(BaseModel):
     r"""Anticipated phrases or terms to bias transcription towards. Replaces the current list. Can be updated after audio starts: takes effect after the next input_audio.flush, or from the next utterance if no audio was sent since the last flush."""
 
     language: OptionalNullable[str] = UNSET
-    r"""ISO-639-1 code of the input audio language. Set before audio starts."""
+    r"""BCP 47 language tag of the input audio (e.g. 'fr'). Set before audio starts."""
 
     speaker_references: OptionalNullable[Dict[str, str]] = UNSET
     r"""Reference audio for known speakers, keyed by speaker name. Predicted speakers are matched against these references. Requires diarize. Set before sending audio."""

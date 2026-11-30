@@ -38,6 +38,7 @@ class OptimizationDetailTypedDict(TypedDict):
     workflow_execution_id: NotRequired[Nullable[str]]
     workflow_run_id: NotRequired[Nullable[str]]
     objective_spec: NotRequired[Nullable[Dict[str, Any]]]
+    config: NotRequired[Nullable[Dict[str, Any]]]
     outcome: NotRequired[Nullable[Dict[str, Any]]]
     evaluation: NotRequired[Nullable[OptimizationReferenceTypedDict]]
     project: NotRequired[Nullable[OptimizationReferenceTypedDict]]
@@ -80,6 +81,8 @@ class OptimizationDetail(BaseModel):
 
     objective_spec: OptionalNullable[Dict[str, Any]] = UNSET
 
+    config: OptionalNullable[Dict[str, Any]] = UNSET
+
     outcome: OptionalNullable[Dict[str, Any]] = UNSET
 
     evaluation: OptionalNullable[OptimizationReference] = UNSET
@@ -101,6 +104,7 @@ class OptimizationDetail(BaseModel):
                 "workflow_execution_id",
                 "workflow_run_id",
                 "objective_spec",
+                "config",
                 "outcome",
                 "evaluation",
                 "project",
@@ -115,6 +119,7 @@ class OptimizationDetail(BaseModel):
                 "workflow_execution_id",
                 "workflow_run_id",
                 "objective_spec",
+                "config",
                 "outcome",
                 "evaluation",
                 "project",

@@ -3,52 +3,16 @@
 
 ## Supported Types
 
-### `models.ResponsesCreatedEvent`
-
-```python
-value: models.ResponsesCreatedEvent = /* values here */
-```
-
-### `models.ResponsesInProgressEvent`
-
-```python
-value: models.ResponsesInProgressEvent = /* values here */
-```
-
-### `models.ResponsesCompletedEvent`
-
-```python
-value: models.ResponsesCompletedEvent = /* values here */
-```
-
-### `models.ResponsesIncompleteEvent`
-
-```python
-value: models.ResponsesIncompleteEvent = /* values here */
-```
-
-### `models.ResponsesFailedEvent`
-
-```python
-value: models.ResponsesFailedEvent = /* values here */
-```
-
 ### `models.ResponsesErrorEvent`
 
 ```python
 value: models.ResponsesErrorEvent = /* values here */
 ```
 
-### `models.ResponsesOutputItemAddedEvent`
+### `models.ResponsesCompletedEvent`
 
 ```python
-value: models.ResponsesOutputItemAddedEvent = /* values here */
-```
-
-### `models.ResponsesOutputItemDoneEvent`
-
-```python
-value: models.ResponsesOutputItemDoneEvent = /* values here */
+value: models.ResponsesCompletedEvent = /* values here */
 ```
 
 ### `models.ResponsesContentPartAddedEvent`
@@ -61,6 +25,54 @@ value: models.ResponsesContentPartAddedEvent = /* values here */
 
 ```python
 value: models.ResponsesContentPartDoneEvent = /* values here */
+```
+
+### `models.ResponsesCreatedEvent`
+
+```python
+value: models.ResponsesCreatedEvent = /* values here */
+```
+
+### `models.ResponsesFailedEvent`
+
+```python
+value: models.ResponsesFailedEvent = /* values here */
+```
+
+### `models.ResponsesFunctionCallArgumentsDeltaEvent`
+
+```python
+value: models.ResponsesFunctionCallArgumentsDeltaEvent = /* values here */
+```
+
+### `models.ResponsesFunctionCallArgumentsDoneEvent`
+
+```python
+value: models.ResponsesFunctionCallArgumentsDoneEvent = /* values here */
+```
+
+### `models.ResponsesInProgressEvent`
+
+```python
+value: models.ResponsesInProgressEvent = /* values here */
+```
+
+### `models.ResponsesIncompleteEvent`
+
+```python
+value: models.ResponsesIncompleteEvent = /* values here */
+```
+
+### `models.ResponsesOutputItemAddedEvent`
+
+```python
+value: models.ResponsesOutputItemAddedEvent = /* values here */
+```
+
+### `models.ResponsesOutputItemDoneEvent`
+
+```python
+value: models.ResponsesOutputItemDoneEvent = /* values here */
 ```
 
 ### `models.ResponsesTextDeltaEvent`
@@ -85,17 +97,5 @@ value: models.ResponsesReasoningTextDeltaEvent = /* values here */
 
 ```python
 value: models.ResponsesReasoningTextDoneEvent = /* values here */
-```
-
-### `models.ResponsesFunctionCallArgumentsDeltaEvent`
-
-```python
-value: models.ResponsesFunctionCallArgumentsDeltaEvent = /* values here */
-```
-
-### `models.ResponsesFunctionCallArgumentsDoneEvent`
-
-```python
-value: models.ResponsesFunctionCallArgumentsDoneEvent = /* values here */
 ```
 

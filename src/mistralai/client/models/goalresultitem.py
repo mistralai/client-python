@@ -35,6 +35,8 @@ class GoalResultItemTypedDict(TypedDict):
     target_min: NotRequired[Nullable[float]]
     target_max: NotRequired[Nullable[float]]
     direction: NotRequired[Nullable[GoalResultItemDirection]]
+    coverage: NotRequired[Nullable[float]]
+    min_coverage: NotRequired[Nullable[float]]
 
 
 class GoalResultItem(BaseModel):
@@ -54,13 +56,35 @@ class GoalResultItem(BaseModel):
 
     direction: OptionalNullable[GoalResultItemDirection] = UNSET
 
+    coverage: OptionalNullable[float] = UNSET
+
+    min_coverage: OptionalNullable[float] = UNSET
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["target", "target_min", "target_max", "direction"])
-        nullable_fields = set(["target", "target_min", "target_max", "direction"])
+        optional_fields = set(
+            [
+                "target",
+                "target_min",
+                "target_max",
+                "direction",
+                "coverage",
+                "min_coverage",
+            ]
+        )
+        nullable_fields = set(
+            [
+                "target",
+                "target_min",
+                "target_max",
+                "direction",
+                "coverage",
+                "min_coverage",
+            ]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

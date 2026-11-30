@@ -57,6 +57,17 @@ class TestWorkerTokenClient:
         assert call.kwargs["headers"] == {"Authorization": f"Bearer {API_KEY}"}
         assert call.kwargs["json"] == {}
 
+    @pytest.mark.parametrize("worker_name", ["bot", ""])
+    def test_fetch_includes_worker_name(self, worker_name):
+        payload = {"ws_url": "wss://x", "agent_name": "ws-123_bot", "token": "t"}
+        mock_post = MagicMock(return_value=_fake_response(payload))
+        with patch.object(httpx, "post", mock_post):
+            client = WorkerTokenClient(
+                api_key=API_KEY, base_url=BASE_URL, worker_name=worker_name
+            )
+            client.fetch_token()
+        assert mock_post.call_args.kwargs["json"] == {"worker_name": worker_name}
+
     def test_requires_api_key_and_base_url(self):
         with pytest.raises(ValueError):
             WorkerTokenClient(api_key="", base_url=BASE_URL)

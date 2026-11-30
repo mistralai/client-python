@@ -30,4 +30,6 @@ async def entrypoint(ctx: JobContext) -> None:
 
 
 if __name__ == "__main__":
-    run_worker(entrypoint)
+    # Sessions created with `client.audio.sessions.init(worker_name="voicebot")`
+    # run here. Leave it out to register the workspace's default custom worker.
+    run_worker(entrypoint, worker_name="voicebot")

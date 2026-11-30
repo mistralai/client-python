@@ -29,6 +29,9 @@ class CategoricalStatisticsTypedDict(TypedDict):
     values: NotRequired[Nullable[List[ScalarStatisticValueTypedDict]]]
     excluded_count: NotRequired[int]
     confusion_matrix: NotRequired[Nullable[ConfusionMatrixTypedDict]]
+    expected_count: NotRequired[Nullable[int]]
+    task_error_count: NotRequired[Nullable[int]]
+    scorer_error_count: NotRequired[Nullable[int]]
 
 
 class CategoricalStatistics(BaseModel):
@@ -52,13 +55,37 @@ class CategoricalStatistics(BaseModel):
 
     confusion_matrix: OptionalNullable[ConfusionMatrix] = UNSET
 
+    expected_count: OptionalNullable[int] = UNSET
+
+    task_error_count: OptionalNullable[int] = UNSET
+
+    scorer_error_count: OptionalNullable[int] = UNSET
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["type", "values", "excluded_count", "confusion_matrix"])
-        nullable_fields = set(["values", "confusion_matrix"])
+        optional_fields = set(
+            [
+                "type",
+                "values",
+                "excluded_count",
+                "confusion_matrix",
+                "expected_count",
+                "task_error_count",
+                "scorer_error_count",
+            ]
+        )
+        nullable_fields = set(
+            [
+                "values",
+                "confusion_matrix",
+                "expected_count",
+                "task_error_count",
+                "scorer_error_count",
+            ]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

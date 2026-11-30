@@ -27,6 +27,7 @@ class ModelCapabilitiesTypedDict(TypedDict):
     ocr: NotRequired[bool]
     classification: NotRequired[bool]
     moderation: NotRequired[bool]
+    embedding: NotRequired[bool]
     audio: NotRequired[bool]
     audio_transcription: NotRequired[bool]
     audio_transcription_realtime: NotRequired[bool]
@@ -57,6 +58,8 @@ class ModelCapabilities(BaseModel):
 
     moderation: Optional[bool] = False
 
+    embedding: Optional[bool] = False
+
     audio: Optional[bool] = False
 
     audio_transcription: Optional[bool] = False
@@ -83,6 +86,7 @@ class ModelCapabilities(BaseModel):
                 "ocr",
                 "classification",
                 "moderation",
+                "embedding",
                 "audio",
                 "audio_transcription",
                 "audio_transcription_realtime",
