@@ -74,6 +74,8 @@ class AudioSessionCreateRequestTypedDict(TypedDict):
     welcome_message: NotRequired[Nullable[str]]
     agent_id: NotRequired[Nullable[str]]
     agent_version: NotRequired[Nullable[int]]
+    worker_name: NotRequired[Nullable[str]]
+    r"""Custom worker to dispatch to: omit it for the managed worker, send an empty string for the workspace's default custom worker, or the name a worker registered with. Custom workers must be enabled for the workspace."""
 
 
 class AudioSessionCreateRequest(BaseModel):
@@ -95,6 +97,9 @@ class AudioSessionCreateRequest(BaseModel):
 
     agent_version: OptionalNullable[int] = UNSET
 
+    worker_name: OptionalNullable[str] = UNSET
+    r"""Custom worker to dispatch to: omit it for the managed worker, send an empty string for the workspace's default custom worker, or the name a worker registered with. Custom workers must be enabled for the workspace."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -111,10 +116,18 @@ class AudioSessionCreateRequest(BaseModel):
                 "welcome_message",
                 "agent_id",
                 "agent_version",
+                "worker_name",
             ]
         )
         nullable_fields = set(
-            ["instructions", "tools", "welcome_message", "agent_id", "agent_version"]
+            [
+                "instructions",
+                "tools",
+                "welcome_message",
+                "agent_id",
+                "agent_version",
+                "worker_name",
+            ]
         )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()

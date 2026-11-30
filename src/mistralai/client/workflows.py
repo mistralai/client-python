@@ -88,7 +88,9 @@ class Workflows(BaseSDK):
             http_headers: Additional headers to set or replace on requests.
 
         Returns:
-            The workflow result directly
+            The workflow's stored result, as returned by the API. A workflow that returns a
+            Pydantic model comes back as that model's fields; any other return value comes back
+            wrapped as ``{"result": value}``; a workflow that returns None comes back as None.
 
         Raises:
             TimeoutError: If max_attempts is reached and workflow is still running
@@ -205,7 +207,9 @@ class Workflows(BaseSDK):
             http_headers: Additional headers to set or replace on requests.
 
         Returns:
-            The workflow result directly
+            The workflow's stored result, as returned by the API. A workflow that returns a
+            Pydantic model comes back as that model's fields; any other return value comes back
+            wrapped as ``{"result": value}``; a workflow that returns None comes back as None.
 
         Raises:
             TimeoutError: If max_attempts is reached and workflow is still running

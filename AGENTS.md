@@ -45,13 +45,18 @@ files also list it); `sdkhooks.py`, `types.py` and `__init__.py` carry the heade
 This directory is the source of truth; the public `mistralai/client-python` repository is a copy of it. Releasing
 runs in the Buildkite pipeline `eng-sdk-codegen` in the dashboard monorepo, not in GitHub Actions:
 
-1. Regenerate: a cron every Friday at 06:17 UTC, or a manual build with `Action = regenerate`, runs Speakeasy on
-   `openapi/specs/v2/` and opens the rolling dashboard pull request from `sdk/regen-client-python`. Review and merge it.
+1. Regenerate: a weekly cron (its day and time are in the pipeline's
+   [Buildkite schedule](https://buildkite.com/mistralai/eng-sdk-codegen/settings/schedules)), or a manual build with
+   `Action = regenerate`, runs Speakeasy on `openapi/specs/v2/` and opens the rolling dashboard pull request from
+   `sdk/regen-client-python`. Review and merge it.
 2. Publish: a person starts a build with `Action = publish`, from the Buildkite UI or through the Buildkite API or
    MCP with `action=publish`, `dry_run=false`, `clients=python` as build meta-data. It copies this directory into a
    pull request on the `sdk-sync` branch of `mistralai/client-python`. Publishing never regenerates, so merge step 1
    first.
-3. Merging that public pull request is the release: it publishes to PyPI.
+3. Merging that public pull request is the release. Its `Publish MISTRALAI-SDK` workflow waits for an approval from
+   `@mistralai/engineering-sdk` on the `publish` environment (Actions run, **Review deployments**), then uploads to PyPI.
+   Its GitHub release step currently fails on the org IP allow list, so the `vX.Y.Z` release is created by hand; the
+   skill below has the command.
 
 The full procedure, its options and its safety checks are in the dashboard skill
 `openapi/.agents/skills/deploy-public-sdk/SKILL.md`.

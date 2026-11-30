@@ -17,6 +17,7 @@ that we don't want to expose in the API.
 | `ocr`                          | *Optional[bool]*               | :heavy_minus_sign:             | N/A                            |
 | `classification`               | *Optional[bool]*               | :heavy_minus_sign:             | N/A                            |
 | `moderation`                   | *Optional[bool]*               | :heavy_minus_sign:             | N/A                            |
+| `embedding`                    | *Optional[bool]*               | :heavy_minus_sign:             | N/A                            |
 | `audio`                        | *Optional[bool]*               | :heavy_minus_sign:             | N/A                            |
 | `audio_transcription`          | *Optional[bool]*               | :heavy_minus_sign:             | N/A                            |
 | `audio_transcription_realtime` | *Optional[bool]*               | :heavy_minus_sign:             | N/A                            |

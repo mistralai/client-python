@@ -1,6 +1,7 @@
 # MissingGoalItem
 
-A run evaluator goal on a metric the scorer did not return: it fails, with no number to show.
+A goal that fails with no number to show: a run evaluator goal on a metric the scorer did not return,
+or a goal whose statistic has no value and whose coverage is below its ``min_coverage``.
 
 Kept out of ``results`` so ``GoalResultItem.actual`` stays a number for clients that require one.
 

@@ -37,6 +37,7 @@ class OptimizationTypedDict(TypedDict):
     workflow_execution_id: NotRequired[Nullable[str]]
     workflow_run_id: NotRequired[Nullable[str]]
     objective_spec: NotRequired[Nullable[Dict[str, Any]]]
+    config: NotRequired[Nullable[Dict[str, Any]]]
     outcome: NotRequired[Nullable[Dict[str, Any]]]
 
 
@@ -77,6 +78,8 @@ class Optimization(BaseModel):
 
     objective_spec: OptionalNullable[Dict[str, Any]] = UNSET
 
+    config: OptionalNullable[Dict[str, Any]] = UNSET
+
     outcome: OptionalNullable[Dict[str, Any]] = UNSET
 
     @model_serializer(mode="wrap")
@@ -94,6 +97,7 @@ class Optimization(BaseModel):
                 "workflow_execution_id",
                 "workflow_run_id",
                 "objective_spec",
+                "config",
                 "outcome",
             ]
         )
@@ -106,6 +110,7 @@ class Optimization(BaseModel):
                 "workflow_execution_id",
                 "workflow_run_id",
                 "objective_spec",
+                "config",
                 "outcome",
             ]
         )

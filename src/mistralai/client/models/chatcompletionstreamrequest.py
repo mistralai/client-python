@@ -142,7 +142,7 @@ class ChatCompletionStreamRequestTypedDict(TypedDict):
     guardrails: NotRequired[Nullable[List[GuardrailConfigTypedDict]]]
     prompt_cache_key: NotRequired[Nullable[str]]
     service_tier: NotRequired[Nullable[RequestedServiceTier]]
-    r"""Determines whether to serve the request using priority or standard capacity."""
+    r"""Use auto to request priority capacity with standard fallback. Use priority or fast to require priority capacity. No entitlement returns 403, exhausted priority limits return 429, and unavailable priority service returns 503. Priority requires an enabled model and an available allocation. Use standard_only to request standard capacity. An omitted field selects standard capacity, unless the customer is configured to default to auto."""
     safe_prompt: NotRequired[bool]
     r"""Whether to inject a safety prompt before all conversations."""
 
@@ -221,7 +221,7 @@ class ChatCompletionStreamRequest(BaseModel):
     prompt_cache_key: OptionalNullable[str] = UNSET
 
     service_tier: OptionalNullable[RequestedServiceTier] = UNSET
-    r"""Determines whether to serve the request using priority or standard capacity."""
+    r"""Use auto to request priority capacity with standard fallback. Use priority or fast to require priority capacity. No entitlement returns 403, exhausted priority limits return 429, and unavailable priority service returns 503. Priority requires an enabled model and an available allocation. Use standard_only to request standard capacity. An omitted field selects standard capacity, unless the customer is configured to default to auto."""
 
     safe_prompt: Optional[bool] = None
     r"""Whether to inject a safety prompt before all conversations."""

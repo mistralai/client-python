@@ -29,6 +29,10 @@ class NumericStatisticsTypedDict(TypedDict):
     max: NotRequired[Nullable[float]]
     std: NotRequired[Nullable[float]]
     count: NotRequired[int]
+    expected_count: NotRequired[Nullable[int]]
+    task_error_count: NotRequired[Nullable[int]]
+    scorer_error_count: NotRequired[Nullable[int]]
+    std_error: NotRequired[Nullable[float]]
 
 
 class NumericStatistics(BaseModel):
@@ -53,15 +57,48 @@ class NumericStatistics(BaseModel):
 
     count: Optional[int] = 0
 
+    expected_count: OptionalNullable[int] = UNSET
+
+    task_error_count: OptionalNullable[int] = UNSET
+
+    scorer_error_count: OptionalNullable[int] = UNSET
+
+    std_error: OptionalNullable[float] = UNSET
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
         optional_fields = set(
-            ["type", "values", "sample_count", "avg", "min", "max", "std", "count"]
+            [
+                "type",
+                "values",
+                "sample_count",
+                "avg",
+                "min",
+                "max",
+                "std",
+                "count",
+                "expected_count",
+                "task_error_count",
+                "scorer_error_count",
+                "std_error",
+            ]
         )
-        nullable_fields = set(["values", "avg", "min", "max", "std"])
+        nullable_fields = set(
+            [
+                "values",
+                "avg",
+                "min",
+                "max",
+                "std",
+                "expected_count",
+                "task_error_count",
+                "scorer_error_count",
+                "std_error",
+            ]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

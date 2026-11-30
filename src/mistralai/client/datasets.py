@@ -1046,6 +1046,8 @@ class Datasets(BaseSDK):
         self,
         *,
         dataset_id: str,
+        split: OptionalNullable[str] = UNSET,
+        split_path: Optional[str] = "properties.split",
         page_size: Optional[int] = 50,
         page: Optional[int] = 1,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1056,6 +1058,8 @@ class Datasets(BaseSDK):
         r"""List existing records in the dataset
 
         :param dataset_id: Dataset UUID or workspace-scoped slug. UUID-shaped values are always interpreted as dataset IDs.
+        :param split: Only the records of this split: those whose label at `split_path` equals it, as text.
+        :param split_path: Where the split label is read in each record: `payload` or `properties`, then the nested keys, separated by dots. Only used with `split`.
         :param page_size:
         :param page:
         :param retries: Override the default retry configuration for this method
@@ -1079,6 +1083,8 @@ class Datasets(BaseSDK):
         request = (
             models.GetDatasetRecordsV1ObservabilityDatasetsDatasetIDRecordsGetRequest(
                 dataset_id=dataset_id,
+                split=split,
+                split_path=split_path,
                 page_size=page_size,
                 page=page,
             )
@@ -1149,6 +1155,8 @@ class Datasets(BaseSDK):
         self,
         *,
         dataset_id: str,
+        split: OptionalNullable[str] = UNSET,
+        split_path: Optional[str] = "properties.split",
         page_size: Optional[int] = 50,
         page: Optional[int] = 1,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1159,6 +1167,8 @@ class Datasets(BaseSDK):
         r"""List existing records in the dataset
 
         :param dataset_id: Dataset UUID or workspace-scoped slug. UUID-shaped values are always interpreted as dataset IDs.
+        :param split: Only the records of this split: those whose label at `split_path` equals it, as text.
+        :param split_path: Where the split label is read in each record: `payload` or `properties`, then the nested keys, separated by dots. Only used with `split`.
         :param page_size:
         :param page:
         :param retries: Override the default retry configuration for this method
@@ -1182,6 +1192,8 @@ class Datasets(BaseSDK):
         request = (
             models.GetDatasetRecordsV1ObservabilityDatasetsDatasetIDRecordsGetRequest(
                 dataset_id=dataset_id,
+                split=split,
+                split_path=split_path,
                 page_size=page_size,
                 page=page,
             )

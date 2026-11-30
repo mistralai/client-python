@@ -2083,3 +2083,30 @@ Based on:
 - [python v3.9.0] .
 ### Releases
 - [PyPI v3.9.0] https://pypi.org/project/mistralai/3.9.0 - .
+
+## 2026-11-30 14:42:00
+### API changes
+#### Schema changes
+
+- Added enum values `destination_already_exists` and `destination_not_found` across beta observability datasets, beta observability datasets records, beta observability evaluations, beta observability evaluations projects, beta observability evaluations runs, beta observability evaluations records, beta observability evaluations optimizations, beta observability evaluations scorers, beta observability logs, beta observability traces, beta observability spans (63 operations).
+- Added request fields `split_path` and `split` in `sdk.beta.observability.datasets.list_records()`.
+- Added response field `dataset_query` in `sdk.beta.observability.evaluations.runs.search()`, `sdk.beta.observability.evaluations.runs.search_all()`, `sdk.beta.observability.evaluations.runs.get()`, and `sdk.beta.observability.evaluations.optimizations.list_trials()`.
+- Added response fields `min_coverage`, `coverage`, `expected_count`, `scorer_error_count`, `task_error_count`, and `std_error` across beta observability evaluations runs, beta observability evaluations records, beta observability evaluations optimizations (8 operations).
+- Added response variant `pass_at` in `sdk.beta.observability.evaluations.runs.search()`, `sdk.beta.observability.evaluations.runs.search_all()`, `sdk.beta.observability.evaluations.runs.get()`, and `sdk.beta.observability.evaluations.optimizations.list_trials()`.
+- Added response field `config` in `sdk.beta.observability.evaluations.optimizations.list()` and `sdk.beta.observability.evaluations.optimizations.get()`.
+- Added enum values `connection_in_another_workspace` and `connector_in_another_workspace` in `sdk.beta.connectors.create()`, `sdk.beta.connectors.create_credentials()`, `sdk.beta.connectors.update_credentials()`, and `sdk.beta.connectors.update()`.
+- Added response enum value `rootly` across beta triggers, beta webhooks (6 operations).
+- Added response enum value `skipped` in `sdk.beta.triggers.list_events()`.
+- Added request enum value `rootly` in `sdk.beta.webhooks.create()`.
+- Added request field `worker_name` in `sdk.audio.sessions.create()`.
+- Added response field `embedding` in `sdk.models.list()` and `sdk.models.retrieve()`.
+- Added request enum values `fast` and `priority` in `sdk.chat.complete()`, `sdk.chat.stream()`, `sdk.agents.complete()`, and `sdk.agents.stream()`.
+
+### Changes
+Based on:
+- OpenAPI Doc
+- Speakeasy CLI 1.807.0 (2.956.1) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [python v3.10.0] .
+### Releases
+- [PyPI v3.10.0] https://pypi.org/project/mistralai/3.10.0 - .

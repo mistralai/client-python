@@ -44,6 +44,7 @@ class AudioSessions(BaseSDK):
         welcome_message: OptionalNullable[str] = UNSET,
         agent_id: OptionalNullable[str] = UNSET,
         agent_version: OptionalNullable[int] = UNSET,
+        worker_name: OptionalNullable[str] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -62,6 +63,7 @@ class AudioSessions(BaseSDK):
         :param welcome_message:
         :param agent_id:
         :param agent_version:
+        :param worker_name: Custom worker to dispatch to: omit it for the managed worker, send an empty string for the workspace's default custom worker, or the name a worker registered with. Custom workers must be enabled for the workspace.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -92,6 +94,7 @@ class AudioSessions(BaseSDK):
             welcome_message=welcome_message,
             agent_id=agent_id,
             agent_version=agent_version,
+            worker_name=worker_name,
         )
 
         req = self._build_request(
@@ -186,6 +189,7 @@ class AudioSessions(BaseSDK):
         welcome_message: OptionalNullable[str] = UNSET,
         agent_id: OptionalNullable[str] = UNSET,
         agent_version: OptionalNullable[int] = UNSET,
+        worker_name: OptionalNullable[str] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -204,6 +208,7 @@ class AudioSessions(BaseSDK):
         :param welcome_message:
         :param agent_id:
         :param agent_version:
+        :param worker_name: Custom worker to dispatch to: omit it for the managed worker, send an empty string for the workspace's default custom worker, or the name a worker registered with. Custom workers must be enabled for the workspace.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -234,6 +239,7 @@ class AudioSessions(BaseSDK):
             welcome_message=welcome_message,
             agent_id=agent_id,
             agent_version=agent_version,
+            worker_name=worker_name,
         )
 
         req = self._build_request_async(

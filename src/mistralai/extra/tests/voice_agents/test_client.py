@@ -217,6 +217,19 @@ async def test_agent_version_is_forwarded_without_lookup_or_replacement(init, re
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("worker_name", ["voicebot", ""])
+async def test_worker_name_is_forwarded_when_given(init, rest, worker_name):
+    await init(worker_name=worker_name)
+    assert rest.create_async.call_args.kwargs["worker_name"] == worker_name
+
+
+@pytest.mark.asyncio
+async def test_worker_name_is_omitted_for_the_managed_worker(init, rest):
+    await init()
+    assert "worker_name" not in rest.create_async.call_args.kwargs
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize(
     ("kwargs", "message"),
     [({"agent_version": 3}, "requires agent_id"), ({"agent_id": "agent", "agent_version": 0}, "positive")],

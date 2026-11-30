@@ -1068,6 +1068,8 @@ if TYPE_CHECKING:
     from .datasetimportresult import DatasetImportResult, DatasetImportResultTypedDict
     from .datasetimporttask import DatasetImportTask, DatasetImportTaskTypedDict
     from .datasetpreview import DatasetPreview, DatasetPreviewTypedDict
+    from .datasetquery import DatasetQuery, DatasetQueryTypedDict
+    from .datasetquerysplit import DatasetQuerySplit, DatasetQuerySplitTypedDict
     from .datasetrecord import DatasetRecord, DatasetRecordTypedDict
     from .datasetrecordsource import DatasetRecordSource
     from .delete_agent_v1_audio_agents_agent_id_deleteop import (
@@ -2560,6 +2562,13 @@ if TYPE_CHECKING:
     from .partialscheduledefinition import (
         PartialScheduleDefinition,
         PartialScheduleDefinitionTypedDict,
+    )
+    from .passstatisticspec import (
+        PassStatisticSpec,
+        PassStatisticSpecKind,
+        PassStatisticSpecTypedDict,
+        Threshold,
+        ThresholdTypedDict,
     )
     from .pause_schedule_v1_workflows_schedules_schedule_id_pause_postop import (
         PauseScheduleV1WorkflowsSchedulesScheduleIDPausePostRequest,
@@ -4968,6 +4977,10 @@ __all__ = [
     "DatasetImportTaskTypedDict",
     "DatasetPreview",
     "DatasetPreviewTypedDict",
+    "DatasetQuery",
+    "DatasetQuerySplit",
+    "DatasetQuerySplitTypedDict",
+    "DatasetQueryTypedDict",
     "DatasetRecord",
     "DatasetRecordSource",
     "DatasetRecordTypedDict",
@@ -6021,6 +6034,9 @@ __all__ = [
     "ParamsTypedDict",
     "PartialScheduleDefinition",
     "PartialScheduleDefinitionTypedDict",
+    "PassStatisticSpec",
+    "PassStatisticSpecKind",
+    "PassStatisticSpecTypedDict",
     "PauseScheduleV1WorkflowsSchedulesScheduleIDPausePostRequest",
     "PauseScheduleV1WorkflowsSchedulesScheduleIDPausePostRequestTypedDict",
     "Payload",
@@ -6797,6 +6813,8 @@ __all__ = [
     "ThinkChunkTypedDict",
     "Thinking",
     "ThinkingTypedDict",
+    "Threshold",
+    "ThresholdTypedDict",
     "TimeDimension",
     "TimeDimensionTypedDict",
     "TimeSeriesMetric",
@@ -8018,6 +8036,10 @@ _dynamic_imports: dict[str, str] = {
     "DatasetImportTaskTypedDict": ".datasetimporttask",
     "DatasetPreview": ".datasetpreview",
     "DatasetPreviewTypedDict": ".datasetpreview",
+    "DatasetQuery": ".datasetquery",
+    "DatasetQueryTypedDict": ".datasetquery",
+    "DatasetQuerySplit": ".datasetquerysplit",
+    "DatasetQuerySplitTypedDict": ".datasetquerysplit",
     "DatasetRecord": ".datasetrecord",
     "DatasetRecordTypedDict": ".datasetrecord",
     "DatasetRecordSource": ".datasetrecordsource",
@@ -9087,6 +9109,11 @@ _dynamic_imports: dict[str, str] = {
     "PaginationResponseTypedDict": ".paginationresponse",
     "PartialScheduleDefinition": ".partialscheduledefinition",
     "PartialScheduleDefinitionTypedDict": ".partialscheduledefinition",
+    "PassStatisticSpec": ".passstatisticspec",
+    "PassStatisticSpecKind": ".passstatisticspec",
+    "PassStatisticSpecTypedDict": ".passstatisticspec",
+    "Threshold": ".passstatisticspec",
+    "ThresholdTypedDict": ".passstatisticspec",
     "PauseScheduleV1WorkflowsSchedulesScheduleIDPausePostRequest": ".pause_schedule_v1_workflows_schedules_schedule_id_pause_postop",
     "PauseScheduleV1WorkflowsSchedulesScheduleIDPausePostRequestTypedDict": ".pause_schedule_v1_workflows_schedules_schedule_id_pause_postop",
     "Percentile": ".percentilestatisticspec",

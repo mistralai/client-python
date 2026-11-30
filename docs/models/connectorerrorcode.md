@@ -18,3 +18,5 @@ This is an open enum. Unrecognized values will not fail type checks.
 - `"credentials_rejected"`
 - `"server_unreachable"`
 - `"custom_connectors_disabled"`
+- `"connector_in_another_workspace"`
+- `"connection_in_another_workspace"`

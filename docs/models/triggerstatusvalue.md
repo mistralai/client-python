@@ -18,3 +18,4 @@ This is an open enum. Unrecognized values will not fail type checks.
 - `"SUBMISSION_FAILED"`
 - `"TRIGGERED"`
 - `"TRIGGER_FAILED"`
+- `"SKIPPED"`

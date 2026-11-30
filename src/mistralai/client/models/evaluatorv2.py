@@ -8,6 +8,7 @@ from .classificationstatisticspec import (
 from .displayspec import DisplaySpec, DisplaySpecTypedDict
 from .goalspec import GoalSpec, GoalSpecTypedDict
 from .metricdirectionspec import MetricDirectionSpec, MetricDirectionSpecTypedDict
+from .passstatisticspec import PassStatisticSpec, PassStatisticSpecTypedDict
 from .percentilestatisticspec import (
     PercentileStatisticSpec,
     PercentileStatisticSpecTypedDict,
@@ -41,6 +42,7 @@ StatisticTypedDict = TypeAliasType(
     Union[
         SimpleNumericStatisticSpecTypedDict,
         PercentileStatisticSpecTypedDict,
+        PassStatisticSpecTypedDict,
         ClassificationStatisticSpecTypedDict,
     ],
 )
@@ -62,6 +64,8 @@ _STATISTIC_VARIANTS: dict[str, Any] = {
     "f1": ClassificationStatisticSpec,
     "max": SimpleNumericStatisticSpec,
     "min": SimpleNumericStatisticSpec,
+    "pass_at": PassStatisticSpec,
+    "pass_k": PassStatisticSpec,
     "percentile": PercentileStatisticSpec,
     "precision": ClassificationStatisticSpec,
     "recall": ClassificationStatisticSpec,
@@ -77,6 +81,8 @@ Statistic = Annotated[
         ClassificationStatisticSpec,
         SimpleNumericStatisticSpec,
         SimpleNumericStatisticSpec,
+        PassStatisticSpec,
+        PassStatisticSpec,
         PercentileStatisticSpec,
         ClassificationStatisticSpec,
         ClassificationStatisticSpec,

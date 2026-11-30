@@ -11,4 +11,6 @@ value: RequestedServiceTier = "auto"
 ## Values
 
 - `"auto"`
+- `"priority"`
+- `"fast"`
 - `"standard_only"`

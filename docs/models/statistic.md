@@ -33,6 +33,18 @@ value: models.SimpleNumericStatisticSpec = /* values here */
 value: models.SimpleNumericStatisticSpec = /* values here */
 ```
 
+### `models.PassStatisticSpec`
+
+```python
+value: models.PassStatisticSpec = /* values here */
+```
+
+### `models.PassStatisticSpec`
+
+```python
+value: models.PassStatisticSpec = /* values here */
+```
+
 ### `models.PercentileStatisticSpec`
 
 ```python
