@@ -50,6 +50,8 @@ class SpeechRequestTypedDict(TypedDict):
     conversation_history: NotRequired[Nullable[List[ConversationHistoryUnionTypedDict]]]
     r"""Prior turns, oldest first, alternating and ending on a user turn: `input` is the assistant reply to it. Conditions delivery, not speaker: set `voice_id` to choose the speaker. Requires `voice_id` to be a preset voice whose `kind` is `pvc`. Cannot be combined with `ref_audio`."""
     response_format: NotRequired[SpeechOutputFormat]
+    watermarking: NotRequired[Nullable[bool]]
+    r"""Set to true to mark this output: an audio watermark, plus C2PA content credentials on non-streamed WAV, MP3 and FLAC."""
 
 
 class SpeechRequest(BaseModel):
@@ -86,6 +88,9 @@ class SpeechRequest(BaseModel):
 
     response_format: Optional[SpeechOutputFormat] = None
 
+    watermarking: OptionalNullable[bool] = UNSET
+    r"""Set to true to mark this output: an audio watermark, plus C2PA content credentials on non-streamed WAV, MP3 and FLAC."""
+
     @property
     def additional_properties(self):
         return self.__pydantic_extra__
@@ -111,6 +116,7 @@ class SpeechRequest(BaseModel):
                 "phoneme_hints",
                 "conversation_history",
                 "response_format",
+                "watermarking",
             ]
         )
         nullable_fields = set(
@@ -123,6 +129,7 @@ class SpeechRequest(BaseModel):
                 "expressiveness",
                 "phoneme_hints",
                 "conversation_history",
+                "watermarking",
             ]
         )
         exclude_none = current_exclude_none()

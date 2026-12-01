@@ -15,9 +15,10 @@ from mistralai.client.types import (
     serialize_with_info,
 )
 from mistralai.client.types.basemodel import current_filtered_dump
+import pydantic
 from pydantic import model_serializer
 from typing import List
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class WorkflowsWorkerSpecUpdateTypedDict(TypedDict):
@@ -35,7 +36,12 @@ class WorkflowsWorkerSpecUpdateTypedDict(TypedDict):
 
 
 class WorkflowsWorkerSpecUpdate(BaseModel):
-    github_url: OptionalNullable[str] = UNSET
+    github_url: Annotated[
+        OptionalNullable[str],
+        pydantic.Field(
+            deprecated="warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+        ),
+    ] = UNSET
     r"""Deprecated alias of 'repository_url' for a GitHub repository. Set only 'repository_url'."""
 
     repository_url: OptionalNullable[str] = UNSET

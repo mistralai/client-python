@@ -236,6 +236,36 @@ class TestRegexRedactionPolicy:
         assert secret not in value
         assert DEFAULT_REDACTED_VALUE in value
 
+    @pytest.mark.parametrize(
+        "card",
+        [
+            "4111111111111111",
+            "4111 1111 1111 1111",
+            "4111-1111-1111-1111",
+            "378282246310005",
+            "3782 822463 10005",
+            "4222222222222",
+        ],
+    )
+    def test_card_number_redacted(self, regex_policy: RegexRedactionPolicy, card: str):
+        out = regex_policy.redact_attributes({"v": f"card {card} here"})
+        assert out["v"] == "card [REDACTED] here"
+
+    @pytest.mark.parametrize(
+        "uuid",
+        [
+            "12345678-9012-4567-8c9d-0123456789ab",
+            "12345678-9012-4567-1234-0123456789ab",
+            "abcdef01-2345-4678-9012-345678901234",
+            "12345678-1234-1234-1234-123456789012",
+        ],
+    )
+    def test_uuid_with_digit_groups_kept(
+        self, regex_policy: RegexRedactionPolicy, uuid: str
+    ):
+        out = regex_policy.redact_attributes({"v": f"execution {uuid} failed"})
+        assert out["v"] == f"execution {uuid} failed"
+
     def test_string_sequence_scanned_preserving_container(
         self, regex_policy: RegexRedactionPolicy
     ):

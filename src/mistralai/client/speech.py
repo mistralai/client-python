@@ -42,6 +42,7 @@ class Speech(BaseSDK):
             ]
         ] = UNSET,
         response_format: Optional[models.SpeechOutputFormat] = None,
+        watermarking: OptionalNullable[bool] = UNSET,
         additional_properties: Optional[Mapping[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -61,6 +62,7 @@ class Speech(BaseSDK):
         :param phoneme_hints: Optional pronunciation hints mapping a (case-sensitive) word to its ordered list of IPA phones.
         :param conversation_history: Prior turns, oldest first, alternating and ending on a user turn: `input` is the assistant reply to it. Conditions delivery, not speaker: set `voice_id` to choose the speaker. Requires `voice_id` to be a preset voice whose `kind` is `pvc`. Cannot be combined with `ref_audio`.
         :param response_format:
+        :param watermarking: Set to true to mark this output: an audio watermark, plus C2PA content credentials on non-streamed WAV, MP3 and FLAC.
         :param additional_properties:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -90,6 +92,7 @@ class Speech(BaseSDK):
             ]
         ] = UNSET,
         response_format: Optional[models.SpeechOutputFormat] = None,
+        watermarking: OptionalNullable[bool] = UNSET,
         additional_properties: Optional[Mapping[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -109,6 +112,7 @@ class Speech(BaseSDK):
         :param phoneme_hints: Optional pronunciation hints mapping a (case-sensitive) word to its ordered list of IPA phones.
         :param conversation_history: Prior turns, oldest first, alternating and ending on a user turn: `input` is the assistant reply to it. Conditions delivery, not speaker: set `voice_id` to choose the speaker. Requires `voice_id` to be a preset voice whose `kind` is `pvc`. Cannot be combined with `ref_audio`.
         :param response_format:
+        :param watermarking: Set to true to mark this output: an audio watermark, plus C2PA content credentials on non-streamed WAV, MP3 and FLAC.
         :param additional_properties:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -138,6 +142,7 @@ class Speech(BaseSDK):
             ]
         ] = UNSET,
         response_format: Optional[models.SpeechOutputFormat] = None,
+        watermarking: OptionalNullable[bool] = UNSET,
         additional_properties: Optional[Mapping[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -159,6 +164,7 @@ class Speech(BaseSDK):
         :param phoneme_hints: Optional pronunciation hints mapping a (case-sensitive) word to its ordered list of IPA phones.
         :param conversation_history: Prior turns, oldest first, alternating and ending on a user turn: `input` is the assistant reply to it. Conditions delivery, not speaker: set `voice_id` to choose the speaker. Requires `voice_id` to be a preset voice whose `kind` is `pvc`. Cannot be combined with `ref_audio`.
         :param response_format:
+        :param watermarking: Set to true to mark this output: an audio watermark, plus C2PA content credentials on non-streamed WAV, MP3 and FLAC.
         :param additional_properties:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -187,6 +193,7 @@ class Speech(BaseSDK):
             ]
         ] = UNSET,
         response_format: Optional[models.SpeechOutputFormat] = None,
+        watermarking: OptionalNullable[bool] = UNSET,
         additional_properties: Optional[Mapping[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -208,6 +215,7 @@ class Speech(BaseSDK):
         :param phoneme_hints: Optional pronunciation hints mapping a (case-sensitive) word to its ordered list of IPA phones.
         :param conversation_history: Prior turns, oldest first, alternating and ending on a user turn: `input` is the assistant reply to it. Conditions delivery, not speaker: set `voice_id` to choose the speaker. Requires `voice_id` to be a preset voice whose `kind` is `pvc`. Cannot be combined with `ref_audio`.
         :param response_format:
+        :param watermarking: Set to true to mark this output: an audio watermark, plus C2PA content credentials on non-streamed WAV, MP3 and FLAC.
         :param additional_properties:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -244,6 +252,7 @@ class Speech(BaseSDK):
                 OptionalNullable[List[models.ConversationHistoryUnion]],
             ),
             response_format=response_format,
+            watermarking=watermarking,
             **(utils.unmarshal(additional_properties, Optional[Dict[str, Any]]) or {}),
         )
 
@@ -347,6 +356,7 @@ class Speech(BaseSDK):
             ]
         ] = UNSET,
         response_format: Optional[models.SpeechOutputFormat] = None,
+        watermarking: OptionalNullable[bool] = UNSET,
         additional_properties: Optional[Mapping[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -366,6 +376,7 @@ class Speech(BaseSDK):
         :param phoneme_hints: Optional pronunciation hints mapping a (case-sensitive) word to its ordered list of IPA phones.
         :param conversation_history: Prior turns, oldest first, alternating and ending on a user turn: `input` is the assistant reply to it. Conditions delivery, not speaker: set `voice_id` to choose the speaker. Requires `voice_id` to be a preset voice whose `kind` is `pvc`. Cannot be combined with `ref_audio`.
         :param response_format:
+        :param watermarking: Set to true to mark this output: an audio watermark, plus C2PA content credentials on non-streamed WAV, MP3 and FLAC.
         :param additional_properties:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -395,6 +406,7 @@ class Speech(BaseSDK):
             ]
         ] = UNSET,
         response_format: Optional[models.SpeechOutputFormat] = None,
+        watermarking: OptionalNullable[bool] = UNSET,
         additional_properties: Optional[Mapping[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -414,6 +426,7 @@ class Speech(BaseSDK):
         :param phoneme_hints: Optional pronunciation hints mapping a (case-sensitive) word to its ordered list of IPA phones.
         :param conversation_history: Prior turns, oldest first, alternating and ending on a user turn: `input` is the assistant reply to it. Conditions delivery, not speaker: set `voice_id` to choose the speaker. Requires `voice_id` to be a preset voice whose `kind` is `pvc`. Cannot be combined with `ref_audio`.
         :param response_format:
+        :param watermarking: Set to true to mark this output: an audio watermark, plus C2PA content credentials on non-streamed WAV, MP3 and FLAC.
         :param additional_properties:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -443,6 +456,7 @@ class Speech(BaseSDK):
             ]
         ] = UNSET,
         response_format: Optional[models.SpeechOutputFormat] = None,
+        watermarking: OptionalNullable[bool] = UNSET,
         additional_properties: Optional[Mapping[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -465,6 +479,7 @@ class Speech(BaseSDK):
         :param phoneme_hints: Optional pronunciation hints mapping a (case-sensitive) word to its ordered list of IPA phones.
         :param conversation_history: Prior turns, oldest first, alternating and ending on a user turn: `input` is the assistant reply to it. Conditions delivery, not speaker: set `voice_id` to choose the speaker. Requires `voice_id` to be a preset voice whose `kind` is `pvc`. Cannot be combined with `ref_audio`.
         :param response_format:
+        :param watermarking: Set to true to mark this output: an audio watermark, plus C2PA content credentials on non-streamed WAV, MP3 and FLAC.
         :param additional_properties:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -493,6 +508,7 @@ class Speech(BaseSDK):
             ]
         ] = UNSET,
         response_format: Optional[models.SpeechOutputFormat] = None,
+        watermarking: OptionalNullable[bool] = UNSET,
         additional_properties: Optional[Mapping[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -515,6 +531,7 @@ class Speech(BaseSDK):
         :param phoneme_hints: Optional pronunciation hints mapping a (case-sensitive) word to its ordered list of IPA phones.
         :param conversation_history: Prior turns, oldest first, alternating and ending on a user turn: `input` is the assistant reply to it. Conditions delivery, not speaker: set `voice_id` to choose the speaker. Requires `voice_id` to be a preset voice whose `kind` is `pvc`. Cannot be combined with `ref_audio`.
         :param response_format:
+        :param watermarking: Set to true to mark this output: an audio watermark, plus C2PA content credentials on non-streamed WAV, MP3 and FLAC.
         :param additional_properties:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -551,6 +568,7 @@ class Speech(BaseSDK):
                 OptionalNullable[List[models.ConversationHistoryUnion]],
             ),
             response_format=response_format,
+            watermarking=watermarking,
             **(utils.unmarshal(additional_properties, Optional[Dict[str, Any]]) or {}),
         )
 

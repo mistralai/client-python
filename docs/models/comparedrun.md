@@ -1,0 +1,15 @@
+# ComparedRun
+
+
+## Fields
+
+| Field                                                                | Type                                                                 | Required                                                             | Description                                                          |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `id`                                                                 | *str*                                                                | :heavy_check_mark:                                                   | N/A                                                                  |
+| `name`                                                               | *str*                                                                | :heavy_check_mark:                                                   | N/A                                                                  |
+| `status`                                                             | *str*                                                                | :heavy_check_mark:                                                   | N/A                                                                  |
+| `tags`                                                               | List[*str*]                                                          | :heavy_check_mark:                                                   | N/A                                                                  |
+| `created_at`                                                         | [date](https://docs.python.org/3/library/datetime.html#date-objects) | :heavy_check_mark:                                                   | N/A                                                                  |
+| `record_count`                                                       | *Nullable[int]*                                                      | :heavy_check_mark:                                                   | N/A                                                                  |
+| `failed_record_count`                                                | *Nullable[int]*                                                      | :heavy_check_mark:                                                   | N/A                                                                  |
+| `num_generations`                                                    | *int*                                                                | :heavy_check_mark:                                                   | N/A                                                                  |

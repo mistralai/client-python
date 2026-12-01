@@ -22,6 +22,7 @@ from mistralai.client.types import (
 )
 from mistralai.client.types.basemodel import current_filtered_dump
 from mistralai.client.utils.unions import parse_open_union
+import pydantic
 from pydantic import ConfigDict, model_serializer
 from pydantic.functional_validators import BeforeValidator
 from typing import Any, List, Literal, Optional, Union
@@ -76,7 +77,7 @@ r"""Backend-specific configuration. 'mistral_cloud' is Mistral Cloud; 'kubernete
 
 class DeploymentWorkerSpecResponseTypedDict(TypedDict):
     github_url: str
-    r"""GitHub repository the worker builds from. Empty for a worker built from an archive."""
+    r"""Deprecated: read 'repository_url'. The GitHub repository the worker builds from, empty for any other source."""
     backend_spec: BackendSpecTypedDict
     r"""Backend-specific configuration. 'mistral_cloud' is Mistral Cloud; 'kubernetes' is a deployment that already runs on Kubernetes."""
     type: NotRequired[str]
@@ -91,8 +92,13 @@ class DeploymentWorkerSpecResponseTypedDict(TypedDict):
 
 
 class DeploymentWorkerSpecResponse(BaseModel):
-    github_url: str
-    r"""GitHub repository the worker builds from. Empty for a worker built from an archive."""
+    github_url: Annotated[
+        str,
+        pydantic.Field(
+            deprecated="warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+        ),
+    ]
+    r"""Deprecated: read 'repository_url'. The GitHub repository the worker builds from, empty for any other source."""
 
     backend_spec: BackendSpec
     r"""Backend-specific configuration. 'mistral_cloud' is Mistral Cloud; 'kubernetes' is a deployment that already runs on Kubernetes."""

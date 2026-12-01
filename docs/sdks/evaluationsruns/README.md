@@ -5,6 +5,7 @@
 ### Available Operations
 
 * [search](#search) - Search evaluation runs with filters
+* [compare](#compare) - Compare candidate runs against a baseline run of the same evaluation
 * [search_all](#search_all) - Search evaluation runs across all evaluations
 * [get](#get) - Get a specific evaluation run by ID
 * [get_statistics](#get_statistics) - Get statistics for a specific evaluation run
@@ -55,6 +56,52 @@ with Mistral(
 ### Response
 
 **[models.ListEvaluationRunsResponse](../../models/listevaluationrunsresponse.md)**
+
+### Errors
+
+| Error Type                | Status Code               | Content Type              |
+| ------------------------- | ------------------------- | ------------------------- |
+| errors.ObservabilityError | 400, 404, 408, 409, 422   | application/json          |
+| errors.SDKError           | 4XX, 5XX                  | \*/\*                     |
+
+## compare
+
+Pairs the records of each candidate with the baseline (by dataset record id, then by content) and returns, per candidate and per metric, the difference on the common records and a verdict: `better` or `worse` only when a paired test supports it, otherwise `no_detected_difference`, `not_enough_data` or `not_tested`. Records whose content changed are set aside. Each candidate also gets an overall verdict for CI (`gate`: `pass`, `fail` or `inconclusive`), with coded reasons and a short summary; only metrics with a goal are counted in it (`counts_in_gate`). Every run must belong to the evaluation (`EVALUATION_RUN_NOT_IN_EVALUATION` otherwise); at most 10 candidates, and at most 250,000 record scores read in total (`COMPARISON_WORK_LIMIT_EXCEEDED` otherwise). What the comparison cannot see: the uncertainty covers the sampling of records only, not a model that changed behind the same alias, a judge that changed, or a file that changed behind a URL. Only the mean of a score and the share of records that meet a goal are tested: pass@k and pass^k show their difference without a verdict, and percentiles, classification metrics and run-level evaluators are not compared yet.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="compare_evaluation_runs_v2_v1_observability_evaluations_v2__evaluation_slug__runs_compare_post" method="post" path="/v1/observability/evaluations_v2/{evaluation_slug}/runs/compare" -->
+```python
+from mistralai.client import Mistral
+import os
+
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY"),
+) as mistral:
+
+    res = mistral.beta.observability.evaluations.runs.compare(evaluation_slug="<value>", baseline_run_id="7dbf9eb7-3034-444f-a0b7-b4d23e80ce7b", candidate_run_ids=[
+        "6205acb8-4201-4e9d-94c9-e44fa4e9f903",
+        "0d6dd513-59cb-4716-8286-d87339cd5fba",
+    ])
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `evaluation_slug`                                                   | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `baseline_run_id`                                                   | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `candidate_run_ids`                                                 | List[*str*]                                                         | :heavy_check_mark:                                                  | N/A                                                                 |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.EvaluationRunsComparison](../../models/evaluationrunscomparison.md)**
 
 ### Errors
 

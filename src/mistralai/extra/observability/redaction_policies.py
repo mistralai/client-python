@@ -250,8 +250,9 @@ DEFAULT_PII_SECRET_PATTERNS: Final[tuple[re.Pattern[str], ...]] = (
     *DEFAULT_TOKEN_PATTERNS,
     # Email addresses
     re.compile(r"\b[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}\b"),
-    # Credit-card-like sequences (13-16 digits, optional spaces/dashes)
-    re.compile(r"\b(?:\d[ -]?){13,16}\b"),
+    # Credit-card-like sequences (13-16 digits, optional spaces/dashes). Not next to a
+    # letter, digit, underscore or dash, so the digit-only groups of a UUID are kept.
+    re.compile(r"(?<![\w-])(?:\d[ -]?){12,15}\d(?![\w-])"),
     # IPv4 addresses
     re.compile(
         r"\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b"

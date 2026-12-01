@@ -692,6 +692,7 @@ print(res.choices[0].message.content)
 #### [Beta.Observability.Evaluations.Runs](docs/sdks/evaluationsruns/README.md)
 
 * [search](docs/sdks/evaluationsruns/README.md#search) - Search evaluation runs with filters
+* [compare](docs/sdks/evaluationsruns/README.md#compare) - Compare candidate runs against a baseline run of the same evaluation
 * [search_all](docs/sdks/evaluationsruns/README.md#search_all) - Search evaluation runs across all evaluations
 * [get](docs/sdks/evaluationsruns/README.md#get) - Get a specific evaluation run by ID
 * [get_statistics](docs/sdks/evaluationsruns/README.md#get_statistics) - Get statistics for a specific evaluation run
@@ -854,6 +855,11 @@ print(res.choices[0].message.content)
 
 * [create](docs/sdks/responses/README.md#create) - Create Response
 * [count_input_tokens](docs/sdks/responses/README.md#count_input_tokens) - Count Input Tokens
+
+### [Watermarking](docs/sdks/watermarking/README.md)
+
+* [detect](docs/sdks/watermarking/README.md#detect) - Detections
+* [detect_multipart](docs/sdks/watermarking/README.md#detect_multipart) - Detections
 
 ### [Workflows](docs/sdks/workflows/README.md)
 
@@ -1182,9 +1188,9 @@ with Mistral(
 
 
 **Inherit from [`MistralError`](./src/mistralai/client/errors/mistralerror.py)**:
-* [`HTTPValidationError`](./src/mistralai/client/errors/httpvalidationerror.py): Validation Error. Status code `422`. Applicable to 189 of 300 methods.*
-* [`ObservabilityError`](./src/mistralai/client/errors/observabilityerror.py): Bad Request - Invalid request parameters or data. Applicable to 63 of 300 methods.*
-* [`ConnectorErrorResponse`](./src/mistralai/client/errors/connectorerrorresponse.py): Applicable to 4 of 300 methods.*
+* [`HTTPValidationError`](./src/mistralai/client/errors/httpvalidationerror.py): Validation Error. Status code `422`. Applicable to 189 of 303 methods.*
+* [`ObservabilityError`](./src/mistralai/client/errors/observabilityerror.py): Bad Request - Invalid request parameters or data. Applicable to 64 of 303 methods.*
+* [`ConnectorErrorResponse`](./src/mistralai/client/errors/connectorerrorresponse.py): Applicable to 4 of 303 methods.*
 * [`ResponseValidationError`](./src/mistralai/client/errors/responsevalidationerror.py): Type mismatch between the response data and the expected Pydantic model. Provides access to the Pydantic validation error via the `cause` attribute.
 
 </details>

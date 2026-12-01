@@ -181,6 +181,13 @@ class TestConnection(unittest.IsolatedAsyncioTestCase):
             ],
         )
 
+    async def test_update_session_sends_watermarking_false(self) -> None:
+        ws = FakeWebSocket()
+        await _connection(ws).update_session(watermarking=False)
+        self.assertEqual(
+            ws.sent, [{"type": "session.update", "session": {"watermarking": False}}]
+        )
+
     async def test_update_session_clears_phoneme_hints_with_empty_mapping(
         self,
     ) -> None:

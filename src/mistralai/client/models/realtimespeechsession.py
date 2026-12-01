@@ -15,7 +15,7 @@ from mistralai.client.types import (
 )
 from mistralai.client.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
-from typing import Dict, List
+from typing import Dict, List, Optional
 from typing_extensions import NotRequired, TypedDict
 
 
@@ -27,6 +27,7 @@ class RealtimeSpeechSessionTypedDict(TypedDict):
     response_format: SpeechOutputFormat
     expressiveness: float
     voice: NotRequired[Nullable[str]]
+    watermarking: NotRequired[bool]
     phoneme_hints: NotRequired[Nullable[Dict[str, List[IPAPhoneme]]]]
 
 
@@ -45,6 +46,8 @@ class RealtimeSpeechSession(BaseModel):
 
     voice: OptionalNullable[str] = UNSET
 
+    watermarking: Optional[bool] = False
+
     phoneme_hints: OptionalNullable[Dict[str, List[IPAPhoneme]]] = UNSET
 
     @model_serializer(mode="wrap")
@@ -52,7 +55,7 @@ class RealtimeSpeechSession(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["voice", "phoneme_hints"])
+        optional_fields = set(["voice", "watermarking", "phoneme_hints"])
         nullable_fields = set(["voice", "phoneme_hints"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()

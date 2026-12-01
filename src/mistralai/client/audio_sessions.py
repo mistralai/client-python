@@ -513,6 +513,9 @@ class AudioSessions(BaseSDK):
         turn: OptionalNullable[
             Union[models.AudioSessionTurnUpdate, models.AudioSessionTurnUpdateTypedDict]
         ] = UNSET,
+        stt: OptionalNullable[
+            Union[models.AudioSessionSTTUpdate, models.AudioSessionSTTUpdateTypedDict]
+        ] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -531,6 +534,7 @@ class AudioSessions(BaseSDK):
         :param instructions:
         :param tools:
         :param turn:
+        :param stt:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -558,6 +562,9 @@ class AudioSessions(BaseSDK):
                 ),
                 turn=utils.get_pydantic_model(
                     turn, OptionalNullable[models.AudioSessionTurnUpdate]
+                ),
+                stt=utils.get_pydantic_model(
+                    stt, OptionalNullable[models.AudioSessionSTTUpdate]
                 ),
             ),
         )
@@ -642,6 +649,9 @@ class AudioSessions(BaseSDK):
         turn: OptionalNullable[
             Union[models.AudioSessionTurnUpdate, models.AudioSessionTurnUpdateTypedDict]
         ] = UNSET,
+        stt: OptionalNullable[
+            Union[models.AudioSessionSTTUpdate, models.AudioSessionSTTUpdateTypedDict]
+        ] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -660,6 +670,7 @@ class AudioSessions(BaseSDK):
         :param instructions:
         :param tools:
         :param turn:
+        :param stt:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -687,6 +698,9 @@ class AudioSessions(BaseSDK):
                 ),
                 turn=utils.get_pydantic_model(
                     turn, OptionalNullable[models.AudioSessionTurnUpdate]
+                ),
+                stt=utils.get_pydantic_model(
+                    stt, OptionalNullable[models.AudioSessionSTTUpdate]
                 ),
             ),
         )
