@@ -144,6 +144,8 @@ class ChatCompletionRequestTypedDict(TypedDict):
     prompt_cache_key: NotRequired[Nullable[str]]
     service_tier: NotRequired[Nullable[RequestedServiceTier]]
     r"""Use auto to request priority capacity with standard fallback. Use priority or fast to require priority capacity. No entitlement returns 403, exhausted priority limits return 429, and unavailable priority service returns 503. Priority requires an enabled model and an available allocation. Use standard_only to request standard capacity. An omitted field selects standard capacity, unless the customer is configured to default to auto."""
+    watermarking: NotRequired[Nullable[bool]]
+    r"""Set to true to watermark the generated text."""
     safe_prompt: NotRequired[bool]
     r"""Whether to inject a safety prompt before all conversations."""
 
@@ -225,6 +227,9 @@ class ChatCompletionRequest(BaseModel):
     service_tier: OptionalNullable[RequestedServiceTier] = UNSET
     r"""Use auto to request priority capacity with standard fallback. Use priority or fast to require priority capacity. No entitlement returns 403, exhausted priority limits return 429, and unavailable priority service returns 503. Priority requires an enabled model and an available allocation. Use standard_only to request standard capacity. An omitted field selects standard capacity, unless the customer is configured to default to auto."""
 
+    watermarking: OptionalNullable[bool] = UNSET
+    r"""Set to true to watermark the generated text."""
+
     safe_prompt: Optional[bool] = None
     r"""Whether to inject a safety prompt before all conversations."""
 
@@ -262,6 +267,7 @@ class ChatCompletionRequest(BaseModel):
                 "guardrails",
                 "prompt_cache_key",
                 "service_tier",
+                "watermarking",
                 "safe_prompt",
             ]
         )
@@ -289,6 +295,7 @@ class ChatCompletionRequest(BaseModel):
                 "guardrails",
                 "prompt_cache_key",
                 "service_tier",
+                "watermarking",
             ]
         )
         exclude_none = current_exclude_none()

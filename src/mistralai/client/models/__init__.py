@@ -327,6 +327,10 @@ if TYPE_CHECKING:
         TranscriptTypedDict,
         UnknownTranscript,
     )
+    from .audiosessionsttupdate import (
+        AudioSessionSTTUpdate,
+        AudioSessionSTTUpdateTypedDict,
+    )
     from .audiosessionturnupdate import (
         AudioSessionTurnUpdate,
         AudioSessionTurnUpdateTypedDict,
@@ -529,6 +533,47 @@ if TYPE_CHECKING:
         ClientTasksRequestsCapabilityTypedDict,
     )
     from .codeinterpretertool import CodeInterpreterTool, CodeInterpreterToolTypedDict
+    from .comparabilitycheck import ComparabilityCheck, ComparabilityCheckTypedDict
+    from .comparabilitycheckcode import ComparabilityCheckCode
+    from .compare_evaluation_runs_v2_v1_observability_evaluations_v2_evaluation_slug_runs_compare_postop import (
+        CompareEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsComparePostRequest,
+        CompareEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsComparePostRequestTypedDict,
+    )
+    from .comparedcandidate import ComparedCandidate, ComparedCandidateTypedDict
+    from .comparedrun import ComparedRun, ComparedRunTypedDict
+    from .compareevaluationrunsrequest import (
+        CompareEvaluationRunsRequest,
+        CompareEvaluationRunsRequestTypedDict,
+    )
+    from .comparisonevidence import ComparisonEvidence, ComparisonEvidenceTypedDict
+    from .comparisonevidencemethod import ComparisonEvidenceMethod
+    from .comparisonexclusions import (
+        ComparisonExclusions,
+        ComparisonExclusionsTypedDict,
+    )
+    from .comparisonflips import ComparisonFlips, ComparisonFlipsTypedDict
+    from .comparisongate import ComparisonGate, ComparisonGateTypedDict
+    from .comparisongatedecision import ComparisonGateDecision
+    from .comparisongatereason import (
+        ComparisonGateReason,
+        ComparisonGateReasonTypedDict,
+    )
+    from .comparisongatereasoncode import ComparisonGateReasonCode
+    from .comparisongoal import ComparisonGoal, ComparisonGoalTypedDict
+    from .comparisongoaloperator import ComparisonGoalOperator
+    from .comparisongoalrule import ComparisonGoalRule, ComparisonGoalRuleTypedDict
+    from .comparisongoalside import ComparisonGoalSide, ComparisonGoalSideTypedDict
+    from .comparisonmetric import (
+        ComparisonMetric,
+        ComparisonMetricDirection,
+        ComparisonMetricTypedDict,
+    )
+    from .comparisonmetricid import ComparisonMetricID, ComparisonMetricIDTypedDict
+    from .comparisonrecordcounts import (
+        ComparisonRecordCounts,
+        ComparisonRecordCountsTypedDict,
+    )
+    from .comparisonverdict import ComparisonVerdict
     from .completionargs import CompletionArgs, CompletionArgsTypedDict
     from .completionargsstop import CompletionArgsStop, CompletionArgsStopTypedDict
     from .completionchunk import CompletionChunk, CompletionChunkTypedDict
@@ -701,6 +746,13 @@ if TYPE_CHECKING:
         ConnectorToolResultMetadataTypedDict,
     )
     from .consumertype import ConsumerType
+    from .contains import (
+        Contains,
+        ContainsTypedDict,
+        ContainsValue,
+        ContainsValueTypedDict,
+        Mode,
+    )
     from .contentchunk import ContentChunk, ContentChunkTypedDict, UnknownContentChunk
     from .contentsearchfilter import ContentSearchFilter, ContentSearchFilterTypedDict
     from .contentsearchfiltergroup import (
@@ -1238,6 +1290,20 @@ if TYPE_CHECKING:
         DetectionDefinitionV1TypedDict,
     )
     from .detectionpattern import DetectionPattern, DetectionPatternTypedDict
+    from .detectionresponse import (
+        DetectionResponse,
+        DetectionResponseTypedDict,
+        MetadataValid,
+        Watermarked,
+    )
+    from .detections_v1_watermarking_detect_post_multipartop import (
+        DetectionFileRequest,
+        DetectionFileRequestTypedDict,
+    )
+    from .detections_v1_watermarking_detect_postop import (
+        DetectionTextRequest,
+        DetectionTextRequestTypedDict,
+    )
     from .displayformat import DisplayFormat
     from .displayspec import DisplaySpec, DisplaySpecTypedDict
     from .distancemetric import DistanceMetric
@@ -1327,6 +1393,10 @@ if TYPE_CHECKING:
     from .evaluationrunrunscorev2 import (
         EvaluationRunRunScoreV2,
         EvaluationRunRunScoreV2TypedDict,
+    )
+    from .evaluationrunscomparison import (
+        EvaluationRunsComparison,
+        EvaluationRunsComparisonTypedDict,
     )
     from .evaluationrunscorev2 import (
         EvaluationRunScoreV2,
@@ -4467,6 +4537,8 @@ __all__ = [
     "AudioSessionResponse",
     "AudioSessionResponseStatus",
     "AudioSessionResponseTypedDict",
+    "AudioSessionSTTUpdate",
+    "AudioSessionSTTUpdateTypedDict",
     "AudioSessionTurnUpdate",
     "AudioSessionTurnUpdateTypedDict",
     "AudioSessionUpdateRequest",
@@ -4624,6 +4696,45 @@ __all__ = [
     "Code",
     "CodeInterpreterTool",
     "CodeInterpreterToolTypedDict",
+    "ComparabilityCheck",
+    "ComparabilityCheckCode",
+    "ComparabilityCheckTypedDict",
+    "CompareEvaluationRunsRequest",
+    "CompareEvaluationRunsRequestTypedDict",
+    "CompareEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsComparePostRequest",
+    "CompareEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsComparePostRequestTypedDict",
+    "ComparedCandidate",
+    "ComparedCandidateTypedDict",
+    "ComparedRun",
+    "ComparedRunTypedDict",
+    "ComparisonEvidence",
+    "ComparisonEvidenceMethod",
+    "ComparisonEvidenceTypedDict",
+    "ComparisonExclusions",
+    "ComparisonExclusionsTypedDict",
+    "ComparisonFlips",
+    "ComparisonFlipsTypedDict",
+    "ComparisonGate",
+    "ComparisonGateDecision",
+    "ComparisonGateReason",
+    "ComparisonGateReasonCode",
+    "ComparisonGateReasonTypedDict",
+    "ComparisonGateTypedDict",
+    "ComparisonGoal",
+    "ComparisonGoalOperator",
+    "ComparisonGoalRule",
+    "ComparisonGoalRuleTypedDict",
+    "ComparisonGoalSide",
+    "ComparisonGoalSideTypedDict",
+    "ComparisonGoalTypedDict",
+    "ComparisonMetric",
+    "ComparisonMetricDirection",
+    "ComparisonMetricID",
+    "ComparisonMetricIDTypedDict",
+    "ComparisonMetricTypedDict",
+    "ComparisonRecordCounts",
+    "ComparisonRecordCountsTypedDict",
+    "ComparisonVerdict",
     "CompletionArgs",
     "CompletionArgsStop",
     "CompletionArgsStopTypedDict",
@@ -4732,6 +4843,10 @@ __all__ = [
     "ConnectorsQueryFilters",
     "ConnectorsQueryFiltersTypedDict",
     "ConsumerType",
+    "Contains",
+    "ContainsTypedDict",
+    "ContainsValue",
+    "ContainsValueTypedDict",
     "ContentChunk",
     "ContentChunkTypedDict",
     "ContentSearchFilter",
@@ -5080,8 +5195,14 @@ __all__ = [
     "DestinationTypedDict",
     "DetectionDefinitionV1",
     "DetectionDefinitionV1TypedDict",
+    "DetectionFileRequest",
+    "DetectionFileRequestTypedDict",
     "DetectionPattern",
     "DetectionPatternTypedDict",
+    "DetectionResponse",
+    "DetectionResponseTypedDict",
+    "DetectionTextRequest",
+    "DetectionTextRequestTypedDict",
     "DisplayFormat",
     "DisplaySpec",
     "DisplaySpecTypedDict",
@@ -5162,6 +5283,8 @@ __all__ = [
     "EvaluationRunV2ResponseTypedDict",
     "EvaluationRunV2WithRefsResponse",
     "EvaluationRunV2WithRefsResponseTypedDict",
+    "EvaluationRunsComparison",
+    "EvaluationRunsComparisonTypedDict",
     "EvaluationV2",
     "EvaluationV2TypedDict",
     "EvaluationsV2",
@@ -5825,6 +5948,7 @@ __all__ = [
     "MetadataFilterValue",
     "MetadataFilterValueTypedDict",
     "MetadataTypedDict",
+    "MetadataValid",
     "MetricAggregation",
     "MetricDefinition",
     "MetricDefinitionTypedDict",
@@ -5838,6 +5962,7 @@ __all__ = [
     "MistralEmbeddingModel",
     "MistralEmbeddingModelTypedDict",
     "MistralPromptMode",
+    "Mode",
     "ModelCapabilities",
     "ModelCapabilitiesTypedDict",
     "ModelConversation",
@@ -7160,6 +7285,7 @@ __all__ = [
     "VoiceResponseTypedDict",
     "VoiceUpdateRequest",
     "VoiceUpdateRequestTypedDict",
+    "Watermarked",
     "WebSearchPremiumTool",
     "WebSearchPremiumToolTypedDict",
     "WebSearchTool",
@@ -7506,6 +7632,8 @@ _dynamic_imports: dict[str, str] = {
     "Transcript": ".audiosessionresponse",
     "TranscriptTypedDict": ".audiosessionresponse",
     "UnknownTranscript": ".audiosessionresponse",
+    "AudioSessionSTTUpdate": ".audiosessionsttupdate",
+    "AudioSessionSTTUpdateTypedDict": ".audiosessionsttupdate",
     "AudioSessionTurnUpdate": ".audiosessionturnupdate",
     "AudioSessionTurnUpdateTypedDict": ".audiosessionturnupdate",
     "AudioSessionUpdateRequest": ".audiosessionupdaterequest",
@@ -7651,6 +7779,45 @@ _dynamic_imports: dict[str, str] = {
     "ClientTasksRequestsCapabilityTypedDict": ".clienttasksrequestscapability",
     "CodeInterpreterTool": ".codeinterpretertool",
     "CodeInterpreterToolTypedDict": ".codeinterpretertool",
+    "ComparabilityCheck": ".comparabilitycheck",
+    "ComparabilityCheckTypedDict": ".comparabilitycheck",
+    "ComparabilityCheckCode": ".comparabilitycheckcode",
+    "CompareEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsComparePostRequest": ".compare_evaluation_runs_v2_v1_observability_evaluations_v2_evaluation_slug_runs_compare_postop",
+    "CompareEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsComparePostRequestTypedDict": ".compare_evaluation_runs_v2_v1_observability_evaluations_v2_evaluation_slug_runs_compare_postop",
+    "ComparedCandidate": ".comparedcandidate",
+    "ComparedCandidateTypedDict": ".comparedcandidate",
+    "ComparedRun": ".comparedrun",
+    "ComparedRunTypedDict": ".comparedrun",
+    "CompareEvaluationRunsRequest": ".compareevaluationrunsrequest",
+    "CompareEvaluationRunsRequestTypedDict": ".compareevaluationrunsrequest",
+    "ComparisonEvidence": ".comparisonevidence",
+    "ComparisonEvidenceTypedDict": ".comparisonevidence",
+    "ComparisonEvidenceMethod": ".comparisonevidencemethod",
+    "ComparisonExclusions": ".comparisonexclusions",
+    "ComparisonExclusionsTypedDict": ".comparisonexclusions",
+    "ComparisonFlips": ".comparisonflips",
+    "ComparisonFlipsTypedDict": ".comparisonflips",
+    "ComparisonGate": ".comparisongate",
+    "ComparisonGateTypedDict": ".comparisongate",
+    "ComparisonGateDecision": ".comparisongatedecision",
+    "ComparisonGateReason": ".comparisongatereason",
+    "ComparisonGateReasonTypedDict": ".comparisongatereason",
+    "ComparisonGateReasonCode": ".comparisongatereasoncode",
+    "ComparisonGoal": ".comparisongoal",
+    "ComparisonGoalTypedDict": ".comparisongoal",
+    "ComparisonGoalOperator": ".comparisongoaloperator",
+    "ComparisonGoalRule": ".comparisongoalrule",
+    "ComparisonGoalRuleTypedDict": ".comparisongoalrule",
+    "ComparisonGoalSide": ".comparisongoalside",
+    "ComparisonGoalSideTypedDict": ".comparisongoalside",
+    "ComparisonMetric": ".comparisonmetric",
+    "ComparisonMetricDirection": ".comparisonmetric",
+    "ComparisonMetricTypedDict": ".comparisonmetric",
+    "ComparisonMetricID": ".comparisonmetricid",
+    "ComparisonMetricIDTypedDict": ".comparisonmetricid",
+    "ComparisonRecordCounts": ".comparisonrecordcounts",
+    "ComparisonRecordCountsTypedDict": ".comparisonrecordcounts",
+    "ComparisonVerdict": ".comparisonverdict",
     "CompletionArgs": ".completionargs",
     "CompletionArgsTypedDict": ".completionargs",
     "CompletionArgsStop": ".completionargsstop",
@@ -7761,6 +7928,11 @@ _dynamic_imports: dict[str, str] = {
     "ConnectorToolResultMetadata": ".connectortoolresultmetadata",
     "ConnectorToolResultMetadataTypedDict": ".connectortoolresultmetadata",
     "ConsumerType": ".consumertype",
+    "Contains": ".contains",
+    "ContainsTypedDict": ".contains",
+    "ContainsValue": ".contains",
+    "ContainsValueTypedDict": ".contains",
+    "Mode": ".contains",
     "ContentChunk": ".contentchunk",
     "ContentChunkTypedDict": ".contentchunk",
     "UnknownContentChunk": ".contentchunk",
@@ -8140,6 +8312,14 @@ _dynamic_imports: dict[str, str] = {
     "DetectionDefinitionV1TypedDict": ".detectiondefinitionv1",
     "DetectionPattern": ".detectionpattern",
     "DetectionPatternTypedDict": ".detectionpattern",
+    "DetectionResponse": ".detectionresponse",
+    "DetectionResponseTypedDict": ".detectionresponse",
+    "MetadataValid": ".detectionresponse",
+    "Watermarked": ".detectionresponse",
+    "DetectionFileRequest": ".detections_v1_watermarking_detect_post_multipartop",
+    "DetectionFileRequestTypedDict": ".detections_v1_watermarking_detect_post_multipartop",
+    "DetectionTextRequest": ".detections_v1_watermarking_detect_postop",
+    "DetectionTextRequestTypedDict": ".detections_v1_watermarking_detect_postop",
     "DisplayFormat": ".displayformat",
     "DisplaySpec": ".displayspec",
     "DisplaySpecTypedDict": ".displayspec",
@@ -8211,6 +8391,8 @@ _dynamic_imports: dict[str, str] = {
     "EvaluationRunRecordV2ResponseTypedDict": ".evaluationrunrecordv2response",
     "EvaluationRunRunScoreV2": ".evaluationrunrunscorev2",
     "EvaluationRunRunScoreV2TypedDict": ".evaluationrunrunscorev2",
+    "EvaluationRunsComparison": ".evaluationrunscomparison",
+    "EvaluationRunsComparisonTypedDict": ".evaluationrunscomparison",
     "EvaluationRunScoreV2": ".evaluationrunscorev2",
     "EvaluationRunScoreV2TypedDict": ".evaluationrunscorev2",
     "EvaluationRunV2Response": ".evaluationrunv2response",

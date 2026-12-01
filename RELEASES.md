@@ -2110,3 +2110,49 @@ Based on:
 - [python v3.10.0] .
 ### Releases
 - [PyPI v3.10.0] https://pypi.org/project/mistralai/3.10.0 - .
+
+## 2026-12-01 21:19:13
+### Generated SDK baseline differences
+The published SDK or generator baseline differs from the baseline used by the OpenAPI changelog.
+
+<details>
+<summary>Generated surface details</summary>
+
+#### Stable compatibility changes
+Now required on an existing stable model (1):
+- `Mistral.watermarking`
+#### Stable type changes
+Changed types or signatures on the stable surface (3):
+- `DeploymentWorkerSpecInput.github_url: OptionalNullable[str] -> Annotated[OptionalNullable[str], pydantic.Field(deprecated='warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible.')]`
+- `DeploymentWorkerSpecResponse.github_url: str -> Annotated[str, pydantic.Field(deprecated='warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible.')]`
+- `WorkflowsWorkerSpecUpdate.github_url: OptionalNullable[str] -> Annotated[OptionalNullable[str], pydantic.Field(deprecated='warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible.')]`
+</details>
+
+### API changes
+#### Added operations
+
+Stable:
+
+- `sdk.watermarking.detect()`
+- `sdk.watermarking.detect_multipart()`
+
+Beta:
+
+- `sdk.beta.observability.evaluations.runs.compare()`
+
+#### Schema changes
+
+- Added enum values `comparison_work_limit_exceeded` and `evaluation_run_not_in_evaluation` across beta observability datasets, beta observability datasets records, beta observability evaluations, beta observability evaluations projects, beta observability evaluations runs, beta observability evaluations records, beta observability evaluations optimizations, beta observability evaluations scorers, beta observability logs, beta observability traces, beta observability spans (63 operations).
+- Added enum values `oauth_client_registration_failed` and `shared_connector_urls_locked` in `sdk.beta.connectors.create()`, `sdk.beta.connectors.create_credentials()`, `sdk.beta.connectors.update_credentials()`, and `sdk.beta.connectors.update()`.
+- Added request variant `contains` in `sdk.beta.context.search_indexes.search()`.
+- Added request field `watermarking` in `sdk.audio.speech.complete()`, `sdk.chat.complete()`, and `sdk.chat.stream()`.
+- Added request field `stt` in `sdk.audio.sessions.update()`.
+
+### Changes
+Based on:
+- OpenAPI Doc
+- Speakeasy CLI 1.807.0 (2.956.1) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [python v3.11.0] .
+### Releases
+- [PyPI v3.11.0] https://pypi.org/project/mistralai/3.11.0 - .

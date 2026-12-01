@@ -156,6 +156,7 @@ class Chat(BaseSDK):
         ] = UNSET,
         prompt_cache_key: OptionalNullable[str] = UNSET,
         service_tier: OptionalNullable[models.RequestedServiceTier] = UNSET,
+        watermarking: OptionalNullable[bool] = UNSET,
         safe_prompt: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -193,6 +194,7 @@ class Chat(BaseSDK):
         :param guardrails:
         :param prompt_cache_key:
         :param service_tier: Use auto to request priority capacity with standard fallback. Use priority or fast to require priority capacity. No entitlement returns 403, exhausted priority limits return 429, and unavailable priority service returns 503. Priority requires an enabled model and an available allocation. Use standard_only to request standard capacity. An omitted field selects standard capacity, unless the customer is configured to default to auto.
+        :param watermarking: Set to true to watermark the generated text.
         :param safe_prompt: Whether to inject a safety prompt before all conversations.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -256,6 +258,7 @@ class Chat(BaseSDK):
             ),
             prompt_cache_key=prompt_cache_key,
             service_tier=service_tier,
+            watermarking=watermarking,
             safe_prompt=safe_prompt,
         )
 
@@ -380,6 +383,7 @@ class Chat(BaseSDK):
         ] = UNSET,
         prompt_cache_key: OptionalNullable[str] = UNSET,
         service_tier: OptionalNullable[models.RequestedServiceTier] = UNSET,
+        watermarking: OptionalNullable[bool] = UNSET,
         safe_prompt: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -417,6 +421,7 @@ class Chat(BaseSDK):
         :param guardrails:
         :param prompt_cache_key:
         :param service_tier: Use auto to request priority capacity with standard fallback. Use priority or fast to require priority capacity. No entitlement returns 403, exhausted priority limits return 429, and unavailable priority service returns 503. Priority requires an enabled model and an available allocation. Use standard_only to request standard capacity. An omitted field selects standard capacity, unless the customer is configured to default to auto.
+        :param watermarking: Set to true to watermark the generated text.
         :param safe_prompt: Whether to inject a safety prompt before all conversations.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -480,6 +485,7 @@ class Chat(BaseSDK):
             ),
             prompt_cache_key=prompt_cache_key,
             service_tier=service_tier,
+            watermarking=watermarking,
             safe_prompt=safe_prompt,
         )
 
@@ -604,6 +610,7 @@ class Chat(BaseSDK):
         ] = UNSET,
         prompt_cache_key: OptionalNullable[str] = UNSET,
         service_tier: OptionalNullable[models.RequestedServiceTier] = UNSET,
+        watermarking: OptionalNullable[bool] = UNSET,
         safe_prompt: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -643,6 +650,7 @@ class Chat(BaseSDK):
         :param guardrails:
         :param prompt_cache_key:
         :param service_tier: Use auto to request priority capacity with standard fallback. Use priority or fast to require priority capacity. No entitlement returns 403, exhausted priority limits return 429, and unavailable priority service returns 503. Priority requires an enabled model and an available allocation. Use standard_only to request standard capacity. An omitted field selects standard capacity, unless the customer is configured to default to auto.
+        :param watermarking: Set to true to watermark the generated text.
         :param safe_prompt: Whether to inject a safety prompt before all conversations.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -706,6 +714,7 @@ class Chat(BaseSDK):
             ),
             prompt_cache_key=prompt_cache_key,
             service_tier=service_tier,
+            watermarking=watermarking,
             safe_prompt=safe_prompt,
         )
 
@@ -840,6 +849,7 @@ class Chat(BaseSDK):
         ] = UNSET,
         prompt_cache_key: OptionalNullable[str] = UNSET,
         service_tier: OptionalNullable[models.RequestedServiceTier] = UNSET,
+        watermarking: OptionalNullable[bool] = UNSET,
         safe_prompt: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -879,6 +889,7 @@ class Chat(BaseSDK):
         :param guardrails:
         :param prompt_cache_key:
         :param service_tier: Use auto to request priority capacity with standard fallback. Use priority or fast to require priority capacity. No entitlement returns 403, exhausted priority limits return 429, and unavailable priority service returns 503. Priority requires an enabled model and an available allocation. Use standard_only to request standard capacity. An omitted field selects standard capacity, unless the customer is configured to default to auto.
+        :param watermarking: Set to true to watermark the generated text.
         :param safe_prompt: Whether to inject a safety prompt before all conversations.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -942,6 +953,7 @@ class Chat(BaseSDK):
             ),
             prompt_cache_key=prompt_cache_key,
             service_tier=service_tier,
+            watermarking=watermarking,
             safe_prompt=safe_prompt,
         )
 

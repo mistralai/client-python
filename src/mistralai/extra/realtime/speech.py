@@ -162,6 +162,7 @@ class RealtimeSpeechConnection:
         streaming_mode: Optional[RealtimeSpeechStreamingMode] = None,
         expressiveness: Optional[float] = None,
         phoneme_hints: Optional[Dict[str, List[IPAPhoneme]]] = None,
+        watermarking: Optional[bool] = None,
     ) -> None:
         if self._closed:
             raise RuntimeError("Connection is closed")
@@ -173,6 +174,7 @@ class RealtimeSpeechConnection:
             "streaming_mode": streaming_mode,
             "expressiveness": expressiveness,
             "phoneme_hints": phoneme_hints,
+            "watermarking": watermarking,
         }
         fields = {name: value for name, value in fields.items() if value is not None}
         if not fields:
@@ -260,6 +262,7 @@ class RealtimeSpeech:
         streaming_mode: Optional[RealtimeSpeechStreamingMode] = None,
         expressiveness: Optional[float] = None,
         phoneme_hints: Optional[Dict[str, List[IPAPhoneme]]] = None,
+        watermarking: Optional[bool] = None,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
@@ -330,6 +333,7 @@ class RealtimeSpeech:
                 streaming_mode,
                 expressiveness,
                 phoneme_hints,
+                watermarking,
             )
             if any(value is not None for value in session_fields):
                 await connection.update_session(
@@ -339,6 +343,7 @@ class RealtimeSpeech:
                     streaming_mode=streaming_mode,
                     expressiveness=expressiveness,
                     phoneme_hints=phoneme_hints,
+                    watermarking=watermarking,
                 )
 
             return connection
@@ -363,6 +368,7 @@ class RealtimeSpeech:
         streaming_mode: Optional[RealtimeSpeechStreamingMode] = None,
         expressiveness: Optional[float] = None,
         phoneme_hints: Optional[Dict[str, List[IPAPhoneme]]] = None,
+        watermarking: Optional[bool] = None,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
@@ -375,6 +381,7 @@ class RealtimeSpeech:
             streaming_mode=streaming_mode,
             expressiveness=expressiveness,
             phoneme_hints=phoneme_hints,
+            watermarking=watermarking,
             server_url=server_url,
             timeout_ms=timeout_ms,
             http_headers=http_headers,

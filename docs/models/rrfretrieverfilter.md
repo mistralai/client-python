@@ -9,6 +9,12 @@
 value: models.And = /* values here */
 ```
 
+### `models.Contains`
+
+```python
+value: models.Contains = /* values here */
+```
+
 ### `models.Equal`
 
 ```python

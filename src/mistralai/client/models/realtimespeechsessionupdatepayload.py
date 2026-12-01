@@ -30,6 +30,8 @@ class RealtimeSpeechSessionUpdatePayloadTypedDict(TypedDict):
     r"""Audio encoding of speech.audio.delta events. pcm is raw 32-bit float little-endian mono."""
     expressiveness: NotRequired[Nullable[float]]
     r"""Higher values make the delivery more expressive. Minimum 1.0."""
+    watermarking: NotRequired[Nullable[bool]]
+    r"""Apply the server's configured audio watermark. Updates apply before the next synthesis starts."""
     phoneme_hints: NotRequired[Nullable[Dict[str, List[IPAPhoneme]]]]
     r"""Pronunciation hints mapping a (case-sensitive) word to its ordered list of IPA phones. Replaces the current hints; an empty object clears them."""
 
@@ -50,6 +52,9 @@ class RealtimeSpeechSessionUpdatePayload(BaseModel):
     expressiveness: OptionalNullable[float] = UNSET
     r"""Higher values make the delivery more expressive. Minimum 1.0."""
 
+    watermarking: OptionalNullable[bool] = UNSET
+    r"""Apply the server's configured audio watermark. Updates apply before the next synthesis starts."""
+
     phoneme_hints: OptionalNullable[Dict[str, List[IPAPhoneme]]] = UNSET
     r"""Pronunciation hints mapping a (case-sensitive) word to its ordered list of IPA phones. Replaces the current hints; an empty object clears them."""
 
@@ -65,6 +70,7 @@ class RealtimeSpeechSessionUpdatePayload(BaseModel):
                 "streaming_mode",
                 "response_format",
                 "expressiveness",
+                "watermarking",
                 "phoneme_hints",
             ]
         )
@@ -75,6 +81,7 @@ class RealtimeSpeechSessionUpdatePayload(BaseModel):
                 "streaming_mode",
                 "response_format",
                 "expressiveness",
+                "watermarking",
                 "phoneme_hints",
             ]
         )

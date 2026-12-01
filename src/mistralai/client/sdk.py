@@ -29,6 +29,7 @@ if TYPE_CHECKING:
     from mistralai.client.ocr import Ocr
     from mistralai.client.realtime import Realtime
     from mistralai.client.responses import Responses
+    from mistralai.client.watermarking import Watermarking
     from mistralai.client.workflows import Workflows
 
 
@@ -37,6 +38,7 @@ class Mistral(BaseSDK):
 
     beta: "Beta"
     audio: "Audio"
+    watermarking: "Watermarking"
     models: "Models"
     r"""Model Management API"""
     responses: "Responses"
@@ -62,6 +64,7 @@ class Mistral(BaseSDK):
     _sub_sdk_map = {
         "beta": ("mistralai.client.beta", "Beta"),
         "audio": ("mistralai.client.audio", "Audio"),
+        "watermarking": ("mistralai.client.watermarking", "Watermarking"),
         "models": ("mistralai.client.models_", "Models"),
         "responses": ("mistralai.client.responses", "Responses"),
         "realtime": ("mistralai.client.realtime", "Realtime"),

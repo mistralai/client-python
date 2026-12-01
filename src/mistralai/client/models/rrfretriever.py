@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 from .and_ import And, AndTypedDict
+from .contains import Contains, ContainsTypedDict
 from .equal import Equal, EqualTypedDict
 from .in_ import In, InTypedDict
 from .keywordretriever import KeywordRetriever, KeywordRetrieverTypedDict
@@ -49,13 +50,14 @@ RRFRetrieverFilterTypedDict = TypeAliasType(
         NotTypedDict,
         EqualTypedDict,
         InTypedDict,
+        ContainsTypedDict,
         RangeTypedDict,
     ],
 )
 
 
 RRFRetrieverFilter = Annotated[
-    Union[And, Equal, In, Not, Or, Range], Field(discriminator="type")
+    Union[And, Contains, Equal, In, Not, Or, Range], Field(discriminator="type")
 ]
 
 

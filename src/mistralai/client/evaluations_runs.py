@@ -338,6 +338,230 @@ class EvaluationsRuns(BaseSDK):
 
         raise errors.SDKError("Unexpected response received", http_res)
 
+    def compare(
+        self,
+        *,
+        evaluation_slug: str,
+        baseline_run_id: str,
+        candidate_run_ids: Iterable[str],
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.EvaluationRunsComparison:
+        r"""Compare candidate runs against a baseline run of the same evaluation
+
+        Pairs the records of each candidate with the baseline (by dataset record id, then by content) and returns, per candidate and per metric, the difference on the common records and a verdict: `better` or `worse` only when a paired test supports it, otherwise `no_detected_difference`, `not_enough_data` or `not_tested`. Records whose content changed are set aside. Each candidate also gets an overall verdict for CI (`gate`: `pass`, `fail` or `inconclusive`), with coded reasons and a short summary; only metrics with a goal are counted in it (`counts_in_gate`). Every run must belong to the evaluation (`EVALUATION_RUN_NOT_IN_EVALUATION` otherwise); at most 10 candidates, and at most 250,000 record scores read in total (`COMPARISON_WORK_LIMIT_EXCEEDED` otherwise). What the comparison cannot see: the uncertainty covers the sampling of records only, not a model that changed behind the same alias, a judge that changed, or a file that changed behind a URL. Only the mean of a score and the share of records that meet a goal are tested: pass@k and pass^k show their difference without a verdict, and percentiles, classification metrics and run-level evaluators are not compared yet.
+
+        :param evaluation_slug:
+        :param baseline_run_id:
+        :param candidate_run_ids:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if timeout_ms is None:
+            timeout_ms = 300000
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.CompareEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsComparePostRequest(
+            evaluation_slug=evaluation_slug,
+            compare_evaluation_runs_request=models.CompareEvaluationRunsRequest(
+                baseline_run_id=baseline_run_id,
+                candidate_run_ids=utils.unmarshal(candidate_run_ids, List[str]),
+            ),
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/v1/observability/evaluations_v2/{evaluation_slug}/runs/compare",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.compare_evaluation_runs_request,
+                False,
+                False,
+                "json",
+                models.CompareEvaluationRunsRequest,
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="compare_evaluation_runs_v2_v1_observability_evaluations_v2__evaluation_slug__runs_compare_post",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, models.Security
+                ),
+                tags=["beta.observability.evaluations.runs"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.EvaluationRunsComparison, http_res)
+        if utils.match_response(
+            http_res, ["400", "404", "408", "409", "422"], "application/json"
+        ):
+            response_data = unmarshal_json_response(
+                errors.ObservabilityErrorData, http_res
+            )
+            raise errors.ObservabilityError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKError("Unexpected response received", http_res)
+
+    async def compare_async(
+        self,
+        *,
+        evaluation_slug: str,
+        baseline_run_id: str,
+        candidate_run_ids: Iterable[str],
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.EvaluationRunsComparison:
+        r"""Compare candidate runs against a baseline run of the same evaluation
+
+        Pairs the records of each candidate with the baseline (by dataset record id, then by content) and returns, per candidate and per metric, the difference on the common records and a verdict: `better` or `worse` only when a paired test supports it, otherwise `no_detected_difference`, `not_enough_data` or `not_tested`. Records whose content changed are set aside. Each candidate also gets an overall verdict for CI (`gate`: `pass`, `fail` or `inconclusive`), with coded reasons and a short summary; only metrics with a goal are counted in it (`counts_in_gate`). Every run must belong to the evaluation (`EVALUATION_RUN_NOT_IN_EVALUATION` otherwise); at most 10 candidates, and at most 250,000 record scores read in total (`COMPARISON_WORK_LIMIT_EXCEEDED` otherwise). What the comparison cannot see: the uncertainty covers the sampling of records only, not a model that changed behind the same alias, a judge that changed, or a file that changed behind a URL. Only the mean of a score and the share of records that meet a goal are tested: pass@k and pass^k show their difference without a verdict, and percentiles, classification metrics and run-level evaluators are not compared yet.
+
+        :param evaluation_slug:
+        :param baseline_run_id:
+        :param candidate_run_ids:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if timeout_ms is None:
+            timeout_ms = 300000
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.CompareEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsComparePostRequest(
+            evaluation_slug=evaluation_slug,
+            compare_evaluation_runs_request=models.CompareEvaluationRunsRequest(
+                baseline_run_id=baseline_run_id,
+                candidate_run_ids=utils.unmarshal(candidate_run_ids, List[str]),
+            ),
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/v1/observability/evaluations_v2/{evaluation_slug}/runs/compare",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.compare_evaluation_runs_request,
+                False,
+                False,
+                "json",
+                models.CompareEvaluationRunsRequest,
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="compare_evaluation_runs_v2_v1_observability_evaluations_v2__evaluation_slug__runs_compare_post",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, models.Security
+                ),
+                tags=["beta.observability.evaluations.runs"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.EvaluationRunsComparison, http_res)
+        if utils.match_response(
+            http_res, ["400", "404", "408", "409", "422"], "application/json"
+        ):
+            response_data = unmarshal_json_response(
+                errors.ObservabilityErrorData, http_res
+            )
+            raise errors.ObservabilityError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKError("Unexpected response received", http_res)
+
     def search_all(
         self,
         *,
