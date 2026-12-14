@@ -1,6 +1,8 @@
-# DeploymentMistralCloudBackendSpec
+# ~~DeploymentMistralCloudBackendSpec~~
 
-Worker configuration for the Mistral Cloud backend.
+Deprecated nested form of the spec's 'build_directory', 'dockerfile_path' and 'secrets'.
+
+> :warning: **DEPRECATED**: This will be removed in a future release, please migrate away from it as soon as possible.
 
 
 ## Fields

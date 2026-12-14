@@ -3,16 +3,16 @@
 from __future__ import annotations
 from .scoreoperator import ScoreOperator
 from mistralai.client.types import BaseModel
-from typing import Union
+from typing import List, Union
 from typing_extensions import TypeAliasType, TypedDict
 
 
 ScoreFilterValueTypedDict = TypeAliasType(
-    "ScoreFilterValueTypedDict", Union[float, str]
+    "ScoreFilterValueTypedDict", Union[float, str, List[str]]
 )
 
 
-ScoreFilterValue = TypeAliasType("ScoreFilterValue", Union[float, str])
+ScoreFilterValue = TypeAliasType("ScoreFilterValue", Union[float, str, List[str]])
 
 
 class ScoreFilterTypedDict(TypedDict):

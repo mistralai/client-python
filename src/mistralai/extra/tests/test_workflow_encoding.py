@@ -1277,3 +1277,26 @@ def test_encoding_hook_refuses_schedule_operation_without_schedule_object(
         WorkflowEncodingHook().before_request(
             _before_request_context(client, SCHEDULE_WORKFLOW_OPERATION_ID), request
         )
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("encoding", ["utf-16", "utf-16-be", "utf-32"])
+async def test_payload_encoder_partially_encrypts_non_utf8_json(encoding):
+    encoder = PayloadEncoder(
+        WorkflowEncodingConfig(
+            payload_encryption=PayloadEncryptionConfig(
+                mode=PayloadEncryptionMode.PARTIAL,
+                main_key=SecretStr("0" * 64),
+            )
+        )
+    )
+    payload = {"secret": EncryptedStrField(data="secret value").model_dump()}
+
+    encoded, encoding_options = await encoder.encode_payload_content(
+        json.dumps(payload).encode(encoding)
+    )
+
+    assert encoding_options == [EncodedPayloadOptions.PARTIALLY_ENCRYPTED]
+    assert json.loads(
+        await encoder.decode_payload_content(encoded, encoding_options)
+    ) == payload

@@ -24,7 +24,11 @@ from mistralai.client.models import (
     TurnDetectionStartEvent,
 )
 
-from .connection import UnknownRealtimeEvent, RealtimeConnection
+from .connection import (
+    RealtimeConnection,
+    TranscriptionFlushDoneEvent,
+    UnknownRealtimeEvent,
+)
 from .speech import (
     RealtimeSpeech,
     RealtimeSpeechConnection,
@@ -50,6 +54,7 @@ __all__ = [
     "TurnDetectionStartEvent",
     "RealtimeConnection",
     "RealtimeTranscription",
+    "TranscriptionFlushDoneEvent",
     "UnknownRealtimeEvent",
     "RealtimeSpeech",
     "RealtimeSpeechConnection",

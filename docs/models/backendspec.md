@@ -1,6 +1,6 @@
 # BackendSpec
 
-Backend-specific configuration. 'mistral_cloud' is Mistral Cloud; 'kubernetes' is a deployment that already runs on Kubernetes.
+Deprecated: read 'build_directory', 'dockerfile_path' and 'secrets' on the spec instead. Always 'mistral_cloud'.
 
 
 ## Supported Types

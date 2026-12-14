@@ -15,3 +15,4 @@ value: ScoreOperator = "gt"
 - `"lt"`
 - `"lte"`
 - `"eq"`
+- `"in"`

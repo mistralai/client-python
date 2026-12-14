@@ -18,7 +18,7 @@ from mistralai.client.types import (
 from mistralai.client.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
 from typing import List, Literal, Optional, Union
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import NotRequired, TypedDict, deprecated
 
 
 DeploymentMistralCloudBackendSpecType = Union[
@@ -30,8 +30,11 @@ DeploymentMistralCloudBackendSpecType = Union[
 ]
 
 
+@deprecated(
+    "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+)
 class DeploymentMistralCloudBackendSpecTypedDict(TypedDict):
-    r"""Worker configuration for the Mistral Cloud backend."""
+    r"""Deprecated nested form of the spec's 'build_directory', 'dockerfile_path' and 'secrets'."""
 
     type: NotRequired[DeploymentMistralCloudBackendSpecType]
     build_directory: NotRequired[Nullable[str]]
@@ -42,8 +45,11 @@ class DeploymentMistralCloudBackendSpecTypedDict(TypedDict):
     r"""Secrets to bind to the worker, as 'secret:workspace:<NAME>' references. Each is available during build and run: as a Dockerfile build arg (declare a matching 'ARG') and as an env var. On update, the field carries the complete set: send the full list to rebind, an empty list to unbind all, omit it to leave the bindings unchanged."""
 
 
+@deprecated(
+    "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+)
 class DeploymentMistralCloudBackendSpec(BaseModel):
-    r"""Worker configuration for the Mistral Cloud backend."""
+    r"""Deprecated nested form of the spec's 'build_directory', 'dockerfile_path' and 'secrets'."""
 
     type: Optional[DeploymentMistralCloudBackendSpecType] = "mistral_cloud"
 

@@ -27,7 +27,7 @@ class ServiceAccounts(BaseSDK):
 
         Create a service account in a workspace. Requires the Workspace admin (`workspace_admin`) role.
 
-        :param name:
+        :param name: Workspace-unique, immutable slug: a lowercase letter followed by lowercase letters, digits, or hyphens, 2-63 characters total. The `agent-` prefix is reserved for agent service accounts, so new non-agent service accounts cannot use it.
         :param workspace_id:
         :param description:
         :param role_ids: Workspace role UUIDs to assign. Omitted or empty lists default to member, which grants no role permissions. Workspace-wide sharing may still grant access.
@@ -134,7 +134,7 @@ class ServiceAccounts(BaseSDK):
 
         Create a service account in a workspace. Requires the Workspace admin (`workspace_admin`) role.
 
-        :param name:
+        :param name: Workspace-unique, immutable slug: a lowercase letter followed by lowercase letters, digits, or hyphens, 2-63 characters total. The `agent-` prefix is reserved for agent service accounts, so new non-agent service accounts cannot use it.
         :param workspace_id:
         :param description:
         :param role_ids: Workspace role UUIDs to assign. Omitted or empty lists default to member, which grants no role permissions. Workspace-wide sharing may still grant access.
@@ -234,6 +234,7 @@ class ServiceAccounts(BaseSDK):
         include_deleted: Optional[bool] = False,
         q: OptionalNullable[str] = UNSET,
         order: Optional[models.SortOrder] = None,
+        kind: OptionalNullable[models.ServiceAccountKind] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -248,7 +249,8 @@ class ServiceAccounts(BaseSDK):
         admin (`organization_admin`) role instead.
 
         ``q`` narrows the list to accounts whose name or description contains it. ``order``
-        sorts by creation time (ascending by default).
+        sorts by creation time (ascending by default). ``kind`` narrows the list to one
+        kind of service account; omitted, every kind is returned.
 
         :param offset:
         :param limit:
@@ -256,6 +258,7 @@ class ServiceAccounts(BaseSDK):
         :param include_deleted:
         :param q:
         :param order: Direction to sort a service-account listing by creation time.
+        :param kind: Immutable kind of a service account, set at creation.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -279,6 +282,7 @@ class ServiceAccounts(BaseSDK):
             include_deleted=include_deleted,
             q=q,
             order=order,
+            kind=kind,
             offset=offset,
             limit=limit,
         )
@@ -349,6 +353,7 @@ class ServiceAccounts(BaseSDK):
                 include_deleted=include_deleted,
                 q=q,
                 order=order,
+                kind=kind,
                 retries=retries,
                 server_url=server_url,
                 timeout_ms=timeout_ms,
@@ -386,6 +391,7 @@ class ServiceAccounts(BaseSDK):
         include_deleted: Optional[bool] = False,
         q: OptionalNullable[str] = UNSET,
         order: Optional[models.SortOrder] = None,
+        kind: OptionalNullable[models.ServiceAccountKind] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -400,7 +406,8 @@ class ServiceAccounts(BaseSDK):
         admin (`organization_admin`) role instead.
 
         ``q`` narrows the list to accounts whose name or description contains it. ``order``
-        sorts by creation time (ascending by default).
+        sorts by creation time (ascending by default). ``kind`` narrows the list to one
+        kind of service account; omitted, every kind is returned.
 
         :param offset:
         :param limit:
@@ -408,6 +415,7 @@ class ServiceAccounts(BaseSDK):
         :param include_deleted:
         :param q:
         :param order: Direction to sort a service-account listing by creation time.
+        :param kind: Immutable kind of a service account, set at creation.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -431,6 +439,7 @@ class ServiceAccounts(BaseSDK):
             include_deleted=include_deleted,
             q=q,
             order=order,
+            kind=kind,
             offset=offset,
             limit=limit,
         )
@@ -504,6 +513,7 @@ class ServiceAccounts(BaseSDK):
                 include_deleted=include_deleted,
                 q=q,
                 order=order,
+                kind=kind,
                 retries=retries,
                 server_url=server_url,
                 timeout_ms=timeout_ms,
@@ -1330,6 +1340,394 @@ class ServiceAccounts(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "204", "*"):
             return
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.HTTPValidationErrorData, http_res
+            )
+            raise errors.HTTPValidationError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKError("Unexpected response received", http_res)
+
+    def suspend(
+        self,
+        *,
+        service_account_id: str,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.ServiceAccount:
+        r"""Suspend Service Account
+
+        Suspend a service account so it can no longer authenticate, until it is resumed.
+
+        Requires the Workspace admin (`workspace_admin`) role.
+
+        :param service_account_id:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if timeout_ms is None:
+            timeout_ms = 300000
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.SuspendServiceAccountV1ServiceAccountsServiceAccountIDSuspendPostRequest(
+            service_account_id=service_account_id,
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/v1/service-accounts/{service_account_id}/suspend",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="suspend_service_account_v1_service_accounts__service_account_id__suspend_post",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, models.Security
+                ),
+                tags=["beta.service_accounts"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.ServiceAccount, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.HTTPValidationErrorData, http_res
+            )
+            raise errors.HTTPValidationError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKError("Unexpected response received", http_res)
+
+    async def suspend_async(
+        self,
+        *,
+        service_account_id: str,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.ServiceAccount:
+        r"""Suspend Service Account
+
+        Suspend a service account so it can no longer authenticate, until it is resumed.
+
+        Requires the Workspace admin (`workspace_admin`) role.
+
+        :param service_account_id:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if timeout_ms is None:
+            timeout_ms = 300000
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.SuspendServiceAccountV1ServiceAccountsServiceAccountIDSuspendPostRequest(
+            service_account_id=service_account_id,
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/v1/service-accounts/{service_account_id}/suspend",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="suspend_service_account_v1_service_accounts__service_account_id__suspend_post",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, models.Security
+                ),
+                tags=["beta.service_accounts"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.ServiceAccount, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.HTTPValidationErrorData, http_res
+            )
+            raise errors.HTTPValidationError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKError("Unexpected response received", http_res)
+
+    def resume(
+        self,
+        *,
+        service_account_id: str,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.ServiceAccount:
+        r"""Resume Service Account
+
+        Resume a suspended service account so it can authenticate again.
+
+        Requires the Workspace admin (`workspace_admin`) role.
+
+        :param service_account_id:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if timeout_ms is None:
+            timeout_ms = 300000
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ResumeServiceAccountV1ServiceAccountsServiceAccountIDResumePostRequest(
+            service_account_id=service_account_id,
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/v1/service-accounts/{service_account_id}/resume",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="resume_service_account_v1_service_accounts__service_account_id__resume_post",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, models.Security
+                ),
+                tags=["beta.service_accounts"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.ServiceAccount, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.HTTPValidationErrorData, http_res
+            )
+            raise errors.HTTPValidationError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKError("Unexpected response received", http_res)
+
+    async def resume_async(
+        self,
+        *,
+        service_account_id: str,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.ServiceAccount:
+        r"""Resume Service Account
+
+        Resume a suspended service account so it can authenticate again.
+
+        Requires the Workspace admin (`workspace_admin`) role.
+
+        :param service_account_id:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if timeout_ms is None:
+            timeout_ms = 300000
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ResumeServiceAccountV1ServiceAccountsServiceAccountIDResumePostRequest(
+            service_account_id=service_account_id,
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/v1/service-accounts/{service_account_id}/resume",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="resume_service_account_v1_service_accounts__service_account_id__resume_post",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, models.Security
+                ),
+                tags=["beta.service_accounts"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.ServiceAccount, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
                 errors.HTTPValidationErrorData, http_res

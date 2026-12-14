@@ -9,6 +9,8 @@
 * [get](#get) - Get Trigger
 * [delete](#delete) - Delete Trigger
 * [list_events](#list_events) - List Trigger Events
+* [deactivate](#deactivate) - Deactivate Trigger
+* [activate](#activate) - Activate Trigger
 
 ## create
 
@@ -46,6 +48,8 @@ with Mistral(
 | `owner_type`                                                                                      | [models.TriggersOwnerType](../../models/triggersownertype.md)                                     | :heavy_check_mark:                                                                                | N/A                                                                                               |
 | `title`                                                                                           | *str*                                                                                             | :heavy_check_mark:                                                                                | Human-readable title of the trigger                                                               |
 | `filters`                                                                                         | *OptionalNullable[str]*                                                                           | :heavy_minus_sign:                                                                                | jmespath expression to filter events, e.g. event_type == 'push' && repository.name == 'dashboard' |
+| `description`                                                                                     | *OptionalNullable[str]*                                                                           | :heavy_minus_sign:                                                                                | What this trigger is for. Surrounding whitespace is trimmed; a blank value is stored as null.     |
+| `metadata`                                                                                        | Dict[str, *Any*]                                                                                  | :heavy_minus_sign:                                                                                | Optional key-value metadata for this trigger, at most 16 KiB as JSON.                             |
 | `retries`                                                                                         | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                  | :heavy_minus_sign:                                                                                | Configuration to override the default retry behavior of the client.                               |
 
 ### Response
@@ -213,6 +217,93 @@ with Mistral(
 ### Response
 
 **[models.TriggerEventList](../../models/triggereventlist.md)**
+
+### Errors
+
+| Error Type                 | Status Code                | Content Type               |
+| -------------------------- | -------------------------- | -------------------------- |
+| errors.HTTPValidationError | 422                        | application/json           |
+| errors.SDKError            | 4XX, 5XX                   | \*/\*                      |
+
+## deactivate
+
+Deactivate a trigger: its events don't run its action, and its schedule doesn't run, until it is activated again.
+
+A trigger already deactivated is returned unchanged, including one deactivated after repeated failures.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="deactivate_trigger_v1_triggers__trigger_id__deactivate_post" method="post" path="/v1/triggers/{trigger_id}/deactivate" -->
+```python
+from mistralai.client import Mistral
+import os
+
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY"),
+) as mistral:
+
+    res = mistral.beta.triggers.deactivate(trigger_id="8be3a21f-0d77-41aa-8394-39f5a9bd1ae6")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `trigger_id`                                                        | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.Trigger](../../models/trigger.md)**
+
+### Errors
+
+| Error Type                 | Status Code                | Content Type               |
+| -------------------------- | -------------------------- | -------------------------- |
+| errors.HTTPValidationError | 422                        | application/json           |
+| errors.SDKError            | 4XX, 5XX                   | \*/\*                      |
+
+## activate
+
+Activate a trigger, whether a user deactivated it or it was deactivated after repeated failures.
+
+A deactivated scheduled trigger is scheduled again from now: runs missed while it was deactivated don't run. An
+active trigger is returned unchanged.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="activate_trigger_v1_triggers__trigger_id__activate_post" method="post" path="/v1/triggers/{trigger_id}/activate" -->
+```python
+from mistralai.client import Mistral
+import os
+
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY"),
+) as mistral:
+
+    res = mistral.beta.triggers.activate(trigger_id="03b8815b-4f70-4f9e-bae2-7e237b097888")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `trigger_id`                                                        | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.Trigger](../../models/trigger.md)**
 
 ### Errors
 

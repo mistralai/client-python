@@ -1,6 +1,6 @@
 [project]
 name = "mistralai"
-version = "3.11.0"
+version = "3.12.0"
 description = "Python Client SDK for the Mistral AI API."
 authors = [{ name = "Mistral" }]
 requires-python = ">=3.10"
@@ -23,7 +23,7 @@ voice-agents = [
     "pyaudio>=0.2.14,<0.3.0",
 ]
 gcp = [
-    "google-auth >=2.27.0",
+    "google-auth >=2.63.2",
     "requests >=2.32.3",
 ]
 mcp = [

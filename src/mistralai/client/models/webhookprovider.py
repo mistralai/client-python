@@ -16,6 +16,7 @@ WebhookProvider = Union[
         "ashby",
         "whatsapp",
         "rootly",
+        "google_pubsub",
         "custom",
     ],
     UnrecognizedStr,

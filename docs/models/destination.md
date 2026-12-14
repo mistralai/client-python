@@ -3,6 +3,12 @@
 
 ## Supported Types
 
+### `models.AmazonConnectDestination`
+
+```python
+value: models.AmazonConnectDestination = /* values here */
+```
+
 ### `models.PhoneDestination`
 
 ```python

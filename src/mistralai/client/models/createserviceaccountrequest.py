@@ -18,6 +18,7 @@ from typing_extensions import NotRequired, TypedDict
 
 class CreateServiceAccountRequestTypedDict(TypedDict):
     name: str
+    r"""Workspace-unique, immutable slug: a lowercase letter followed by lowercase letters, digits, or hyphens, 2-63 characters total. The `agent-` prefix is reserved for agent service accounts, so new non-agent service accounts cannot use it."""
     workspace_id: str
     description: NotRequired[Nullable[str]]
     role_ids: NotRequired[List[str]]
@@ -26,6 +27,7 @@ class CreateServiceAccountRequestTypedDict(TypedDict):
 
 class CreateServiceAccountRequest(BaseModel):
     name: str
+    r"""Workspace-unique, immutable slug: a lowercase letter followed by lowercase letters, digits, or hyphens, 2-63 characters total. The `agent-` prefix is reserved for agent service accounts, so new non-agent service accounts cannot use it."""
 
     workspace_id: str
 

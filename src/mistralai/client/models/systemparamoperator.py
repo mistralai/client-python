@@ -11,4 +11,5 @@ SystemParamOperator = Literal[
     "gte",
     "lt",
     "lte",
+    "in",
 ]

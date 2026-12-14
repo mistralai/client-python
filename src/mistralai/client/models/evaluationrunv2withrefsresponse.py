@@ -62,6 +62,8 @@ class EvaluationRunV2WithRefsResponseTypedDict(TypedDict):
     optimization: NotRequired[Nullable[RunOptimizationRefTypedDict]]
     evaluation: NotRequired[Nullable[RunEvaluationSummaryTypedDict]]
     project: NotRequired[Nullable[RunProjectSummaryTypedDict]]
+    organization_id: NotRequired[Nullable[str]]
+    workspace_id: NotRequired[Nullable[str]]
 
 
 class EvaluationRunV2WithRefsResponse(BaseModel):
@@ -123,6 +125,10 @@ class EvaluationRunV2WithRefsResponse(BaseModel):
 
     project: OptionalNullable[RunProjectSummary] = UNSET
 
+    organization_id: OptionalNullable[str] = UNSET
+
+    workspace_id: OptionalNullable[str] = UNSET
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -146,6 +152,8 @@ class EvaluationRunV2WithRefsResponse(BaseModel):
                 "optimization",
                 "evaluation",
                 "project",
+                "organization_id",
+                "workspace_id",
             ]
         )
         nullable_fields = set(
@@ -162,6 +170,8 @@ class EvaluationRunV2WithRefsResponse(BaseModel):
                 "optimization",
                 "evaluation",
                 "project",
+                "organization_id",
+                "workspace_id",
             ]
         )
         exclude_none = current_exclude_none()

@@ -7,6 +7,7 @@
 * [list_runs](#list_runs) - List Runs
 * [get_run](#get_run) - Get Run
 * [get_run_history](#get_run_history) - Get Run History
+* [stream_run_history](#stream_run_history) - Stream Run History
 
 ## list_runs
 
@@ -143,6 +144,52 @@ with Mistral(
 ### Response
 
 **[Any](../../models/.md)**
+
+### Errors
+
+| Error Type                 | Status Code                | Content Type               |
+| -------------------------- | -------------------------- | -------------------------- |
+| errors.HTTPValidationError | 422                        | application/json           |
+| errors.SDKError            | 4XX, 5XX                   | \*/\*                      |
+
+## stream_run_history
+
+Stream Run History
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="stream_run_history" method="get" path="/v1/workflows/runs/{run_id}/history/stream" -->
+```python
+from mistralai.client import Mistral
+import os
+
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY"),
+) as mistral:
+
+    res = mistral.workflows.runs.stream_run_history(run_id="22d1d4e4-87c2-4e9c-8124-15d66f1ba9a3", decode_payloads=False)
+
+    with res as event_stream:
+        for event in event_stream:
+            # handle event
+            print(event, flush=True)
+
+```
+
+### Parameters
+
+| Parameter                                                                                                    | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `run_id`                                                                                                     | *str*                                                                                                        | :heavy_check_mark:                                                                                           | N/A                                                                                                          |
+| `decode_payloads`                                                                                            | *Optional[bool]*                                                                                             | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
+| `last_event_id_query_parameter`                                                                              | *OptionalNullable[str]*                                                                                      | :heavy_minus_sign:                                                                                           | Resume after this Temporal event ID (exclusive) for the same run.                                            |
+| `last_event_id`                                                                                              | *OptionalNullable[str]*                                                                                      | :heavy_minus_sign:                                                                                           | Resume after this Temporal event ID (exclusive) for the same run. Takes precedence over the query parameter. |
+| `retries`                                                                                                    | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                             | :heavy_minus_sign:                                                                                           | Configuration to override the default retry behavior of the client.                                          |
+
+### Response
+
+**[Union[eventstreaming.EventStream[models.StreamRunHistoryResponseBody], eventstreaming.EventStreamAsync[models.StreamRunHistoryResponseBody]]](../../models/.md)**
 
 ### Errors
 

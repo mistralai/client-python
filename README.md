@@ -503,7 +503,8 @@ print(res.choices[0].message.content)
 * [create](docs/sdks/audiosessions/README.md#create) - Create an agent session
 * [get](docs/sdks/audiosessions/README.md#get) - Get session status
 * [update](docs/sdks/audiosessions/README.md#update) - Update a live agent session
-* [close](docs/sdks/audiosessions/README.md#close) - Stop an agent session
+* [~~delete~~](docs/sdks/audiosessions/README.md#delete) - Stop an agent session :warning: **Deprecated** Use [close](docs/sdks/audiosessions/README.md#close) instead.
+* [close](docs/sdks/audiosessions/README.md#close) - Close an agent session
 
 ### [Audio.Speech](docs/sdks/speech/README.md)
 
@@ -547,10 +548,15 @@ print(res.choices[0].message.content)
 * [list_version_aliases](docs/sdks/betaagents/README.md#list_version_aliases) - List all aliases for an agent.
 * [delete_version_alias](docs/sdks/betaagents/README.md#delete_version_alias) - Delete an agent version alias.
 
+### [Beta.ApiKeys](docs/sdks/apikeys/README.md)
+
+* [self_revoke](docs/sdks/apikeys/README.md#self_revoke) - Permanently revoke the API key making this request
+
 ### [Beta.Billing](docs/sdks/billing/README.md)
 
-* [get_budget](docs/sdks/billing/README.md#get_budget) - Get Budget
 * [get_subscription](docs/sdks/billing/README.md#get_subscription) - Get Subscription
+* [get_budget](docs/sdks/billing/README.md#get_budget) - Get Budget
+* [get_my_spending_limits](docs/sdks/billing/README.md#get_my_spending_limits) - Get My Spending Limits
 
 ### [Beta.Connectors](docs/sdks/connectors/README.md)
 
@@ -586,6 +592,8 @@ print(res.choices[0].message.content)
 * [delete](docs/sdks/searchindexes/README.md#delete) - Delete a managed index
 * [ingest_documents](docs/sdks/searchindexes/README.md#ingest_documents) - Ingest documents into a managed index
 * [delete_documents](docs/sdks/searchindexes/README.md#delete_documents) - Delete documents from a managed index
+* [delete_documents_by_filter](docs/sdks/searchindexes/README.md#delete_documents_by_filter) - Delete the documents of a search index that match a filter
+* [update_document](docs/sdks/searchindexes/README.md#update_document) - Update a document's fields in a managed index
 * [search](docs/sdks/searchindexes/README.md#search) - Search a managed index
 * [navigate](docs/sdks/searchindexes/README.md#navigate) - Navigate to adjacent chunks
 * [read](docs/sdks/searchindexes/README.md#read) - Read chunks within a span
@@ -692,7 +700,6 @@ print(res.choices[0].message.content)
 #### [Beta.Observability.Evaluations.Runs](docs/sdks/evaluationsruns/README.md)
 
 * [search](docs/sdks/evaluationsruns/README.md#search) - Search evaluation runs with filters
-* [compare](docs/sdks/evaluationsruns/README.md#compare) - Compare candidate runs against a baseline run of the same evaluation
 * [search_all](docs/sdks/evaluationsruns/README.md#search_all) - Search evaluation runs across all evaluations
 * [get](docs/sdks/evaluationsruns/README.md#get) - Get a specific evaluation run by ID
 * [get_statistics](docs/sdks/evaluationsruns/README.md#get_statistics) - Get statistics for a specific evaluation run
@@ -704,6 +711,10 @@ print(res.choices[0].message.content)
 * [create](docs/sdks/scorers/README.md#create) - Create a scorer
 * [get](docs/sdks/scorers/README.md#get) - Get a scorer by slug
 * [update](docs/sdks/scorers/README.md#update) - Edit a scorer
+* [delete](docs/sdks/scorers/README.md#delete) - Delete a scorer
+* [get_version](docs/sdks/scorers/README.md#get_version) - Get one version of a scorer
+* [list_templates](docs/sdks/scorers/README.md#list_templates) - List Mistral scorer templates
+* [get_template](docs/sdks/scorers/README.md#get_template) - Get a Mistral scorer template by slug
 
 ### [Beta.Observability.Logs](docs/sdks/logs/README.md)
 
@@ -761,6 +772,8 @@ print(res.choices[0].message.content)
 * [get](docs/sdks/serviceaccounts/README.md#get) - Get Service Account
 * [update](docs/sdks/serviceaccounts/README.md#update) - Update Service Account
 * [delete](docs/sdks/serviceaccounts/README.md#delete) - Delete Service Account
+* [suspend](docs/sdks/serviceaccounts/README.md#suspend) - Suspend Service Account
+* [resume](docs/sdks/serviceaccounts/README.md#resume) - Resume Service Account
 * [set_roles](docs/sdks/serviceaccounts/README.md#set_roles) - Set Service Account Roles
 * [list_roles](docs/sdks/serviceaccounts/README.md#list_roles) - List Service Account Roles
 
@@ -783,6 +796,8 @@ print(res.choices[0].message.content)
 * [get](docs/sdks/triggers/README.md#get) - Get Trigger
 * [delete](docs/sdks/triggers/README.md#delete) - Delete Trigger
 * [list_events](docs/sdks/triggers/README.md#list_events) - List Trigger Events
+* [deactivate](docs/sdks/triggers/README.md#deactivate) - Deactivate Trigger
+* [activate](docs/sdks/triggers/README.md#activate) - Activate Trigger
 
 ### [Beta.Users](docs/sdks/users/README.md)
 
@@ -927,6 +942,7 @@ print(res.choices[0].message.content)
 * [list_runs](docs/sdks/workflowsruns/README.md#list_runs) - List Runs
 * [get_run](docs/sdks/workflowsruns/README.md#get_run) - Get Run
 * [get_run_history](docs/sdks/workflowsruns/README.md#get_run_history) - Get Run History
+* [stream_run_history](docs/sdks/workflowsruns/README.md#stream_run_history) - Stream Run History
 
 #### [Workflows.Schedules](docs/sdks/schedules/README.md)
 
@@ -1177,7 +1193,7 @@ with Mistral(
 **Primary error:**
 * [`MistralError`](./src/mistralai/client/errors/mistralerror.py): The base class for HTTP error responses.
 
-<details><summary>Less common errors (8)</summary>
+<details><summary>Less common errors (11)</summary>
 
 <br />
 
@@ -1188,9 +1204,12 @@ with Mistral(
 
 
 **Inherit from [`MistralError`](./src/mistralai/client/errors/mistralerror.py)**:
-* [`HTTPValidationError`](./src/mistralai/client/errors/httpvalidationerror.py): Validation Error. Status code `422`. Applicable to 189 of 303 methods.*
-* [`ObservabilityError`](./src/mistralai/client/errors/observabilityerror.py): Bad Request - Invalid request parameters or data. Applicable to 64 of 303 methods.*
-* [`ConnectorErrorResponse`](./src/mistralai/client/errors/connectorerrorresponse.py): Applicable to 4 of 303 methods.*
+* [`HTTPValidationError`](./src/mistralai/client/errors/httpvalidationerror.py): Status code `422`. Applicable to 197 of 316 methods.*
+* [`ObservabilityError`](./src/mistralai/client/errors/observabilityerror.py): Bad Request - Invalid request parameters or data. Applicable to 67 of 316 methods.*
+* [`ConnectorErrorResponse`](./src/mistralai/client/errors/connectorerrorresponse.py): Applicable to 4 of 316 methods.*
+* [`DocumentNotFoundResponseError`](./src/mistralai/client/errors/documentnotfoundresponseerror.py): The index holds no document with this id. Status code `404`. Applicable to 1 of 316 methods.*
+* [`IndexNotFoundResponseError`](./src/mistralai/client/errors/indexnotfoundresponseerror.py): The index does not exist, or the caller may not see it. Status code `404`. Applicable to 1 of 316 methods.*
+* [`IndexRefusedResponseError`](./src/mistralai/client/errors/indexrefusedresponseerror.py): The index refused the request; the detail says why. Applicable to 1 of 316 methods.*
 * [`ResponseValidationError`](./src/mistralai/client/errors/responsevalidationerror.py): Type mismatch between the response data and the expected Pydantic model. Provides access to the Pydantic validation error via the `cause` attribute.
 
 </details>

@@ -463,8 +463,13 @@ class Users(BaseSDK):
     ) -> Optional[models.UsersAPIListWorkspacesResponse]:
         r"""List Workspaces
 
-        List every workspace the authenticated user is a member of, across all
-        their organizations, each tagged with the organization it belongs to.
+        List every workspace the authenticated user can act in, across all their
+        organizations, each tagged with the organization it belongs to.
+
+        Access is the same rule the auth middleware enforces on a request that
+        names a workspace: an organization admin reaches every workspace in that
+        organization, anyone else reaches the ones held directly or through a
+        group, including grants inherited from an ancestor group.
 
         :param security:
         :param organization_id: Return only workspaces belonging to this organization.
@@ -593,8 +598,13 @@ class Users(BaseSDK):
     ) -> Optional[models.UsersAPIListWorkspacesResponse]:
         r"""List Workspaces
 
-        List every workspace the authenticated user is a member of, across all
-        their organizations, each tagged with the organization it belongs to.
+        List every workspace the authenticated user can act in, across all their
+        organizations, each tagged with the organization it belongs to.
+
+        Access is the same rule the auth middleware enforces on a request that
+        names a workspace: an organization admin reaches every workspace in that
+        organization, anyone else reaches the ones held directly or through a
+        group, including grants inherited from an ancestor group.
 
         :param security:
         :param organization_id: Return only workspaces belonging to this organization.

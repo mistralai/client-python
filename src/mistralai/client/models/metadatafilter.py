@@ -3,22 +3,33 @@
 from __future__ import annotations
 from .systemparamoperator import SystemParamOperator
 from mistralai.client.types import BaseModel
-from typing import Union
+from typing import List, Union
 from typing_extensions import TypeAliasType, TypedDict
 
 
-MetadataFilterValueTypedDict = TypeAliasType(
-    "MetadataFilterValueTypedDict", Union[float, str, bool]
+MetadataFilterValue1TypedDict = TypeAliasType(
+    "MetadataFilterValue1TypedDict", Union[float, str, bool]
 )
 
 
-MetadataFilterValue = TypeAliasType("MetadataFilterValue", Union[float, str, bool])
+MetadataFilterValue1 = TypeAliasType("MetadataFilterValue1", Union[float, str, bool])
+
+
+MetadataFilterValue2TypedDict = TypeAliasType(
+    "MetadataFilterValue2TypedDict",
+    Union[float, str, bool, List[MetadataFilterValue1TypedDict]],
+)
+
+
+MetadataFilterValue2 = TypeAliasType(
+    "MetadataFilterValue2", Union[float, str, bool, List[MetadataFilterValue1]]
+)
 
 
 class MetadataFilterTypedDict(TypedDict):
     key: str
     operator: SystemParamOperator
-    value: MetadataFilterValueTypedDict
+    value: MetadataFilterValue2TypedDict
 
 
 class MetadataFilter(BaseModel):
@@ -26,4 +37,4 @@ class MetadataFilter(BaseModel):
 
     operator: SystemParamOperator
 
-    value: MetadataFilterValue
+    value: MetadataFilterValue2

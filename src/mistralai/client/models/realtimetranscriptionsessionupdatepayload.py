@@ -19,6 +19,8 @@ from typing_extensions import NotRequired, TypedDict
 
 
 class RealtimeTranscriptionSessionUpdatePayloadTypedDict(TypedDict):
+    r"""An invalid update returns an error event and keeps the previous config; the session stays open."""
+
     audio_format: NotRequired[Nullable[AudioFormatTypedDict]]
     r"""Set before sending audio. Audio format updates are rejected after audio starts."""
     target_streaming_delay_ms: NotRequired[Nullable[int]]
@@ -32,10 +34,12 @@ class RealtimeTranscriptionSessionUpdatePayloadTypedDict(TypedDict):
     speaker_references: NotRequired[Nullable[Dict[str, str]]]
     r"""Reference audio for known speakers, keyed by speaker name. Predicted speakers are matched against these references. Requires diarize. Set before sending audio."""
     turn_detection: NotRequired[Nullable[TurnDetectionConfigTypedDict]]
-    r"""Emit turn.start, turn.eager_end, turn.resume and turn.end events derived from the model's semantic voice activity detection. Set before sending audio."""
+    r"""Emit turn.start, turn.eager_end, turn.resume and turn.end events derived from the model's semantic voice activity detection. Replaces the current config. Can be updated after audio starts and applies from the next audio chunk — or from the next utterance if it was not enabled before audio started."""
 
 
 class RealtimeTranscriptionSessionUpdatePayload(BaseModel):
+    r"""An invalid update returns an error event and keeps the previous config; the session stays open."""
+
     audio_format: OptionalNullable[AudioFormat] = UNSET
     r"""Set before sending audio. Audio format updates are rejected after audio starts."""
 
@@ -55,7 +59,7 @@ class RealtimeTranscriptionSessionUpdatePayload(BaseModel):
     r"""Reference audio for known speakers, keyed by speaker name. Predicted speakers are matched against these references. Requires diarize. Set before sending audio."""
 
     turn_detection: OptionalNullable[TurnDetectionConfig] = UNSET
-    r"""Emit turn.start, turn.eager_end, turn.resume and turn.end events derived from the model's semantic voice activity detection. Set before sending audio."""
+    r"""Emit turn.start, turn.eager_end, turn.resume and turn.end events derived from the model's semantic voice activity detection. Replaces the current config. Can be updated after audio starts and applies from the next audio chunk — or from the next utterance if it was not enabled before audio started."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

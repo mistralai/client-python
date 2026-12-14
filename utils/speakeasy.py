@@ -88,4 +88,4 @@ class SpeakeasyTargets(str, Enum):
 if __name__ == "__main__":
     pin_speakeasy_version(workflow_path=WORKFLOW_PATH, version="1.580.2")
     with OpenAPISpecsPinned(WORKFLOW_PATH, WORKFLOW_LOCK_PATH):
-        subprocess.run(["speakeasy", "run", "-t", "mistralai-sdk", "--skip-versioning", "--verbose"])
+        subprocess.run(["speakeasy", "run", "-t", "mistralai-sdk", "--skip-versioning", "--skip-upload-spec", "--verbose"])

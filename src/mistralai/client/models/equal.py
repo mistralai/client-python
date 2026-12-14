@@ -11,11 +11,11 @@ from typing_extensions import Annotated, TypeAliasType, TypedDict
 
 
 EqualValueTypedDict = TypeAliasType(
-    "EqualValueTypedDict", Union[int, float, datetime, str]
+    "EqualValueTypedDict", Union[bool, int, float, datetime, str]
 )
 
 
-EqualValue = TypeAliasType("EqualValue", Union[int, float, datetime, str])
+EqualValue = TypeAliasType("EqualValue", Union[bool, int, float, datetime, str])
 
 
 class EqualTypedDict(TypedDict):

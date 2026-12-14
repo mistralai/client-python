@@ -5,6 +5,10 @@ from .deploymentmistralcloudbackendspec import (
     DeploymentMistralCloudBackendSpec,
     DeploymentMistralCloudBackendSpecTypedDict,
 )
+from .deploymentsecretbinding import (
+    DeploymentSecretBinding,
+    DeploymentSecretBindingTypedDict,
+)
 from mistralai.client.types import (
     BaseModel,
     Nullable,
@@ -25,12 +29,24 @@ class DeploymentWorkerSpecInputTypedDict(TypedDict):
     github_url: NotRequired[Nullable[str]]
     r"""Deprecated alias of 'repository_url' for a GitHub repository. Set only 'repository_url'."""
     repository_url: NotRequired[Nullable[str]]
-    r"""Repository to build the worker from, set instead of 'archive_id': a GitHub repository (`https://github.com/<owner>/<repo>`) or a repository on the Mistral git server (`https://api.globalaegis.net/v1/git/<workspace>/<repo>.git`). On the git server you must be able to read the repository; the worker builds from an archive of 'revision' and 'build_directory'."""
+    r"""Repository to build the worker from, set instead of 'archive_id': a GitHub repository (`https://github.com/<owner>/<repo>`) or a repository on the Mistral git server (`https://git.mistral.ai/<workspace>/<repo>.git`). Legacy `/v1/git` URLs are also accepted. On the git server you must be able to read the repository; the worker builds from an archive of 'revision' and 'build_directory'."""
     revision: NotRequired[Nullable[str]]
     archive_id: NotRequired[Nullable[str]]
     r"""Mistral Cloud archive to build the worker from instead of a repository. The archive is the whole build context: 'dockerfile_path' is relative to its root, and 'build_directory' must be unset."""
+    image: NotRequired[Nullable[str]]
+    r"""Prebuilt Docker image to run instead of building from a repository or an archive, with any tag or digest (pin a digest to control when it changes). The image's own ENTRYPOINT and CMD run, so 'revision', 'build_directory' and 'dockerfile_path' must be unset. Needs a platform version that supports prebuilt images: an older one rejects a create that sets it alone with a 422, and drops it on an update. Check your platform version before relying on it."""
+    registry_secret: NotRequired[Nullable[str]]
+    r"""Workspace secret, as 'secret:workspace:<name>', holding the Docker config JSON the image is pulled with. Omit it for a public image. Only valid with 'image'. Needs a platform version that supports prebuilt images: an older one rejects a create that sets it alone with a 422, and drops it on an update. Check your platform version before relying on it."""
+    build_directory: NotRequired[Nullable[str]]
+    r"""Docker build context, as a path in the repo. Defaults to the repo root."""
+    dockerfile_path: NotRequired[Nullable[str]]
+    r"""Path to the Dockerfile, relative to 'build_directory'. Defaults to 'Dockerfile'."""
+    skip_submodules: NotRequired[Nullable[bool]]
+    r"""Skip initializing git submodules when the builder clones the repository. Set it when the repository has private submodules the build cannot fetch. Applies to a repository source only: an archive is the build context, with no submodules to skip."""
+    secrets: NotRequired[Nullable[List[DeploymentSecretBindingTypedDict]]]
+    r"""Secrets to bind to the worker, as 'secret:workspace:<NAME>' references. Each is available during build and run: as a Dockerfile build arg (declare a matching 'ARG') and as an env var. On update, the field carries the complete set: send the full list to rebind, an empty list to unbind all, omit it to leave the bindings unchanged."""
     backend_spec: NotRequired[Nullable[DeploymentMistralCloudBackendSpecTypedDict]]
-    r"""Backend-specific configuration for the Mistral Cloud backend."""
+    r"""Deprecated: set 'build_directory', 'dockerfile_path' and 'secrets' on the spec instead. Each field set here must match the field of the same name on the spec when both are set."""
     requested_roles: NotRequired[Nullable[List[str]]]
     r"""Workspace roles, by name, that the deployment's service account holds beyond `workflow_executor`. Granted only if the deploying user holds them."""
 
@@ -45,15 +61,38 @@ class DeploymentWorkerSpecInput(BaseModel):
     r"""Deprecated alias of 'repository_url' for a GitHub repository. Set only 'repository_url'."""
 
     repository_url: OptionalNullable[str] = UNSET
-    r"""Repository to build the worker from, set instead of 'archive_id': a GitHub repository (`https://github.com/<owner>/<repo>`) or a repository on the Mistral git server (`https://api.globalaegis.net/v1/git/<workspace>/<repo>.git`). On the git server you must be able to read the repository; the worker builds from an archive of 'revision' and 'build_directory'."""
+    r"""Repository to build the worker from, set instead of 'archive_id': a GitHub repository (`https://github.com/<owner>/<repo>`) or a repository on the Mistral git server (`https://git.mistral.ai/<workspace>/<repo>.git`). Legacy `/v1/git` URLs are also accepted. On the git server you must be able to read the repository; the worker builds from an archive of 'revision' and 'build_directory'."""
 
     revision: OptionalNullable[str] = UNSET
 
     archive_id: OptionalNullable[str] = UNSET
     r"""Mistral Cloud archive to build the worker from instead of a repository. The archive is the whole build context: 'dockerfile_path' is relative to its root, and 'build_directory' must be unset."""
 
-    backend_spec: OptionalNullable[DeploymentMistralCloudBackendSpec] = UNSET
-    r"""Backend-specific configuration for the Mistral Cloud backend."""
+    image: OptionalNullable[str] = UNSET
+    r"""Prebuilt Docker image to run instead of building from a repository or an archive, with any tag or digest (pin a digest to control when it changes). The image's own ENTRYPOINT and CMD run, so 'revision', 'build_directory' and 'dockerfile_path' must be unset. Needs a platform version that supports prebuilt images: an older one rejects a create that sets it alone with a 422, and drops it on an update. Check your platform version before relying on it."""
+
+    registry_secret: OptionalNullable[str] = UNSET
+    r"""Workspace secret, as 'secret:workspace:<name>', holding the Docker config JSON the image is pulled with. Omit it for a public image. Only valid with 'image'. Needs a platform version that supports prebuilt images: an older one rejects a create that sets it alone with a 422, and drops it on an update. Check your platform version before relying on it."""
+
+    build_directory: OptionalNullable[str] = UNSET
+    r"""Docker build context, as a path in the repo. Defaults to the repo root."""
+
+    dockerfile_path: OptionalNullable[str] = UNSET
+    r"""Path to the Dockerfile, relative to 'build_directory'. Defaults to 'Dockerfile'."""
+
+    skip_submodules: OptionalNullable[bool] = UNSET
+    r"""Skip initializing git submodules when the builder clones the repository. Set it when the repository has private submodules the build cannot fetch. Applies to a repository source only: an archive is the build context, with no submodules to skip."""
+
+    secrets: OptionalNullable[List[DeploymentSecretBinding]] = UNSET
+    r"""Secrets to bind to the worker, as 'secret:workspace:<NAME>' references. Each is available during build and run: as a Dockerfile build arg (declare a matching 'ARG') and as an env var. On update, the field carries the complete set: send the full list to rebind, an empty list to unbind all, omit it to leave the bindings unchanged."""
+
+    backend_spec: Annotated[
+        OptionalNullable[DeploymentMistralCloudBackendSpec],
+        pydantic.Field(
+            deprecated="warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+        ),
+    ] = UNSET
+    r"""Deprecated: set 'build_directory', 'dockerfile_path' and 'secrets' on the spec instead. Each field set here must match the field of the same name on the spec when both are set."""
 
     requested_roles: OptionalNullable[List[str]] = UNSET
     r"""Workspace roles, by name, that the deployment's service account holds beyond `workflow_executor`. Granted only if the deploying user holds them."""
@@ -69,6 +108,12 @@ class DeploymentWorkerSpecInput(BaseModel):
                 "repository_url",
                 "revision",
                 "archive_id",
+                "image",
+                "registry_secret",
+                "build_directory",
+                "dockerfile_path",
+                "skip_submodules",
+                "secrets",
                 "backend_spec",
                 "requested_roles",
             ]
@@ -79,6 +124,12 @@ class DeploymentWorkerSpecInput(BaseModel):
                 "repository_url",
                 "revision",
                 "archive_id",
+                "image",
+                "registry_secret",
+                "build_directory",
+                "dockerfile_path",
+                "skip_submodules",
+                "secrets",
                 "backend_spec",
                 "requested_roles",
             ]

@@ -25,9 +25,10 @@ from mistralai.client.types import (
     serialize_with_info,
 )
 from mistralai.client.types.basemodel import current_filtered_dump
+import pydantic
 from pydantic import model_serializer
 from typing import Optional
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class ManagedDeploymentResponseTypedDict(TypedDict):
@@ -47,6 +48,7 @@ class ManagedDeploymentResponseTypedDict(TypedDict):
     is_hardened: NotRequired[bool]
     runtime_credential_id: NotRequired[Nullable[str]]
     runtime_principal_type: NotRequired[Nullable[PrincipalType]]
+    r"""Deprecated: every managed deployment runs as a service account. 'service_account' when a runtime credential exists, null otherwise."""
 
 
 class ManagedDeploymentResponse(BaseModel):
@@ -80,7 +82,13 @@ class ManagedDeploymentResponse(BaseModel):
 
     runtime_credential_id: OptionalNullable[str] = UNSET
 
-    runtime_principal_type: OptionalNullable[PrincipalType] = UNSET
+    runtime_principal_type: Annotated[
+        OptionalNullable[PrincipalType],
+        pydantic.Field(
+            deprecated="warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+        ),
+    ] = UNSET
+    r"""Deprecated: every managed deployment runs as a service account. 'service_account' when a runtime credential exists, null otherwise."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

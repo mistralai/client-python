@@ -4,6 +4,7 @@ import unittest
 from typing import Any, AsyncIterator, cast
 from unittest import mock
 
+from mistralai.client import models
 from mistralai.client.models import (
     AudioFormat,
     RealtimeTranscriptionSession,
@@ -16,6 +17,7 @@ from mistralai.client.models import (
 )
 from mistralai.extra.realtime.connection import (
     RealtimeConnection,
+    TranscriptionFlushDoneEvent,
     UnknownRealtimeEvent,
     parse_realtime_event,
 )
@@ -26,6 +28,10 @@ PCM_16K = {"encoding": "pcm_s16le", "sample_rate": 16000}
 SESSION = {"request_id": "ws-123", "model": MODEL, "audio_format": PCM_16K}
 SESSION_CREATED = {"type": "session.created", "session": SESSION}
 DEFAULT_TURN_DETECTION = TurnDetectionConfig().model_dump()
+# Flush and verbatim are in the preview SDK only: each side runs where it applies.
+HAS_FLUSH_NOW = hasattr(models, "RealtimeTranscriptionInputAudioFlushNow")
+PREVIEW_SESSION_FIELDS = {"verbatim"}
+HAS_VERBATIM = "verbatim" in RealtimeTranscriptionSessionUpdatePayload.model_fields
 
 
 class FakeWebSocket:
@@ -136,6 +142,21 @@ class TestUpdateSession(unittest.IsolatedAsyncioTestCase):
             ws.sent, [_session_update({"turn_detection": expected_turn_detection})]
         )
 
+    @unittest.skipUnless(HAS_VERBATIM, "preview SDK only")
+    async def test_sends_verbatim(self) -> None:
+        ws = FakeWebSocket()
+        await _connection(ws).update_session(verbatim=True)
+        self.assertEqual(ws.sent, [_session_update({"verbatim": True})])
+
+    @unittest.skipIf(HAS_VERBATIM, "public SDK only")
+    async def test_verbatim_needs_the_preview_sdk(self) -> None:
+        ws = FakeWebSocket()
+        with self.assertRaisesRegex(
+            ValueError, "verbatim: only available in the preview"
+        ):
+            await _connection(ws).update_session(verbatim=True)
+        self.assertEqual(ws.sent, [])
+
     async def test_rejects_empty_update(self) -> None:
         ws = FakeWebSocket()
         with self.assertRaisesRegex(ValueError, "At least one session field"):
@@ -198,6 +219,26 @@ class TestConnect(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(ws.sent[0], _session_update({"diarize": True}))
 
 
+class TestFlushNow(unittest.IsolatedAsyncioTestCase):
+    @unittest.skipUnless(HAS_FLUSH_NOW, "preview SDK only")
+    async def test_sends_flush_now(self) -> None:
+        ws = FakeWebSocket()
+        await _connection(ws).flush_now()
+        self.assertEqual(ws.sent, [{"type": "input_audio.flush_now"}])
+
+    def test_flush_done_is_typed(self) -> None:
+        # The same event in both SDKs, so the types match what the parser returns.
+        event = parse_realtime_event({"type": "transcription.flush_done"})
+        self.assertIsInstance(event, TranscriptionFlushDoneEvent)
+
+    @unittest.skipIf(HAS_FLUSH_NOW, "public SDK only")
+    async def test_flush_now_needs_the_preview_sdk(self) -> None:
+        ws = FakeWebSocket()
+        with self.assertRaisesRegex(RuntimeError, "only available in the preview"):
+            await _connection(ws).flush_now()
+        self.assertEqual(ws.sent, [])
+
+
 class TestSessionKwargsMatchGeneratedPayload(unittest.TestCase):
     """Fails when a regen adds or removes a session field the helper doesn't expose."""
 
@@ -206,7 +247,7 @@ class TestSessionKwargsMatchGeneratedPayload(unittest.TestCase):
         update_params = set(
             inspect.signature(RealtimeConnection.update_session).parameters
         )
-        self.assertEqual(update_params - {"self"}, fields)
+        self.assertEqual(update_params - {"self"}, fields | PREVIEW_SESSION_FIELDS)
 
         for method in (
             RealtimeTranscription.connect,

@@ -85,6 +85,7 @@ class RealtimeTranscription:
         turn_detection: Optional[
             Union[TurnDetectionConfig, TurnDetectionConfigTypedDict]
         ] = None,
+        verbatim: Optional[bool] = None,
     ) -> RealtimeConnection:
         if timeout_ms is None:
             timeout_ms = self._sdk_config.timeout_ms
@@ -155,6 +156,7 @@ class RealtimeTranscription:
                 language,
                 speaker_references,
                 turn_detection,
+                verbatim,
             )
             if any(value is not None for value in session_fields):
                 await connection.update_session(
@@ -165,6 +167,7 @@ class RealtimeTranscription:
                     language=language,
                     speaker_references=speaker_references,
                     turn_detection=turn_detection,
+                    verbatim=verbatim,
                 )
 
             return connection
@@ -195,6 +198,7 @@ class RealtimeTranscription:
         turn_detection: Optional[
             Union[TurnDetectionConfig, TurnDetectionConfigTypedDict]
         ] = None,
+        verbatim: Optional[bool] = None,
     ) -> AsyncIterator[RealtimeEvent]:
         """
         Flow
@@ -214,6 +218,7 @@ class RealtimeTranscription:
             language=language,
             speaker_references=speaker_references,
             turn_detection=turn_detection,
+            verbatim=verbatim,
         ) as connection:
 
             async def _send() -> None:

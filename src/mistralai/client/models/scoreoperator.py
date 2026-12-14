@@ -10,4 +10,5 @@ ScoreOperator = Literal[
     "lt",
     "lte",
     "eq",
+    "in",
 ]

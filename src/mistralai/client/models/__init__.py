@@ -19,6 +19,10 @@ if TYPE_CHECKING:
         AcceptedDocumentResponse,
         AcceptedDocumentResponseTypedDict,
     )
+    from .activate_trigger_v1_triggers_trigger_id_activate_postop import (
+        ActivateTriggerV1TriggersTriggerIDActivatePostRequest,
+        ActivateTriggerV1TriggersTriggerIDActivatePostRequestTypedDict,
+    )
     from .activitytaskcompletedattributesresponse import (
         ActivityTaskCompletedAttributesResponse,
         ActivityTaskCompletedAttributesResponseTypedDict,
@@ -217,6 +221,10 @@ if TYPE_CHECKING:
         AmazonConnectContact,
         AmazonConnectContactTypedDict,
     )
+    from .amazonconnectdestination import (
+        AmazonConnectDestination,
+        AmazonConnectDestinationTypedDict,
+    )
     from .annotations import Annotations, AnnotationsTypedDict, Audience
     from .apiendpoint import APIEndpoint
     from .apikeyauth import APIKeyAuth, APIKeyAuthTypedDict
@@ -241,6 +249,10 @@ if TYPE_CHECKING:
     from .attributehashsampling import (
         AttributeHashSampling,
         AttributeHashSamplingTypedDict,
+    )
+    from .audio_v1_sessions_closeop import (
+        AudioV1SessionsCloseRequest,
+        AudioV1SessionsCloseRequestTypedDict,
     )
     from .audio_v2_voices_listop import (
         AudioV2VoicesListRequest,
@@ -411,6 +423,10 @@ if TYPE_CHECKING:
         BillingAPIPublicGetBudgetSecurity,
         BillingAPIPublicGetBudgetSecurityTypedDict,
     )
+    from .billing_api_public_get_my_spending_limitsop import (
+        BillingAPIPublicGetMySpendingLimitsSecurity,
+        BillingAPIPublicGetMySpendingLimitsSecurityTypedDict,
+    )
     from .billing_api_public_get_subscriptionop import (
         BillingAPIPublicGetSubscriptionSecurity,
         BillingAPIPublicGetSubscriptionSecurityTypedDict,
@@ -425,6 +441,7 @@ if TYPE_CHECKING:
     )
     from .boolfielddefinition import BoolFieldDefinition, BoolFieldDefinitionTypedDict
     from .budgetdetail import BudgetDetail, BudgetDetailTypedDict
+    from .budgetwindow import BudgetWindow, BudgetWindowTypedDict
     from .builtinconnectors import BuiltInConnectors
     from .cancel_workflow_execution_v1_workflows_executions_execution_id_cancel_postop import (
         CancelWorkflowExecutionV1WorkflowsExecutionsExecutionIDCancelPostRequest,
@@ -533,47 +550,6 @@ if TYPE_CHECKING:
         ClientTasksRequestsCapabilityTypedDict,
     )
     from .codeinterpretertool import CodeInterpreterTool, CodeInterpreterToolTypedDict
-    from .comparabilitycheck import ComparabilityCheck, ComparabilityCheckTypedDict
-    from .comparabilitycheckcode import ComparabilityCheckCode
-    from .compare_evaluation_runs_v2_v1_observability_evaluations_v2_evaluation_slug_runs_compare_postop import (
-        CompareEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsComparePostRequest,
-        CompareEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsComparePostRequestTypedDict,
-    )
-    from .comparedcandidate import ComparedCandidate, ComparedCandidateTypedDict
-    from .comparedrun import ComparedRun, ComparedRunTypedDict
-    from .compareevaluationrunsrequest import (
-        CompareEvaluationRunsRequest,
-        CompareEvaluationRunsRequestTypedDict,
-    )
-    from .comparisonevidence import ComparisonEvidence, ComparisonEvidenceTypedDict
-    from .comparisonevidencemethod import ComparisonEvidenceMethod
-    from .comparisonexclusions import (
-        ComparisonExclusions,
-        ComparisonExclusionsTypedDict,
-    )
-    from .comparisonflips import ComparisonFlips, ComparisonFlipsTypedDict
-    from .comparisongate import ComparisonGate, ComparisonGateTypedDict
-    from .comparisongatedecision import ComparisonGateDecision
-    from .comparisongatereason import (
-        ComparisonGateReason,
-        ComparisonGateReasonTypedDict,
-    )
-    from .comparisongatereasoncode import ComparisonGateReasonCode
-    from .comparisongoal import ComparisonGoal, ComparisonGoalTypedDict
-    from .comparisongoaloperator import ComparisonGoalOperator
-    from .comparisongoalrule import ComparisonGoalRule, ComparisonGoalRuleTypedDict
-    from .comparisongoalside import ComparisonGoalSide, ComparisonGoalSideTypedDict
-    from .comparisonmetric import (
-        ComparisonMetric,
-        ComparisonMetricDirection,
-        ComparisonMetricTypedDict,
-    )
-    from .comparisonmetricid import ComparisonMetricID, ComparisonMetricIDTypedDict
-    from .comparisonrecordcounts import (
-        ComparisonRecordCounts,
-        ComparisonRecordCountsTypedDict,
-    )
-    from .comparisonverdict import ComparisonVerdict
     from .completionargs import CompletionArgs, CompletionArgsTypedDict
     from .completionargsstop import CompletionArgsStop, CompletionArgsStopTypedDict
     from .completionchunk import CompletionChunk, CompletionChunkTypedDict
@@ -1054,6 +1030,7 @@ if TYPE_CHECKING:
     from .credentialsresponse import CredentialsResponse, CredentialsResponseTypedDict
     from .credentialsstatus import CredentialsStatus, CredentialsStatusTypedDict
     from .credentialsstatuserrorreason import CredentialsStatusErrorReason
+    from .currency import Currency
     from .customconnector import (
         CustomConnector,
         CustomConnectorAuthorization,
@@ -1124,6 +1101,10 @@ if TYPE_CHECKING:
     from .datasetquerysplit import DatasetQuerySplit, DatasetQuerySplitTypedDict
     from .datasetrecord import DatasetRecord, DatasetRecordTypedDict
     from .datasetrecordsource import DatasetRecordSource
+    from .deactivate_trigger_v1_triggers_trigger_id_deactivate_postop import (
+        DeactivateTriggerV1TriggersTriggerIDDeactivatePostRequest,
+        DeactivateTriggerV1TriggersTriggerIDDeactivatePostRequestTypedDict,
+    )
     from .delete_agent_v1_audio_agents_agent_id_deleteop import (
         DeleteAgentV1AudioAgentsAgentIDDeleteRequest,
         DeleteAgentV1AudioAgentsAgentIDDeleteRequestTypedDict,
@@ -1140,6 +1121,10 @@ if TYPE_CHECKING:
         DeleteDeploymentV1WorkflowsDeploymentsNameDeleteRequest,
         DeleteDeploymentV1WorkflowsDeploymentsNameDeleteRequestTypedDict,
     )
+    from .delete_documents_by_filter_v1_context_search_indexes_index_name_documents_delete_postop import (
+        DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostRequest,
+        DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostRequestTypedDict,
+    )
     from .delete_documents_v1_context_search_indexes_index_name_documents_deleteop import (
         DeleteDocumentsV1ContextSearchIndexesIndexNameDocumentsDeleteRequest,
         DeleteDocumentsV1ContextSearchIndexesIndexNameDocumentsDeleteRequestTypedDict,
@@ -1155,6 +1140,10 @@ if TYPE_CHECKING:
     from .delete_pipeline_v1_observability_pipelines_pipeline_id_deleteop import (
         DeletePipelineV1ObservabilityPipelinesPipelineIDDeleteRequest,
         DeletePipelineV1ObservabilityPipelinesPipelineIDDeleteRequestTypedDict,
+    )
+    from .delete_scorer_v1_observability_scorers_scorer_slug_deleteop import (
+        DeleteScorerV1ObservabilityScorersScorerSlugDeleteRequest,
+        DeleteScorerV1ObservabilityScorersScorerSlugDeleteRequestTypedDict,
     )
     from .delete_service_account_v1_service_accounts_service_account_id_deleteop import (
         DeleteServiceAccountV1ServiceAccountsServiceAccountIDDeleteRequest,
@@ -1183,6 +1172,16 @@ if TYPE_CHECKING:
     from .deletedatasetrecordsrequest import (
         DeleteDatasetRecordsRequest,
         DeleteDatasetRecordsRequestTypedDict,
+    )
+    from .deletedocumentsbyfilterrequest import (
+        DeleteDocumentsByFilterRequest,
+        DeleteDocumentsByFilterRequestFilter,
+        DeleteDocumentsByFilterRequestFilterTypedDict,
+        DeleteDocumentsByFilterRequestTypedDict,
+    )
+    from .deletedocumentsbyfilterresponse import (
+        DeleteDocumentsByFilterResponse,
+        DeleteDocumentsByFilterResponseTypedDict,
     )
     from .deletedocumentsrequest import (
         DeleteDocumentsRequest,
@@ -1370,6 +1369,7 @@ if TYPE_CHECKING:
     )
     from .evaluationrunfilterinput import (
         EvaluationRunFilterInput,
+        EvaluationRunFilterInputStatus,
         EvaluationRunFilterInputTypedDict,
     )
     from .evaluationrungenerationv2 import (
@@ -1393,10 +1393,6 @@ if TYPE_CHECKING:
     from .evaluationrunrunscorev2 import (
         EvaluationRunRunScoreV2,
         EvaluationRunRunScoreV2TypedDict,
-    )
-    from .evaluationrunscomparison import (
-        EvaluationRunsComparison,
-        EvaluationRunsComparisonTypedDict,
     )
     from .evaluationrunscorev2 import (
         EvaluationRunScoreV2,
@@ -1437,6 +1433,7 @@ if TYPE_CHECKING:
         ResponseExecuteWorkflowV1WorkflowsWorkflowIdentifierExecutePostTypedDict,
     )
     from .executionconfig import ExecutionConfig, ExecutionConfigTypedDict
+    from .executionerror import ExecutionError, ExecutionErrorTypedDict
     from .executionlogrecord import ExecutionLogRecord, ExecutionLogRecordTypedDict
     from .executionlogsearchresponse import (
         ExecutionLogSearchResponse,
@@ -1690,9 +1687,17 @@ if TYPE_CHECKING:
         GetSchedulesV1WorkflowsSchedulesGetResponseTypedDict,
         GetSchedulesV1WorkflowsSchedulesGetStatus,
     )
+    from .get_scorer_template_v1_observability_scorer_templates_slug_getop import (
+        GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetRequest,
+        GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetRequestTypedDict,
+    )
     from .get_scorer_v1_observability_scorers_scorer_slug_getop import (
         GetScorerV1ObservabilityScorersScorerSlugGetRequest,
         GetScorerV1ObservabilityScorersScorerSlugGetRequestTypedDict,
+    )
+    from .get_scorer_version_v1_observability_scorers_scorer_slug_versions_version_getop import (
+        GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetRequest,
+        GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetRequestTypedDict,
     )
     from .get_service_account_v1_service_accounts_service_account_id_getop import (
         GetServiceAccountV1ServiceAccountsServiceAccountIDGetRequest,
@@ -1824,6 +1829,10 @@ if TYPE_CHECKING:
     from .getlogfieldoptions import GetLogFieldOptions, GetLogFieldOptionsTypedDict
     from .getlogfields import GetLogFields, GetLogFieldsTypedDict
     from .getlogs import GetLogs, GetLogsTypedDict
+    from .getmyspendinglimitsresponse import (
+        GetMySpendingLimitsResponse,
+        GetMySpendingLimitsResponseTypedDict,
+    )
     from .getpipelineresultfields import (
         FieldDefinition,
         FieldDefinitionTypedDict,
@@ -1896,6 +1905,7 @@ if TYPE_CHECKING:
         HangUpToolTypedDict,
         UnknownHangUpToolFiller,
     )
+    from .histogrambin import HistogramBin, HistogramBinTypedDict
     from .httpconnector import HTTPConnector, HTTPConnectorTypedDict
     from .httpstatus import HTTPStatus
     from .imagecontent import ImageContent, ImageContentTypedDict
@@ -2102,6 +2112,10 @@ if TYPE_CHECKING:
         LibrariesUpdateV1RequestTypedDict,
     )
     from .library import Library, LibraryTypedDict
+    from .limitanchor import LimitAnchor
+    from .limitperiod import LimitPeriod
+    from .limitproduct import LimitProduct
+    from .limitsource import LimitSource
     from .list_agent_sessions_v1_audio_agents_agent_id_sessions_getop import (
         ListAgentSessionsV1AudioAgentsAgentIDSessionsGetRequest,
         ListAgentSessionsV1AudioAgentsAgentIDSessionsGetRequestTypedDict,
@@ -2253,6 +2267,10 @@ if TYPE_CHECKING:
         ListPromptVersionsResponseTypedDict,
     )
     from .listscorersresponse import ListScorersResponse, ListScorersResponseTypedDict
+    from .listscorertemplatesresponse import (
+        ListScorerTemplatesResponse,
+        ListScorerTemplatesResponseTypedDict,
+    )
     from .listserviceaccountrolesresponse import (
         ListServiceAccountRolesResponse,
         ListServiceAccountRolesResponseTypedDict,
@@ -2381,8 +2399,10 @@ if TYPE_CHECKING:
     from .metadatafilter import (
         MetadataFilter,
         MetadataFilterTypedDict,
-        MetadataFilterValue,
-        MetadataFilterValueTypedDict,
+        MetadataFilterValue1,
+        MetadataFilterValue1TypedDict,
+        MetadataFilterValue2,
+        MetadataFilterValue2TypedDict,
     )
     from .metadatafiltergroup import MetadataFilterGroup, MetadataFilterGroupTypedDict
     from .metricaggregation import MetricAggregation
@@ -2442,6 +2462,15 @@ if TYPE_CHECKING:
         ModerationRequestTypedDict,
     )
     from .moderationresponse import ModerationResponse, ModerationResponseTypedDict
+    from .myapikeyspendinglimits import (
+        MyAPIKeySpendingLimits,
+        MyAPIKeySpendingLimitsTypedDict,
+    )
+    from .myspendinglimit import MySpendingLimit, MySpendingLimitTypedDict
+    from .myuserspendinglimits import (
+        MyUserSpendingLimits,
+        MyUserSpendingLimitsTypedDict,
+    )
     from .navigate_index_v1_context_search_indexes_index_name_navigate_postop import (
         NavigateIndexV1ContextSearchIndexesIndexNameNavigatePostRequest,
         NavigateIndexV1ContextSearchIndexesIndexNameNavigatePostRequestTypedDict,
@@ -2461,7 +2490,6 @@ if TYPE_CHECKING:
     )
     from .networkencodedinput import NetworkEncodedInput, NetworkEncodedInputTypedDict
     from .noneauthmethod import NoneAuthMethod, NoneAuthMethodTypedDict
-    from .numericscoremetric import NumericScoreMetric
     from .numericstatistics import NumericStatistics, NumericStatisticsTypedDict
     from .oauth2authmethod import OAuth2AuthMethod, OAuth2AuthMethodTypedDict
     from .oauth2authorizationcodeauthmethod import (
@@ -3195,6 +3223,10 @@ if TYPE_CHECKING:
         ResumeScheduleV1WorkflowsSchedulesScheduleIDResumePostRequest,
         ResumeScheduleV1WorkflowsSchedulesScheduleIDResumePostRequestTypedDict,
     )
+    from .resume_service_account_v1_service_accounts_service_account_id_resume_postop import (
+        ResumeServiceAccountV1ServiceAccountsServiceAccountIDResumePostRequest,
+        ResumeServiceAccountV1ServiceAccountsServiceAccountIDResumePostRequestTypedDict,
+    )
     from .retrieve_model_v1_models_model_id_getop import (
         ResponseRetrieveModelV1ModelsModelIDGet,
         ResponseRetrieveModelV1ModelsModelIDGetTypedDict,
@@ -3277,6 +3309,11 @@ if TYPE_CHECKING:
     from .scorer import Scorer, ScorerTypedDict
     from .scorerkind import ScorerKind
     from .scorersummary import ScorerSummary, ScorerSummaryTypedDict
+    from .scorertemplate import ScorerTemplate, ScorerTemplateTypedDict
+    from .scorertemplatevariable import (
+        ScorerTemplateVariable,
+        ScorerTemplateVariableTypedDict,
+    )
     from .scorerversion import ScorerVersion, ScorerVersionTypedDict
     from .scoresortinput import ScoreSortInput, ScoreSortInputTypedDict
     from .search_all_evaluation_runs_v2_v1_observability_evaluation_runs_v2_search_postop import (
@@ -3344,6 +3381,7 @@ if TYPE_CHECKING:
         ServerTasksRequestsCapabilityTypedDict,
     )
     from .serviceaccount import ServiceAccount, ServiceAccountTypedDict
+    from .serviceaccountkind import ServiceAccountKind
     from .serviceaccountrole import ServiceAccountRole, ServiceAccountRoleTypedDict
     from .set_managed_index_summary_v1_context_search_indexes_index_name_summary_field_language_putop import (
         SetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguagePutLanguage,
@@ -3478,6 +3516,12 @@ if TYPE_CHECKING:
     from .speechstreamdone import SpeechStreamDone, SpeechStreamDoneTypedDict
     from .speechstreameventtypes import SpeechStreamEventTypes
     from .speechuserturn import SpeechUserTurn, SpeechUserTurnTypedDict
+    from .spendingblock import SpendingBlock, SpendingBlockTypedDict
+    from .spendingblocklimit import SpendingBlockLimit, SpendingBlockLimitTypedDict
+    from .spendingblocksbyproduct import (
+        SpendingBlocksByProduct,
+        SpendingBlocksByProductTypedDict,
+    )
     from .ssetypes import SSETypes
     from .start_deployment_v1_workflows_deployments_name_start_postop import (
         StartDeploymentV1WorkflowsDeploymentsNameStartPostRequest,
@@ -3496,6 +3540,15 @@ if TYPE_CHECKING:
         StreamDeploymentLogsRequestTypedDict,
         StreamDeploymentLogsResponseBody,
         StreamDeploymentLogsResponseBodyTypedDict,
+    )
+    from .stream_run_historyop import (
+        StreamRunHistoryData,
+        StreamRunHistoryDataTypedDict,
+        StreamRunHistoryEvent,
+        StreamRunHistoryRequest,
+        StreamRunHistoryRequestTypedDict,
+        StreamRunHistoryResponseBody,
+        StreamRunHistoryResponseBodyTypedDict,
     )
     from .stream_v1_workflows_executions_execution_id_stream_getop import (
         StreamV1WorkflowsExecutionsExecutionIDStreamGetData,
@@ -3531,6 +3584,10 @@ if TYPE_CHECKING:
     from .summarymetadata import SummaryMetadata, SummaryMetadataTypedDict
     from .summarystatus import SummaryStatus
     from .summarystatus_dollar_defs import SummaryStatusDollarDefs
+    from .suspend_service_account_v1_service_accounts_service_account_id_suspend_postop import (
+        SuspendServiceAccountV1ServiceAccountsServiceAccountIDSuspendPostRequest,
+        SuspendServiceAccountV1ServiceAccountsServiceAccountIDSuspendPostRequestTypedDict,
+    )
     from .systemfilter import SystemFilter, SystemFilterTypedDict
     from .systemmessage import (
         SystemMessage,
@@ -3550,8 +3607,10 @@ if TYPE_CHECKING:
     from .systemparamfilter import (
         SystemParamFilter,
         SystemParamFilterTypedDict,
-        SystemParamFilterValue,
-        SystemParamFilterValueTypedDict,
+        SystemParamFilterValue1,
+        SystemParamFilterValue1TypedDict,
+        SystemParamFilterValue2,
+        SystemParamFilterValue2TypedDict,
     )
     from .systemparamfiltergroup import (
         SystemParamFilterGroup,
@@ -3792,6 +3851,7 @@ if TYPE_CHECKING:
     from .triggereventlist import TriggerEventList, TriggerEventListTypedDict
     from .triggerhandler import TriggerHandler
     from .triggersownertype import TriggersOwnerType
+    from .triggerstate import TriggerState
     from .triggerstatusvalue import TriggerStatusValue
     from .turbinemeta import TurbineMeta, TurbineMetaTypedDict
     from .turbinetoollocale import TurbineToolLocale, TurbineToolLocaleTypedDict
@@ -3853,6 +3913,10 @@ if TYPE_CHECKING:
     from .update_deployment_v1_workflows_deployments_name_patchop import (
         UpdateDeploymentV1WorkflowsDeploymentsNamePatchRequest,
         UpdateDeploymentV1WorkflowsDeploymentsNamePatchRequestTypedDict,
+    )
+    from .update_document_v1_context_search_indexes_index_name_documents_document_id_patchop import (
+        UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIDPatchRequest,
+        UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIDPatchRequestTypedDict,
     )
     from .update_index_v1_context_search_indexes_index_name_putop import (
         UpdateIndexV1ContextSearchIndexesIndexNamePutRequest,
@@ -3918,6 +3982,10 @@ if TYPE_CHECKING:
         AttributesTypedDict,
         UpdateDocumentRequest,
         UpdateDocumentRequestTypedDict,
+    )
+    from .updatedocumentresponse import (
+        UpdateDocumentResponse,
+        UpdateDocumentResponseTypedDict,
     )
     from .updatehttpconnectorrequest import (
         UpdateHTTPConnectorRequest,
@@ -4340,6 +4408,8 @@ __all__ = [
     "APIKeyAuthTypedDict",
     "AcceptedDocumentResponse",
     "AcceptedDocumentResponseTypedDict",
+    "ActivateTriggerV1TriggersTriggerIDActivatePostRequest",
+    "ActivateTriggerV1TriggersTriggerIDActivatePostRequestTypedDict",
     "ActivityTaskCompletedAttributesResponse",
     "ActivityTaskCompletedAttributesResponseTypedDict",
     "ActivityTaskCompletedResponse",
@@ -4460,6 +4530,8 @@ __all__ = [
     "AliasListTypedDict",
     "AmazonConnectContact",
     "AmazonConnectContactTypedDict",
+    "AmazonConnectDestination",
+    "AmazonConnectDestinationTypedDict",
     "And",
     "AndMatch",
     "AndMatchTypedDict",
@@ -4569,6 +4641,8 @@ __all__ = [
     "AudioTurnDetectionConfigTypedDict",
     "AudioUserTranscriptTurn",
     "AudioUserTranscriptTurnTypedDict",
+    "AudioV1SessionsCloseRequest",
+    "AudioV1SessionsCloseRequestTypedDict",
     "AudioV2VoicesListRequest",
     "AudioV2VoicesListRequestTypedDict",
     "AudioV2VoicesListResponse",
@@ -4607,6 +4681,8 @@ __all__ = [
     "BearerAuthMethodTypedDict",
     "BillingAPIPublicGetBudgetSecurity",
     "BillingAPIPublicGetBudgetSecurityTypedDict",
+    "BillingAPIPublicGetMySpendingLimitsSecurity",
+    "BillingAPIPublicGetMySpendingLimitsSecurityTypedDict",
     "BillingAPIPublicGetSubscriptionSecurity",
     "BillingAPIPublicGetSubscriptionSecurityTypedDict",
     "BlobResourceContents",
@@ -4621,6 +4697,8 @@ __all__ = [
     "BoolFieldDefinitionTypedDict",
     "BudgetDetail",
     "BudgetDetailTypedDict",
+    "BudgetWindow",
+    "BudgetWindowTypedDict",
     "BuiltInConnectors",
     "CancelWorkflowExecutionV1WorkflowsExecutionsExecutionIDCancelPostRequest",
     "CancelWorkflowExecutionV1WorkflowsExecutionsExecutionIDCancelPostRequestTypedDict",
@@ -4696,45 +4774,6 @@ __all__ = [
     "Code",
     "CodeInterpreterTool",
     "CodeInterpreterToolTypedDict",
-    "ComparabilityCheck",
-    "ComparabilityCheckCode",
-    "ComparabilityCheckTypedDict",
-    "CompareEvaluationRunsRequest",
-    "CompareEvaluationRunsRequestTypedDict",
-    "CompareEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsComparePostRequest",
-    "CompareEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsComparePostRequestTypedDict",
-    "ComparedCandidate",
-    "ComparedCandidateTypedDict",
-    "ComparedRun",
-    "ComparedRunTypedDict",
-    "ComparisonEvidence",
-    "ComparisonEvidenceMethod",
-    "ComparisonEvidenceTypedDict",
-    "ComparisonExclusions",
-    "ComparisonExclusionsTypedDict",
-    "ComparisonFlips",
-    "ComparisonFlipsTypedDict",
-    "ComparisonGate",
-    "ComparisonGateDecision",
-    "ComparisonGateReason",
-    "ComparisonGateReasonCode",
-    "ComparisonGateReasonTypedDict",
-    "ComparisonGateTypedDict",
-    "ComparisonGoal",
-    "ComparisonGoalOperator",
-    "ComparisonGoalRule",
-    "ComparisonGoalRuleTypedDict",
-    "ComparisonGoalSide",
-    "ComparisonGoalSideTypedDict",
-    "ComparisonGoalTypedDict",
-    "ComparisonMetric",
-    "ComparisonMetricDirection",
-    "ComparisonMetricID",
-    "ComparisonMetricIDTypedDict",
-    "ComparisonMetricTypedDict",
-    "ComparisonRecordCounts",
-    "ComparisonRecordCountsTypedDict",
-    "ComparisonVerdict",
     "CompletionArgs",
     "CompletionArgsStop",
     "CompletionArgsStopTypedDict",
@@ -5055,6 +5094,7 @@ __all__ = [
     "CredentialsStatus",
     "CredentialsStatusErrorReason",
     "CredentialsStatusTypedDict",
+    "Currency",
     "CustomConnector",
     "CustomConnectorAuthorization",
     "CustomConnectorAuthorizationTypedDict",
@@ -5100,6 +5140,8 @@ __all__ = [
     "DatasetRecordSource",
     "DatasetRecordTypedDict",
     "DatasetTypedDict",
+    "DeactivateTriggerV1TriggersTriggerIDDeactivatePostRequest",
+    "DeactivateTriggerV1TriggersTriggerIDDeactivatePostRequestTypedDict",
     "DeleteAgentV1AudioAgentsAgentIDDeleteRequest",
     "DeleteAgentV1AudioAgentsAgentIDDeleteRequestTypedDict",
     "DeleteBatchJobResponse",
@@ -5112,6 +5154,14 @@ __all__ = [
     "DeleteDatasetV1ObservabilityDatasetsDatasetIDDeleteRequestTypedDict",
     "DeleteDeploymentV1WorkflowsDeploymentsNameDeleteRequest",
     "DeleteDeploymentV1WorkflowsDeploymentsNameDeleteRequestTypedDict",
+    "DeleteDocumentsByFilterRequest",
+    "DeleteDocumentsByFilterRequestFilter",
+    "DeleteDocumentsByFilterRequestFilterTypedDict",
+    "DeleteDocumentsByFilterRequestTypedDict",
+    "DeleteDocumentsByFilterResponse",
+    "DeleteDocumentsByFilterResponseTypedDict",
+    "DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostRequest",
+    "DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostRequestTypedDict",
     "DeleteDocumentsRequest",
     "DeleteDocumentsRequestTypedDict",
     "DeleteDocumentsResponse",
@@ -5132,6 +5182,8 @@ __all__ = [
     "DeletePipelineV1ObservabilityPipelinesPipelineIDDeleteRequestTypedDict",
     "DeletePromptResponse",
     "DeletePromptResponseTypedDict",
+    "DeleteScorerV1ObservabilityScorersScorerSlugDeleteRequest",
+    "DeleteScorerV1ObservabilityScorersScorerSlugDeleteRequestTypedDict",
     "DeleteServiceAccountV1ServiceAccountsServiceAccountIDDeleteRequest",
     "DeleteServiceAccountV1ServiceAccountsServiceAccountIDDeleteRequestTypedDict",
     "DeleteSessionV1AudioSessionsSessionIDDeleteRequest",
@@ -5266,6 +5318,7 @@ __all__ = [
     "EvaluationResultSpec",
     "EvaluationResultSpecTypedDict",
     "EvaluationRunFilterInput",
+    "EvaluationRunFilterInputStatus",
     "EvaluationRunFilterInputTypedDict",
     "EvaluationRunGenerationV2",
     "EvaluationRunGenerationV2TypedDict",
@@ -5283,8 +5336,6 @@ __all__ = [
     "EvaluationRunV2ResponseTypedDict",
     "EvaluationRunV2WithRefsResponse",
     "EvaluationRunV2WithRefsResponseTypedDict",
-    "EvaluationRunsComparison",
-    "EvaluationRunsComparisonTypedDict",
     "EvaluationV2",
     "EvaluationV2TypedDict",
     "EvaluationsV2",
@@ -5303,6 +5354,8 @@ __all__ = [
     "ExecuteWorkflowV1WorkflowsWorkflowIdentifierExecutePostRequestTypedDict",
     "ExecutionConfig",
     "ExecutionConfigTypedDict",
+    "ExecutionError",
+    "ExecutionErrorTypedDict",
     "ExecutionLogRecord",
     "ExecutionLogRecordTypedDict",
     "ExecutionLogSearchResponse",
@@ -5454,6 +5507,8 @@ __all__ = [
     "GetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguageGetLanguage",
     "GetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguageGetRequest",
     "GetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguageGetRequestTypedDict",
+    "GetMySpendingLimitsResponse",
+    "GetMySpendingLimitsResponseTypedDict",
     "GetOptimizationV1ObservabilityOptimizationsOptimizationIDGetRequest",
     "GetOptimizationV1ObservabilityOptimizationsOptimizationIDGetRequestTypedDict",
     "GetPipelineResultFields",
@@ -5481,8 +5536,12 @@ __all__ = [
     "GetSchedulesV1WorkflowsSchedulesGetResponse",
     "GetSchedulesV1WorkflowsSchedulesGetResponseTypedDict",
     "GetSchedulesV1WorkflowsSchedulesGetStatus",
+    "GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetRequest",
+    "GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetRequestTypedDict",
     "GetScorerV1ObservabilityScorersScorerSlugGetRequest",
     "GetScorerV1ObservabilityScorersScorerSlugGetRequestTypedDict",
+    "GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetRequest",
+    "GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetRequestTypedDict",
     "GetServiceAccountV1ServiceAccountsServiceAccountIDGetRequest",
     "GetServiceAccountV1ServiceAccountsServiceAccountIDGetRequestTypedDict",
     "GetSessionV1AudioSessionsSessionIDGetRequest",
@@ -5618,6 +5677,8 @@ __all__ = [
     "HangUpToolFiller",
     "HangUpToolFillerTypedDict",
     "HangUpToolTypedDict",
+    "HistogramBin",
+    "HistogramBinTypedDict",
     "IPAPhoneme",
     "ImageContent",
     "ImageContentTypedDict",
@@ -5749,6 +5810,10 @@ __all__ = [
     "LibrariesUpdateV1RequestTypedDict",
     "Library",
     "LibraryTypedDict",
+    "LimitAnchor",
+    "LimitPeriod",
+    "LimitProduct",
+    "LimitSource",
     "ListAgentSessionsV1AudioAgentsAgentIDSessionsGetRequest",
     "ListAgentSessionsV1AudioAgentsAgentIDSessionsGetRequestTypedDict",
     "ListAgentSessionsV1AudioAgentsAgentIDSessionsGetResponse",
@@ -5820,6 +5885,8 @@ __all__ = [
     "ListRunsV1WorkflowsRunsGetResponseTypedDict",
     "ListRunsV1WorkflowsRunsGetStatus",
     "ListRunsV1WorkflowsRunsGetStatusTypedDict",
+    "ListScorerTemplatesResponse",
+    "ListScorerTemplatesResponseTypedDict",
     "ListScorersResponse",
     "ListScorersResponseTypedDict",
     "ListScorersV1ObservabilityScorersGetRequest",
@@ -5945,8 +6012,10 @@ __all__ = [
     "MetadataFilterGroup",
     "MetadataFilterGroupTypedDict",
     "MetadataFilterTypedDict",
-    "MetadataFilterValue",
-    "MetadataFilterValueTypedDict",
+    "MetadataFilterValue1",
+    "MetadataFilterValue1TypedDict",
+    "MetadataFilterValue2",
+    "MetadataFilterValue2TypedDict",
     "MetadataTypedDict",
     "MetadataValid",
     "MetricAggregation",
@@ -5994,6 +6063,12 @@ __all__ = [
     "ModerationResponseTypedDict",
     "MultiPartBodyParams",
     "MultiPartBodyParamsTypedDict",
+    "MyAPIKeySpendingLimits",
+    "MyAPIKeySpendingLimitsTypedDict",
+    "MySpendingLimit",
+    "MySpendingLimitTypedDict",
+    "MyUserSpendingLimits",
+    "MyUserSpendingLimitsTypedDict",
     "NavigateIndexV1ContextSearchIndexesIndexNameNavigatePostRequest",
     "NavigateIndexV1ContextSearchIndexesIndexNameNavigatePostRequestTypedDict",
     "NavigateRequest",
@@ -6015,7 +6090,6 @@ __all__ = [
     "NotMatch",
     "NotMatchTypedDict",
     "NotTypedDict",
-    "NumericScoreMetric",
     "NumericStatistics",
     "NumericStatisticsTypedDict",
     "OAuth2AuthMethod",
@@ -6580,6 +6654,8 @@ __all__ = [
     "ResultTypedDict",
     "ResumeScheduleV1WorkflowsSchedulesScheduleIDResumePostRequest",
     "ResumeScheduleV1WorkflowsSchedulesScheduleIDResumePostRequestTypedDict",
+    "ResumeServiceAccountV1ServiceAccountsServiceAccountIDResumePostRequest",
+    "ResumeServiceAccountV1ServiceAccountsServiceAccountIDResumePostRequestTypedDict",
     "RetrieveModelV1ModelsModelIDGetRequest",
     "RetrieveModelV1ModelsModelIDGetRequestTypedDict",
     "RootsCapability",
@@ -6643,6 +6719,10 @@ __all__ = [
     "ScorerKind",
     "ScorerSummary",
     "ScorerSummaryTypedDict",
+    "ScorerTemplate",
+    "ScorerTemplateTypedDict",
+    "ScorerTemplateVariable",
+    "ScorerTemplateVariableTypedDict",
     "ScorerTypedDict",
     "ScorerVersion",
     "ScorerVersionTypedDict",
@@ -6689,6 +6769,7 @@ __all__ = [
     "ServerTasksRequestsCapability",
     "ServerTasksRequestsCapabilityTypedDict",
     "ServiceAccount",
+    "ServiceAccountKind",
     "ServiceAccountRole",
     "ServiceAccountRoleTypedDict",
     "ServiceAccountTypedDict",
@@ -6795,6 +6876,12 @@ __all__ = [
     "SpeechV1AudioSpeechPostDataTypedDict",
     "SpeechV1AudioSpeechPostResponse",
     "SpeechV1AudioSpeechPostResponseTypedDict",
+    "SpendingBlock",
+    "SpendingBlockLimit",
+    "SpendingBlockLimitTypedDict",
+    "SpendingBlockTypedDict",
+    "SpendingBlocksByProduct",
+    "SpendingBlocksByProductTypedDict",
     "StartDeploymentV1WorkflowsDeploymentsNameStartPostRequest",
     "StartDeploymentV1WorkflowsDeploymentsNameStartPostRequestTypedDict",
     "State",
@@ -6819,6 +6906,13 @@ __all__ = [
     "StreamEventSsePayloadTypedDict",
     "StreamEventWorkflowContext",
     "StreamEventWorkflowContextTypedDict",
+    "StreamRunHistoryData",
+    "StreamRunHistoryDataTypedDict",
+    "StreamRunHistoryEvent",
+    "StreamRunHistoryRequest",
+    "StreamRunHistoryRequestTypedDict",
+    "StreamRunHistoryResponseBody",
+    "StreamRunHistoryResponseBodyTypedDict",
     "StreamV1WorkflowsExecutionsExecutionIDStreamGetData",
     "StreamV1WorkflowsExecutionsExecutionIDStreamGetDataTypedDict",
     "StreamV1WorkflowsExecutionsExecutionIDStreamGetRequest",
@@ -6844,6 +6938,8 @@ __all__ = [
     "SummaryStatusDollarDefs",
     "SummaryStreamTypes",
     "SummaryStreamTypesTypedDict",
+    "SuspendServiceAccountV1ServiceAccountsServiceAccountIDSuspendPostRequest",
+    "SuspendServiceAccountV1ServiceAccountsServiceAccountIDSuspendPostRequestTypedDict",
     "Syntax",
     "SystemFilter",
     "SystemFilterTypedDict",
@@ -6861,8 +6957,10 @@ __all__ = [
     "SystemParamFilterGroup",
     "SystemParamFilterGroupTypedDict",
     "SystemParamFilterTypedDict",
-    "SystemParamFilterValue",
-    "SystemParamFilterValueTypedDict",
+    "SystemParamFilterValue1",
+    "SystemParamFilterValue1TypedDict",
+    "SystemParamFilterValue2",
+    "SystemParamFilterValue2TypedDict",
     "SystemParamOperator",
     "SystemV2",
     "SystemV2TypedDict",
@@ -7044,6 +7142,7 @@ __all__ = [
     "TriggerHandler",
     "TriggerScheduleV1WorkflowsSchedulesScheduleIDTriggerPostRequest",
     "TriggerScheduleV1WorkflowsSchedulesScheduleIDTriggerPostRequestTypedDict",
+    "TriggerState",
     "TriggerStatusValue",
     "TriggerTypedDict",
     "TriggersOwnerType",
@@ -7141,6 +7240,10 @@ __all__ = [
     "UpdateDeploymentV1WorkflowsDeploymentsNamePatchRequestTypedDict",
     "UpdateDocumentRequest",
     "UpdateDocumentRequestTypedDict",
+    "UpdateDocumentResponse",
+    "UpdateDocumentResponseTypedDict",
+    "UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIDPatchRequest",
+    "UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIDPatchRequestTypedDict",
     "UpdateHTTPConnectorRequest",
     "UpdateHTTPConnectorRequestAuthMethod1",
     "UpdateHTTPConnectorRequestAuthMethod1TypedDict",
@@ -7430,6 +7533,8 @@ __all__ = [
 _dynamic_imports: dict[str, str] = {
     "AcceptedDocumentResponse": ".accepteddocumentresponse",
     "AcceptedDocumentResponseTypedDict": ".accepteddocumentresponse",
+    "ActivateTriggerV1TriggersTriggerIDActivatePostRequest": ".activate_trigger_v1_triggers_trigger_id_activate_postop",
+    "ActivateTriggerV1TriggersTriggerIDActivatePostRequestTypedDict": ".activate_trigger_v1_triggers_trigger_id_activate_postop",
     "ActivityTaskCompletedAttributesResponse": ".activitytaskcompletedattributesresponse",
     "ActivityTaskCompletedAttributesResponseTypedDict": ".activitytaskcompletedattributesresponse",
     "ActivityTaskCompletedResponse": ".activitytaskcompletedresponse",
@@ -7555,6 +7660,8 @@ _dynamic_imports: dict[str, str] = {
     "AliasListTypedDict": ".aliaslist",
     "AmazonConnectContact": ".amazonconnectcontact",
     "AmazonConnectContactTypedDict": ".amazonconnectcontact",
+    "AmazonConnectDestination": ".amazonconnectdestination",
+    "AmazonConnectDestinationTypedDict": ".amazonconnectdestination",
     "Annotations": ".annotations",
     "AnnotationsTypedDict": ".annotations",
     "Audience": ".annotations",
@@ -7573,6 +7680,8 @@ _dynamic_imports: dict[str, str] = {
     "AssistantMessageTypedDict": ".assistantmessage",
     "AttributeHashSampling": ".attributehashsampling",
     "AttributeHashSamplingTypedDict": ".attributehashsampling",
+    "AudioV1SessionsCloseRequest": ".audio_v1_sessions_closeop",
+    "AudioV1SessionsCloseRequestTypedDict": ".audio_v1_sessions_closeop",
     "AudioV2VoicesListRequest": ".audio_v2_voices_listop",
     "AudioV2VoicesListRequestTypedDict": ".audio_v2_voices_listop",
     "AudioV2VoicesListResponse": ".audio_v2_voices_listop",
@@ -7696,6 +7805,8 @@ _dynamic_imports: dict[str, str] = {
     "BearerAuthMethodTypedDict": ".bearerauthmethod",
     "BillingAPIPublicGetBudgetSecurity": ".billing_api_public_get_budgetop",
     "BillingAPIPublicGetBudgetSecurityTypedDict": ".billing_api_public_get_budgetop",
+    "BillingAPIPublicGetMySpendingLimitsSecurity": ".billing_api_public_get_my_spending_limitsop",
+    "BillingAPIPublicGetMySpendingLimitsSecurityTypedDict": ".billing_api_public_get_my_spending_limitsop",
     "BillingAPIPublicGetSubscriptionSecurity": ".billing_api_public_get_subscriptionop",
     "BillingAPIPublicGetSubscriptionSecurityTypedDict": ".billing_api_public_get_subscriptionop",
     "BlobResourceContents": ".blobresourcecontents",
@@ -7706,6 +7817,8 @@ _dynamic_imports: dict[str, str] = {
     "BoolFieldDefinitionTypedDict": ".boolfielddefinition",
     "BudgetDetail": ".budgetdetail",
     "BudgetDetailTypedDict": ".budgetdetail",
+    "BudgetWindow": ".budgetwindow",
+    "BudgetWindowTypedDict": ".budgetwindow",
     "BuiltInConnectors": ".builtinconnectors",
     "CancelWorkflowExecutionV1WorkflowsExecutionsExecutionIDCancelPostRequest": ".cancel_workflow_execution_v1_workflows_executions_execution_id_cancel_postop",
     "CancelWorkflowExecutionV1WorkflowsExecutionsExecutionIDCancelPostRequestTypedDict": ".cancel_workflow_execution_v1_workflows_executions_execution_id_cancel_postop",
@@ -7779,45 +7892,6 @@ _dynamic_imports: dict[str, str] = {
     "ClientTasksRequestsCapabilityTypedDict": ".clienttasksrequestscapability",
     "CodeInterpreterTool": ".codeinterpretertool",
     "CodeInterpreterToolTypedDict": ".codeinterpretertool",
-    "ComparabilityCheck": ".comparabilitycheck",
-    "ComparabilityCheckTypedDict": ".comparabilitycheck",
-    "ComparabilityCheckCode": ".comparabilitycheckcode",
-    "CompareEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsComparePostRequest": ".compare_evaluation_runs_v2_v1_observability_evaluations_v2_evaluation_slug_runs_compare_postop",
-    "CompareEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsComparePostRequestTypedDict": ".compare_evaluation_runs_v2_v1_observability_evaluations_v2_evaluation_slug_runs_compare_postop",
-    "ComparedCandidate": ".comparedcandidate",
-    "ComparedCandidateTypedDict": ".comparedcandidate",
-    "ComparedRun": ".comparedrun",
-    "ComparedRunTypedDict": ".comparedrun",
-    "CompareEvaluationRunsRequest": ".compareevaluationrunsrequest",
-    "CompareEvaluationRunsRequestTypedDict": ".compareevaluationrunsrequest",
-    "ComparisonEvidence": ".comparisonevidence",
-    "ComparisonEvidenceTypedDict": ".comparisonevidence",
-    "ComparisonEvidenceMethod": ".comparisonevidencemethod",
-    "ComparisonExclusions": ".comparisonexclusions",
-    "ComparisonExclusionsTypedDict": ".comparisonexclusions",
-    "ComparisonFlips": ".comparisonflips",
-    "ComparisonFlipsTypedDict": ".comparisonflips",
-    "ComparisonGate": ".comparisongate",
-    "ComparisonGateTypedDict": ".comparisongate",
-    "ComparisonGateDecision": ".comparisongatedecision",
-    "ComparisonGateReason": ".comparisongatereason",
-    "ComparisonGateReasonTypedDict": ".comparisongatereason",
-    "ComparisonGateReasonCode": ".comparisongatereasoncode",
-    "ComparisonGoal": ".comparisongoal",
-    "ComparisonGoalTypedDict": ".comparisongoal",
-    "ComparisonGoalOperator": ".comparisongoaloperator",
-    "ComparisonGoalRule": ".comparisongoalrule",
-    "ComparisonGoalRuleTypedDict": ".comparisongoalrule",
-    "ComparisonGoalSide": ".comparisongoalside",
-    "ComparisonGoalSideTypedDict": ".comparisongoalside",
-    "ComparisonMetric": ".comparisonmetric",
-    "ComparisonMetricDirection": ".comparisonmetric",
-    "ComparisonMetricTypedDict": ".comparisonmetric",
-    "ComparisonMetricID": ".comparisonmetricid",
-    "ComparisonMetricIDTypedDict": ".comparisonmetricid",
-    "ComparisonRecordCounts": ".comparisonrecordcounts",
-    "ComparisonRecordCountsTypedDict": ".comparisonrecordcounts",
-    "ComparisonVerdict": ".comparisonverdict",
     "CompletionArgs": ".completionargs",
     "CompletionArgsTypedDict": ".completionargs",
     "CompletionArgsStop": ".completionargsstop",
@@ -8166,6 +8240,7 @@ _dynamic_imports: dict[str, str] = {
     "CredentialsStatus": ".credentialsstatus",
     "CredentialsStatusTypedDict": ".credentialsstatus",
     "CredentialsStatusErrorReason": ".credentialsstatuserrorreason",
+    "Currency": ".currency",
     "CustomConnector": ".customconnector",
     "CustomConnectorAuthorization": ".customconnector",
     "CustomConnectorAuthorizationTypedDict": ".customconnector",
@@ -8215,6 +8290,8 @@ _dynamic_imports: dict[str, str] = {
     "DatasetRecord": ".datasetrecord",
     "DatasetRecordTypedDict": ".datasetrecord",
     "DatasetRecordSource": ".datasetrecordsource",
+    "DeactivateTriggerV1TriggersTriggerIDDeactivatePostRequest": ".deactivate_trigger_v1_triggers_trigger_id_deactivate_postop",
+    "DeactivateTriggerV1TriggersTriggerIDDeactivatePostRequestTypedDict": ".deactivate_trigger_v1_triggers_trigger_id_deactivate_postop",
     "DeleteAgentV1AudioAgentsAgentIDDeleteRequest": ".delete_agent_v1_audio_agents_agent_id_deleteop",
     "DeleteAgentV1AudioAgentsAgentIDDeleteRequestTypedDict": ".delete_agent_v1_audio_agents_agent_id_deleteop",
     "DeleteDatasetRecordV1ObservabilityDatasetRecordsDatasetRecordIDDeleteRequest": ".delete_dataset_record_v1_observability_dataset_records_dataset_record_id_deleteop",
@@ -8223,6 +8300,8 @@ _dynamic_imports: dict[str, str] = {
     "DeleteDatasetV1ObservabilityDatasetsDatasetIDDeleteRequestTypedDict": ".delete_dataset_v1_observability_datasets_dataset_id_deleteop",
     "DeleteDeploymentV1WorkflowsDeploymentsNameDeleteRequest": ".delete_deployment_v1_workflows_deployments_name_deleteop",
     "DeleteDeploymentV1WorkflowsDeploymentsNameDeleteRequestTypedDict": ".delete_deployment_v1_workflows_deployments_name_deleteop",
+    "DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostRequest": ".delete_documents_by_filter_v1_context_search_indexes_index_name_documents_delete_postop",
+    "DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostRequestTypedDict": ".delete_documents_by_filter_v1_context_search_indexes_index_name_documents_delete_postop",
     "DeleteDocumentsV1ContextSearchIndexesIndexNameDocumentsDeleteRequest": ".delete_documents_v1_context_search_indexes_index_name_documents_deleteop",
     "DeleteDocumentsV1ContextSearchIndexesIndexNameDocumentsDeleteRequestTypedDict": ".delete_documents_v1_context_search_indexes_index_name_documents_deleteop",
     "DeleteIndexV1ContextSearchIndexesIndexNameDeleteRequest": ".delete_index_v1_context_search_indexes_index_name_deleteop",
@@ -8231,6 +8310,8 @@ _dynamic_imports: dict[str, str] = {
     "DeleteModelV1ModelsModelIDDeleteRequestTypedDict": ".delete_model_v1_models_model_id_deleteop",
     "DeletePipelineV1ObservabilityPipelinesPipelineIDDeleteRequest": ".delete_pipeline_v1_observability_pipelines_pipeline_id_deleteop",
     "DeletePipelineV1ObservabilityPipelinesPipelineIDDeleteRequestTypedDict": ".delete_pipeline_v1_observability_pipelines_pipeline_id_deleteop",
+    "DeleteScorerV1ObservabilityScorersScorerSlugDeleteRequest": ".delete_scorer_v1_observability_scorers_scorer_slug_deleteop",
+    "DeleteScorerV1ObservabilityScorersScorerSlugDeleteRequestTypedDict": ".delete_scorer_v1_observability_scorers_scorer_slug_deleteop",
     "DeleteServiceAccountV1ServiceAccountsServiceAccountIDDeleteRequest": ".delete_service_account_v1_service_accounts_service_account_id_deleteop",
     "DeleteServiceAccountV1ServiceAccountsServiceAccountIDDeleteRequestTypedDict": ".delete_service_account_v1_service_accounts_service_account_id_deleteop",
     "DeleteSessionV1AudioSessionsSessionIDDeleteRequest": ".delete_session_v1_audio_sessions_session_id_deleteop",
@@ -8245,6 +8326,12 @@ _dynamic_imports: dict[str, str] = {
     "DeleteBatchJobResponseTypedDict": ".deletebatchjobresponse",
     "DeleteDatasetRecordsRequest": ".deletedatasetrecordsrequest",
     "DeleteDatasetRecordsRequestTypedDict": ".deletedatasetrecordsrequest",
+    "DeleteDocumentsByFilterRequest": ".deletedocumentsbyfilterrequest",
+    "DeleteDocumentsByFilterRequestFilter": ".deletedocumentsbyfilterrequest",
+    "DeleteDocumentsByFilterRequestFilterTypedDict": ".deletedocumentsbyfilterrequest",
+    "DeleteDocumentsByFilterRequestTypedDict": ".deletedocumentsbyfilterrequest",
+    "DeleteDocumentsByFilterResponse": ".deletedocumentsbyfilterresponse",
+    "DeleteDocumentsByFilterResponseTypedDict": ".deletedocumentsbyfilterresponse",
     "DeleteDocumentsRequest": ".deletedocumentsrequest",
     "DeleteDocumentsRequestTypedDict": ".deletedocumentsrequest",
     "DeleteDocumentsResponse": ".deletedocumentsresponse",
@@ -8378,6 +8465,7 @@ _dynamic_imports: dict[str, str] = {
     "EvaluationResultSpecTypedDict": ".evaluationresultspec",
     "UnknownEvaluationResultSpec": ".evaluationresultspec",
     "EvaluationRunFilterInput": ".evaluationrunfilterinput",
+    "EvaluationRunFilterInputStatus": ".evaluationrunfilterinput",
     "EvaluationRunFilterInputTypedDict": ".evaluationrunfilterinput",
     "EvaluationRunGenerationV2": ".evaluationrungenerationv2",
     "EvaluationRunGenerationV2TypedDict": ".evaluationrungenerationv2",
@@ -8391,8 +8479,6 @@ _dynamic_imports: dict[str, str] = {
     "EvaluationRunRecordV2ResponseTypedDict": ".evaluationrunrecordv2response",
     "EvaluationRunRunScoreV2": ".evaluationrunrunscorev2",
     "EvaluationRunRunScoreV2TypedDict": ".evaluationrunrunscorev2",
-    "EvaluationRunsComparison": ".evaluationrunscomparison",
-    "EvaluationRunsComparisonTypedDict": ".evaluationrunscomparison",
     "EvaluationRunScoreV2": ".evaluationrunscorev2",
     "EvaluationRunScoreV2TypedDict": ".evaluationrunscorev2",
     "EvaluationRunV2Response": ".evaluationrunv2response",
@@ -8424,6 +8510,8 @@ _dynamic_imports: dict[str, str] = {
     "ResponseExecuteWorkflowV1WorkflowsWorkflowIdentifierExecutePostTypedDict": ".execute_workflow_v1_workflows_workflow_identifier_execute_postop",
     "ExecutionConfig": ".executionconfig",
     "ExecutionConfigTypedDict": ".executionconfig",
+    "ExecutionError": ".executionerror",
+    "ExecutionErrorTypedDict": ".executionerror",
     "ExecutionLogRecord": ".executionlogrecord",
     "ExecutionLogRecordTypedDict": ".executionlogrecord",
     "ExecutionLogSearchResponse": ".executionlogsearchresponse",
@@ -8588,8 +8676,12 @@ _dynamic_imports: dict[str, str] = {
     "GetSchedulesV1WorkflowsSchedulesGetResponse": ".get_schedules_v1_workflows_schedules_getop",
     "GetSchedulesV1WorkflowsSchedulesGetResponseTypedDict": ".get_schedules_v1_workflows_schedules_getop",
     "GetSchedulesV1WorkflowsSchedulesGetStatus": ".get_schedules_v1_workflows_schedules_getop",
+    "GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetRequest": ".get_scorer_template_v1_observability_scorer_templates_slug_getop",
+    "GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetRequestTypedDict": ".get_scorer_template_v1_observability_scorer_templates_slug_getop",
     "GetScorerV1ObservabilityScorersScorerSlugGetRequest": ".get_scorer_v1_observability_scorers_scorer_slug_getop",
     "GetScorerV1ObservabilityScorersScorerSlugGetRequestTypedDict": ".get_scorer_v1_observability_scorers_scorer_slug_getop",
+    "GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetRequest": ".get_scorer_version_v1_observability_scorers_scorer_slug_versions_version_getop",
+    "GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetRequestTypedDict": ".get_scorer_version_v1_observability_scorers_scorer_slug_versions_version_getop",
     "GetServiceAccountV1ServiceAccountsServiceAccountIDGetRequest": ".get_service_account_v1_service_accounts_service_account_id_getop",
     "GetServiceAccountV1ServiceAccountsServiceAccountIDGetRequestTypedDict": ".get_service_account_v1_service_accounts_service_account_id_getop",
     "GetSessionV1AudioSessionsSessionIDGetRequest": ".get_session_v1_audio_sessions_session_id_getop",
@@ -8670,6 +8762,8 @@ _dynamic_imports: dict[str, str] = {
     "GetLogFieldsTypedDict": ".getlogfields",
     "GetLogs": ".getlogs",
     "GetLogsTypedDict": ".getlogs",
+    "GetMySpendingLimitsResponse": ".getmyspendinglimitsresponse",
+    "GetMySpendingLimitsResponseTypedDict": ".getmyspendinglimitsresponse",
     "FieldDefinition": ".getpipelineresultfields",
     "FieldDefinitionTypedDict": ".getpipelineresultfields",
     "GetPipelineResultFields": ".getpipelineresultfields",
@@ -8740,6 +8834,8 @@ _dynamic_imports: dict[str, str] = {
     "HangUpToolFillerTypedDict": ".hanguptool",
     "HangUpToolTypedDict": ".hanguptool",
     "UnknownHangUpToolFiller": ".hanguptool",
+    "HistogramBin": ".histogrambin",
+    "HistogramBinTypedDict": ".histogrambin",
     "HTTPConnector": ".httpconnector",
     "HTTPConnectorTypedDict": ".httpconnector",
     "HTTPStatus": ".httpstatus",
@@ -8882,6 +8978,10 @@ _dynamic_imports: dict[str, str] = {
     "LibrariesUpdateV1RequestTypedDict": ".libraries_update_v1op",
     "Library": ".library",
     "LibraryTypedDict": ".library",
+    "LimitAnchor": ".limitanchor",
+    "LimitPeriod": ".limitperiod",
+    "LimitProduct": ".limitproduct",
+    "LimitSource": ".limitsource",
     "ListAgentSessionsV1AudioAgentsAgentIDSessionsGetRequest": ".list_agent_sessions_v1_audio_agents_agent_id_sessions_getop",
     "ListAgentSessionsV1AudioAgentsAgentIDSessionsGetRequestTypedDict": ".list_agent_sessions_v1_audio_agents_agent_id_sessions_getop",
     "ListAgentSessionsV1AudioAgentsAgentIDSessionsGetResponse": ".list_agent_sessions_v1_audio_agents_agent_id_sessions_getop",
@@ -8972,6 +9072,8 @@ _dynamic_imports: dict[str, str] = {
     "ListPromptVersionsResponseTypedDict": ".listpromptversionsresponse",
     "ListScorersResponse": ".listscorersresponse",
     "ListScorersResponseTypedDict": ".listscorersresponse",
+    "ListScorerTemplatesResponse": ".listscorertemplatesresponse",
+    "ListScorerTemplatesResponseTypedDict": ".listscorertemplatesresponse",
     "ListServiceAccountRolesResponse": ".listserviceaccountrolesresponse",
     "ListServiceAccountRolesResponseTypedDict": ".listserviceaccountrolesresponse",
     "ListServiceAccountsResponse": ".listserviceaccountsresponse",
@@ -9084,8 +9186,10 @@ _dynamic_imports: dict[str, str] = {
     "MessageResponseTypedDict": ".messageresponse",
     "MetadataFilter": ".metadatafilter",
     "MetadataFilterTypedDict": ".metadatafilter",
-    "MetadataFilterValue": ".metadatafilter",
-    "MetadataFilterValueTypedDict": ".metadatafilter",
+    "MetadataFilterValue1": ".metadatafilter",
+    "MetadataFilterValue1TypedDict": ".metadatafilter",
+    "MetadataFilterValue2": ".metadatafilter",
+    "MetadataFilterValue2TypedDict": ".metadatafilter",
     "MetadataFilterGroup": ".metadatafiltergroup",
     "MetadataFilterGroupTypedDict": ".metadatafiltergroup",
     "MetricAggregation": ".metricaggregation",
@@ -9130,6 +9234,12 @@ _dynamic_imports: dict[str, str] = {
     "ModerationRequestTypedDict": ".moderationrequest",
     "ModerationResponse": ".moderationresponse",
     "ModerationResponseTypedDict": ".moderationresponse",
+    "MyAPIKeySpendingLimits": ".myapikeyspendinglimits",
+    "MyAPIKeySpendingLimitsTypedDict": ".myapikeyspendinglimits",
+    "MySpendingLimit": ".myspendinglimit",
+    "MySpendingLimitTypedDict": ".myspendinglimit",
+    "MyUserSpendingLimits": ".myuserspendinglimits",
+    "MyUserSpendingLimitsTypedDict": ".myuserspendinglimits",
     "NavigateIndexV1ContextSearchIndexesIndexNameNavigatePostRequest": ".navigate_index_v1_context_search_indexes_index_name_navigate_postop",
     "NavigateIndexV1ContextSearchIndexesIndexNameNavigatePostRequestTypedDict": ".navigate_index_v1_context_search_indexes_index_name_navigate_postop",
     "NavigateRequest": ".navigaterequest",
@@ -9147,7 +9257,6 @@ _dynamic_imports: dict[str, str] = {
     "NetworkEncodedInputTypedDict": ".networkencodedinput",
     "NoneAuthMethod": ".noneauthmethod",
     "NoneAuthMethodTypedDict": ".noneauthmethod",
-    "NumericScoreMetric": ".numericscoremetric",
     "NumericStatistics": ".numericstatistics",
     "NumericStatisticsTypedDict": ".numericstatistics",
     "OAuth2AuthMethod": ".oauth2authmethod",
@@ -9680,6 +9789,8 @@ _dynamic_imports: dict[str, str] = {
     "RestartDeploymentV1WorkflowsDeploymentsNameRestartPostRequestTypedDict": ".restart_deployment_v1_workflows_deployments_name_restart_postop",
     "ResumeScheduleV1WorkflowsSchedulesScheduleIDResumePostRequest": ".resume_schedule_v1_workflows_schedules_schedule_id_resume_postop",
     "ResumeScheduleV1WorkflowsSchedulesScheduleIDResumePostRequestTypedDict": ".resume_schedule_v1_workflows_schedules_schedule_id_resume_postop",
+    "ResumeServiceAccountV1ServiceAccountsServiceAccountIDResumePostRequest": ".resume_service_account_v1_service_accounts_service_account_id_resume_postop",
+    "ResumeServiceAccountV1ServiceAccountsServiceAccountIDResumePostRequestTypedDict": ".resume_service_account_v1_service_accounts_service_account_id_resume_postop",
     "ResponseRetrieveModelV1ModelsModelIDGet": ".retrieve_model_v1_models_model_id_getop",
     "ResponseRetrieveModelV1ModelsModelIDGetTypedDict": ".retrieve_model_v1_models_model_id_getop",
     "RetrieveModelV1ModelsModelIDGetRequest": ".retrieve_model_v1_models_model_id_getop",
@@ -9749,6 +9860,10 @@ _dynamic_imports: dict[str, str] = {
     "ScorerKind": ".scorerkind",
     "ScorerSummary": ".scorersummary",
     "ScorerSummaryTypedDict": ".scorersummary",
+    "ScorerTemplate": ".scorertemplate",
+    "ScorerTemplateTypedDict": ".scorertemplate",
+    "ScorerTemplateVariable": ".scorertemplatevariable",
+    "ScorerTemplateVariableTypedDict": ".scorertemplatevariable",
     "ScorerVersion": ".scorerversion",
     "ScorerVersionTypedDict": ".scorerversion",
     "ScoreSortInput": ".scoresortinput",
@@ -9797,6 +9912,7 @@ _dynamic_imports: dict[str, str] = {
     "ServerTasksRequestsCapabilityTypedDict": ".servertasksrequestscapability",
     "ServiceAccount": ".serviceaccount",
     "ServiceAccountTypedDict": ".serviceaccount",
+    "ServiceAccountKind": ".serviceaccountkind",
     "ServiceAccountRole": ".serviceaccountrole",
     "ServiceAccountRoleTypedDict": ".serviceaccountrole",
     "SetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguagePutLanguage": ".set_managed_index_summary_v1_context_search_indexes_index_name_summary_field_language_putop",
@@ -9907,6 +10023,12 @@ _dynamic_imports: dict[str, str] = {
     "SpeechStreamEventTypes": ".speechstreameventtypes",
     "SpeechUserTurn": ".speechuserturn",
     "SpeechUserTurnTypedDict": ".speechuserturn",
+    "SpendingBlock": ".spendingblock",
+    "SpendingBlockTypedDict": ".spendingblock",
+    "SpendingBlockLimit": ".spendingblocklimit",
+    "SpendingBlockLimitTypedDict": ".spendingblocklimit",
+    "SpendingBlocksByProduct": ".spendingblocksbyproduct",
+    "SpendingBlocksByProductTypedDict": ".spendingblocksbyproduct",
     "SSETypes": ".ssetypes",
     "StartDeploymentV1WorkflowsDeploymentsNameStartPostRequest": ".start_deployment_v1_workflows_deployments_name_start_postop",
     "StartDeploymentV1WorkflowsDeploymentsNameStartPostRequestTypedDict": ".start_deployment_v1_workflows_deployments_name_start_postop",
@@ -9921,6 +10043,13 @@ _dynamic_imports: dict[str, str] = {
     "StreamDeploymentLogsRequestTypedDict": ".stream_deployment_logsop",
     "StreamDeploymentLogsResponseBody": ".stream_deployment_logsop",
     "StreamDeploymentLogsResponseBodyTypedDict": ".stream_deployment_logsop",
+    "StreamRunHistoryData": ".stream_run_historyop",
+    "StreamRunHistoryDataTypedDict": ".stream_run_historyop",
+    "StreamRunHistoryEvent": ".stream_run_historyop",
+    "StreamRunHistoryRequest": ".stream_run_historyop",
+    "StreamRunHistoryRequestTypedDict": ".stream_run_historyop",
+    "StreamRunHistoryResponseBody": ".stream_run_historyop",
+    "StreamRunHistoryResponseBodyTypedDict": ".stream_run_historyop",
     "StreamV1WorkflowsExecutionsExecutionIDStreamGetData": ".stream_v1_workflows_executions_execution_id_stream_getop",
     "StreamV1WorkflowsExecutionsExecutionIDStreamGetDataTypedDict": ".stream_v1_workflows_executions_execution_id_stream_getop",
     "StreamV1WorkflowsExecutionsExecutionIDStreamGetRequest": ".stream_v1_workflows_executions_execution_id_stream_getop",
@@ -9952,6 +10081,8 @@ _dynamic_imports: dict[str, str] = {
     "SummaryMetadataTypedDict": ".summarymetadata",
     "SummaryStatus": ".summarystatus",
     "SummaryStatusDollarDefs": ".summarystatus_dollar_defs",
+    "SuspendServiceAccountV1ServiceAccountsServiceAccountIDSuspendPostRequest": ".suspend_service_account_v1_service_accounts_service_account_id_suspend_postop",
+    "SuspendServiceAccountV1ServiceAccountsServiceAccountIDSuspendPostRequestTypedDict": ".suspend_service_account_v1_service_accounts_service_account_id_suspend_postop",
     "SystemFilter": ".systemfilter",
     "SystemFilterTypedDict": ".systemfilter",
     "SystemMessage": ".systemmessage",
@@ -9966,8 +10097,10 @@ _dynamic_imports: dict[str, str] = {
     "SystemNameFilterGroupTypedDict": ".systemnamefiltergroup",
     "SystemParamFilter": ".systemparamfilter",
     "SystemParamFilterTypedDict": ".systemparamfilter",
-    "SystemParamFilterValue": ".systemparamfilter",
-    "SystemParamFilterValueTypedDict": ".systemparamfilter",
+    "SystemParamFilterValue1": ".systemparamfilter",
+    "SystemParamFilterValue1TypedDict": ".systemparamfilter",
+    "SystemParamFilterValue2": ".systemparamfilter",
+    "SystemParamFilterValue2TypedDict": ".systemparamfilter",
     "SystemParamFilterGroup": ".systemparamfiltergroup",
     "SystemParamFilterGroupTypedDict": ".systemparamfiltergroup",
     "SystemParamOperator": ".systemparamoperator",
@@ -10156,6 +10289,7 @@ _dynamic_imports: dict[str, str] = {
     "TriggerEventListTypedDict": ".triggereventlist",
     "TriggerHandler": ".triggerhandler",
     "TriggersOwnerType": ".triggersownertype",
+    "TriggerState": ".triggerstate",
     "TriggerStatusValue": ".triggerstatusvalue",
     "TurbineMeta": ".turbinemeta",
     "TurbineMetaTypedDict": ".turbinemeta",
@@ -10194,6 +10328,8 @@ _dynamic_imports: dict[str, str] = {
     "UpdateDatasetV1ObservabilityDatasetsDatasetIDPatchRequestTypedDict": ".update_dataset_v1_observability_datasets_dataset_id_patchop",
     "UpdateDeploymentV1WorkflowsDeploymentsNamePatchRequest": ".update_deployment_v1_workflows_deployments_name_patchop",
     "UpdateDeploymentV1WorkflowsDeploymentsNamePatchRequestTypedDict": ".update_deployment_v1_workflows_deployments_name_patchop",
+    "UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIDPatchRequest": ".update_document_v1_context_search_indexes_index_name_documents_document_id_patchop",
+    "UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIDPatchRequestTypedDict": ".update_document_v1_context_search_indexes_index_name_documents_document_id_patchop",
     "UpdateIndexV1ContextSearchIndexesIndexNamePutRequest": ".update_index_v1_context_search_indexes_index_name_putop",
     "UpdateIndexV1ContextSearchIndexesIndexNamePutRequestTypedDict": ".update_index_v1_context_search_indexes_index_name_putop",
     "UpdatePipelineV1ObservabilityPipelinesPipelineIDPutRequest": ".update_pipeline_v1_observability_pipelines_pipeline_id_putop",
@@ -10230,6 +10366,8 @@ _dynamic_imports: dict[str, str] = {
     "AttributesTypedDict": ".updatedocumentrequest",
     "UpdateDocumentRequest": ".updatedocumentrequest",
     "UpdateDocumentRequestTypedDict": ".updatedocumentrequest",
+    "UpdateDocumentResponse": ".updatedocumentresponse",
+    "UpdateDocumentResponseTypedDict": ".updatedocumentresponse",
     "UpdateHTTPConnectorRequest": ".updatehttpconnectorrequest",
     "UpdateHTTPConnectorRequestAuthMethod1": ".updatehttpconnectorrequest",
     "UpdateHTTPConnectorRequestAuthMethod1TypedDict": ".updatehttpconnectorrequest",

@@ -4,17 +4,22 @@ from __future__ import annotations
 from .triggeraction import TriggerAction, TriggerActionTypedDict
 from .triggerhandler import TriggerHandler
 from .triggersownertype import TriggersOwnerType
+from .triggerstate import TriggerState
 from .webhook import Webhook, WebhookTypedDict
+from datetime import datetime
 from mistralai.client.types import (
     BaseModel,
     Nullable,
+    OptionalNullable,
+    UNSET,
     UNSET_SENTINEL,
     current_exclude_none,
     serialize_with_info,
 )
 from mistralai.client.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
-from typing_extensions import TypedDict
+from typing import Any, Dict, Optional
+from typing_extensions import NotRequired, TypedDict
 
 
 class TriggerTypedDict(TypedDict):
@@ -29,6 +34,13 @@ class TriggerTypedDict(TypedDict):
     action: TriggerActionTypedDict
     filters: Nullable[str]
     title: str
+    description: NotRequired[Nullable[str]]
+    r"""What this trigger is for. Null when not set"""
+    metadata: NotRequired[Dict[str, Any]]
+    r"""Optional key-value metadata for this trigger, at most 16 KiB as JSON."""
+    state: NotRequired[TriggerState]
+    deactivated_at: NotRequired[Nullable[datetime]]
+    r"""When the trigger was deactivated. Null while it is active"""
 
 
 class Trigger(BaseModel):
@@ -54,11 +66,24 @@ class Trigger(BaseModel):
 
     title: str
 
+    description: OptionalNullable[str] = UNSET
+    r"""What this trigger is for. Null when not set"""
+
+    metadata: Optional[Dict[str, Any]] = None
+    r"""Optional key-value metadata for this trigger, at most 16 KiB as JSON."""
+
+    state: Optional[TriggerState] = None
+
+    deactivated_at: OptionalNullable[datetime] = UNSET
+    r"""When the trigger was deactivated. Null while it is active"""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
+        optional_fields = set(["description", "metadata", "state", "deactivated_at"])
+        nullable_fields = set(["filters", "description", "deactivated_at"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -69,8 +94,17 @@ class Trigger(BaseModel):
             if k not in serialized and n not in serialized and skip_filtered:
                 continue
             val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
 
             if val != UNSET_SENTINEL:
-                m[k] = val
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
+                    m[k] = val
 
         return m

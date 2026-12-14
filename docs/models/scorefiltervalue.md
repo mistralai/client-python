@@ -15,3 +15,9 @@ value: float = /* values here */
 value: str = /* values here */
 ```
 
+### `List[str]`
+
+```python
+value: List[str] = /* values here */
+```
+

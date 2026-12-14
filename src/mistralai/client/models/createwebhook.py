@@ -27,7 +27,7 @@ class CreateWebhookTypedDict(TypedDict):
     r"""Human-readable name for this webhook"""
     owner_type: NotRequired[TriggersOwnerType]
     description: NotRequired[Nullable[str]]
-    r"""What this webhook is used for"""
+    r"""What this webhook is used for. Surrounding whitespace is trimmed; a blank value is stored as null."""
     secret: NotRequired[Nullable[str]]
     r"""Signing secret provided by the third-party provider"""
     encryption_key: NotRequired[Nullable[str]]
@@ -65,7 +65,7 @@ class CreateWebhook(BaseModel):
     owner_type: Optional[TriggersOwnerType] = None
 
     description: OptionalNullable[str] = UNSET
-    r"""What this webhook is used for"""
+    r"""What this webhook is used for. Surrounding whitespace is trimmed; a blank value is stored as null."""
 
     secret: OptionalNullable[str] = UNSET
     r"""Signing secret provided by the third-party provider"""

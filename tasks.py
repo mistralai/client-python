@@ -40,6 +40,7 @@ def update_speakeasy(
     cmd = (
         "speakeasy run"
         + " --skip-versioning"
+        + " --skip-upload-spec"
         + "".join(f" -t {target}" for target in targets)
         + (" --verbose" if verbose else "")
     )

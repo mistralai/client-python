@@ -2,6 +2,7 @@
 
 from .basesdk import BaseSDK
 from .sdkconfiguration import SDKConfiguration
+from mistralai.client.api_keys import APIKeys
 from mistralai.client.beta_agents import BetaAgents
 from mistralai.client.beta_context import BetaContext
 from mistralai.client.beta_prompts import BetaPrompts
@@ -23,6 +24,7 @@ class Beta(BaseSDK):
     prompts: BetaPrompts
     skills: Skills
     service_accounts: ServiceAccounts
+    api_keys: APIKeys
     conversations: Conversations
     r"""(beta) Conversations API"""
     agents: BetaAgents
@@ -52,6 +54,7 @@ class Beta(BaseSDK):
         self.service_accounts = ServiceAccounts(
             self.sdk_configuration, parent_ref=self.parent_ref
         )
+        self.api_keys = APIKeys(self.sdk_configuration, parent_ref=self.parent_ref)
         self.conversations = Conversations(
             self.sdk_configuration, parent_ref=self.parent_ref
         )

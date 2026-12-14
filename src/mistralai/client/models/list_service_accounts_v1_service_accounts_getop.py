@@ -5,6 +5,7 @@ from .listserviceaccountsresponse import (
     ListServiceAccountsResponse,
     ListServiceAccountsResponseTypedDict,
 )
+from .serviceaccountkind import ServiceAccountKind
 from .sortorder import SortOrder
 from mistralai.client.types import (
     BaseModel,
@@ -30,6 +31,8 @@ class ListServiceAccountsV1ServiceAccountsGetRequestTypedDict(TypedDict):
     q: NotRequired[Nullable[str]]
     order: NotRequired[SortOrder]
     r"""Direction to sort a service-account listing by creation time."""
+    kind: NotRequired[Nullable[ServiceAccountKind]]
+    r"""Immutable kind of a service account, set at creation."""
 
 
 class ListServiceAccountsV1ServiceAccountsGetRequest(BaseModel):
@@ -62,13 +65,19 @@ class ListServiceAccountsV1ServiceAccountsGetRequest(BaseModel):
     ] = None
     r"""Direction to sort a service-account listing by creation time."""
 
+    kind: Annotated[
+        OptionalNullable[ServiceAccountKind],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
+    ] = UNSET
+    r"""Immutable kind of a service account, set at creation."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["workspace_id", "include_deleted", "q", "order"])
-        nullable_fields = set(["workspace_id", "q"])
+        optional_fields = set(["workspace_id", "include_deleted", "q", "order", "kind"])
+        nullable_fields = set(["workspace_id", "q", "kind"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

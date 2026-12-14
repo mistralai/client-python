@@ -22,11 +22,13 @@ from typing_extensions import Annotated, TypedDict
 
 class RealtimeTranscriptionSessionUpdateMessageTypedDict(TypedDict):
     session: RealtimeTranscriptionSessionUpdatePayloadTypedDict
+    r"""An invalid update returns an error event and keeps the previous config; the session stays open."""
     type: Literal["session.update"]
 
 
 class RealtimeTranscriptionSessionUpdateMessage(BaseModel):
     session: RealtimeTranscriptionSessionUpdatePayload
+    r"""An invalid update returns an error event and keeps the previous config; the session stays open."""
 
     type: Annotated[
         Annotated[

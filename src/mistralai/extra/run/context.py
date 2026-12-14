@@ -261,7 +261,7 @@ class RunContext:
             if self.output_format
             else None
         )
-        beta_client.agents.update(
+        await beta_client.agents.update_async(
             agent_id=self.agent_id, tools=updated_tools, completion_args=completion_args
         )
         return AgentRequestKwargs(agent_id=self.agent_id)

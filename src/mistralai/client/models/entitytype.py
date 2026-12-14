@@ -9,6 +9,7 @@ EntityType = Union[
     Literal[
         "User",
         "Workspace",
+        "Group",
     ],
     UnrecognizedStr,
 ]

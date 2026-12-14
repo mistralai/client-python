@@ -1,11 +1,17 @@
 from .custom_user_agent import CustomUserAgentHook
 from .deprecation_warning import DeprecationWarningHook
+from .merge_worker_build_fields import MergeWorkerBuildFieldsHook
 from .traceparent import TraceparentInjectionHook
 from .tracing import TracingHook
 from .types import Hooks
 from .stream_error_hook import WorkflowStreamErrorHook
 from .workflow_encoding_hook import WorkflowEncodingHook
 from .service_account_auth import ServiceAccountAuthHook
+from . import unmarshal_model_cache
+
+# Not a hook, and once per process rather than per client: makes serializers build each model
+# once per type (see the module). This file is imported with mistralai.client.
+unmarshal_model_cache.install()
 
 # This file is only ever generated once on the first generation and then is free to be modified.
 # Any hooks you wish to add should be registered in the init_hooks function. Feel free to define them
@@ -28,5 +34,6 @@ def init_hooks(hooks: Hooks):
     hooks.register_before_request_hook(tracing_hook)
     hooks.register_after_error_hook(tracing_hook)
     hooks.register_before_request_hook(workflow_encoding_hook)
+    hooks.register_before_request_hook(MergeWorkerBuildFieldsHook())
     hooks.register_after_success_hook(workflow_encoding_hook)
     hooks.register_after_success_hook(WorkflowStreamErrorHook())

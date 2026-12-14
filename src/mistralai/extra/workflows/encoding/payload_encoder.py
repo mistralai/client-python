@@ -7,6 +7,7 @@ from importlib import import_module
 import json
 import logging
 import os
+import re
 from types import ModuleType
 import urllib.parse
 from typing import TYPE_CHECKING, Any, Dict, List, Optional, Union, cast
@@ -53,6 +54,21 @@ from mistralai.extra.exceptions import (
 )
 
 logger = logging.getLogger(__name__)
+
+_ENCRYPTED_FIELD_MARKERS = tuple(
+    field_type.value.encode() for field_type in EncryptableFieldTypes
+)
+# JSON can spell a character of a marker as a \u escape. Standard encoders never
+# do, so a payload that does is parsed rather than trusted to hold no marker.
+_ESCAPED_MARKER_CHARACTER = re.compile(
+    b"|".join(
+        re.escape(f"\\u{ord(character):04x}".encode())
+        for character in sorted(
+            set("".join(field_type.value for field_type in EncryptableFieldTypes))
+        )
+    ),
+    re.IGNORECASE,
+)
 
 
 class OffloadedPayloadData(BaseModel):
@@ -272,7 +288,19 @@ class PayloadEncoder:
                 encrypted_fields.extend(PayloadEncoder._extract_encrypted_fields(item))
         return encrypted_fields
 
+    @staticmethod
+    def _may_hold_encrypted_fields(data: bytes) -> bool:
+        # json.loads reads some bytes as UTF-16 or UTF-32, where the markers have
+        # other bytes.
+        return (
+            json.detect_encoding(data) not in ("utf-8", "utf-8-sig")
+            or any(marker in data for marker in _ENCRYPTED_FIELD_MARKERS)
+            or _ESCAPED_MARKER_CHARACTER.search(data) is not None
+        )
+
     async def _partially_encrypt_fields(self, data: bytes) -> tuple[bytes, bool]:
+        if not self._may_hold_encrypted_fields(data):
+            return data, False
         try:
             obj = json.loads(data)
         except json.decoder.JSONDecodeError:

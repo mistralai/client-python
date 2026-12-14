@@ -4,7 +4,7 @@ import typing
 from dataclasses import dataclass, field
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, Discriminator, Tag
+from pydantic import BaseModel, Discriminator, Field, Tag
 
 from mistralai.extra.utils.response_format import pydantic_model_from_json
 from mistralai.client.models import (
@@ -181,8 +181,8 @@ class FunctionResultEvent(BaseModel):
 
     tool_call_id: str
 
-    created_at: datetime.datetime | None = datetime.datetime.now(
-        tz=datetime.timezone.utc
+    created_at: datetime.datetime | None = Field(
+        default_factory=lambda: datetime.datetime.now(tz=datetime.timezone.utc)
     )
 
     output_index: int | None = 0
