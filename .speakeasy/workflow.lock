@@ -42,7 +42,7 @@ targets:
         sourceRevisionDigest: sha256:7db804c38a750297d553e764de6998e8ffb80e96a8f04bc97b94e11c21528dac
         sourceBlobDigest: sha256:c9ed98c9433161c3e867c481af698dd95e6151f5c6656e914abb405cf8db5b6d
         codeSamplesNamespace: mistral-openapi-python-code-samples
-        codeSamplesRevisionDigest: sha256:7275c51bbeba4bd3c86e584d40820ba4188fb48f914dcb00d05505066dfe6732
+        codeSamplesRevisionDigest: sha256:82fbd404ce8081b4ab6ab82ec7e59d99017a74fb68a6a9c85ebf33bde5965851
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: 1.807.0
@@ -60,6 +60,8 @@ workflow:
         mistral-openapi:
             inputs:
                 - location: ../openapi/specs/v2/main-sdk.yaml
+            overlays:
+                - location: .speakeasy/python-overlay.yaml
             registry:
                 location: registry.speakeasyapi.dev/mistral-dev/mistral-dev/mistral-openapi
     targets:

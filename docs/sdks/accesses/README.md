@@ -98,7 +98,7 @@ with Mistral(
 
 ## delete
 
-Given a library id, you can delete the access level of an entity. An owner cannot delete their own access. You have to be the owner of the library to delete an access other than yours. Warning: the response will change from 200 (returning the deleted sharing) to 204 No Content in a future version.
+Given a library id, you can delete the access level of an entity. An owner cannot delete their own access. Deleting any access, including your own, requires the permission to share the library. Being a viewer or an editor of the library does not grant it: without it, the request returns 403. Warning: the response will change from 200 (returning the deleted sharing) to 204 No Content in a future version.
 
 ### Example Usage
 

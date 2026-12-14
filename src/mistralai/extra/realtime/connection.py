@@ -4,7 +4,7 @@ import base64
 import json
 from asyncio import CancelledError
 from collections import deque
-from typing import Any, AsyncIterator, Deque, Dict, List, Optional, Union
+from typing import Any, AsyncIterator, Deque, Dict, List, Literal, Optional, Union
 
 from pydantic import ValidationError, BaseModel
 
@@ -16,6 +16,7 @@ except ImportError as exc:
         "Install with: pip install 'mistralai[realtime]'"
     ) from exc
 
+from mistralai.client import models
 from mistralai.client.models import (
     AudioFormat,
     RealtimeTranscriptionInputAudioAppend,
@@ -53,6 +54,12 @@ class UnknownRealtimeEvent(BaseModel):
     error: Optional[str] = None
 
 
+class TranscriptionFlushDoneEvent(BaseModel):
+    """Every word spoken before `flush_now()` has been sent."""
+
+    type: Literal["transcription.flush_done"] = "transcription.flush_done"
+
+
 RealtimeEvent = Union[
     # session lifecycle
     RealtimeTranscriptionSessionCreated,
@@ -64,6 +71,7 @@ RealtimeEvent = Union[
     TranscriptionStreamSegmentDelta,
     TranscriptionStreamTextDelta,
     TranscriptionStreamDone,
+    TranscriptionFlushDoneEvent,
     # turn detection events
     TurnDetectionStartEvent,
     TurnDetectionEagerEndEvent,
@@ -81,6 +89,7 @@ _MESSAGE_MODELS: dict[str, Any] = {
     "transcription.segment": TranscriptionStreamSegmentDelta,
     "transcription.text.delta": TranscriptionStreamTextDelta,
     "transcription.done": TranscriptionStreamDone,
+    "transcription.flush_done": TranscriptionFlushDoneEvent,
     "turn.start": TurnDetectionStartEvent,
     "turn.eager_end": TurnDetectionEagerEndEvent,
     "turn.resume": TurnDetectionResumeEvent,
@@ -165,6 +174,16 @@ class RealtimeConnection:
             RealtimeTranscriptionInputAudioFlush().model_dump_json()
         )
 
+    async def flush_now(self) -> None:
+        """Ask for every word spoken so far, keeping the audio open. A
+        `transcription.flush_done` event follows those words. Preview SDK only."""
+        flush_now = getattr(models, "RealtimeTranscriptionInputAudioFlushNow", None)
+        if flush_now is None:
+            raise RuntimeError("flush_now is only available in the preview SDK")
+        if self._closed:
+            raise RuntimeError("Connection is closed")
+        await self._websocket.send(flush_now().model_dump_json())
+
     async def update_session(
         self,
         audio_format: Optional[AudioFormat] = None,
@@ -177,6 +196,7 @@ class RealtimeConnection:
         turn_detection: Optional[
             Union[TurnDetectionConfig, TurnDetectionConfigTypedDict]
         ] = None,
+        verbatim: Optional[bool] = None,
     ) -> None:
         if self._closed:
             raise RuntimeError("Connection is closed")
@@ -189,10 +209,16 @@ class RealtimeConnection:
             "language": language,
             "speaker_references": speaker_references,
             "turn_detection": turn_detection,
+            "verbatim": verbatim,
         }
         fields = {name: value for name, value in fields.items() if value is not None}
         if not fields:
             raise ValueError("At least one session field must be provided")
+        # The public SDK's payload has no preview fields and would drop them.
+        payload_fields = RealtimeTranscriptionSessionUpdatePayload.model_fields
+        unknown = sorted(set(fields) - set(payload_fields))
+        if unknown:
+            raise ValueError(f"{', '.join(unknown)}: only available in the preview SDK")
 
         message = RealtimeTranscriptionSessionUpdateMessage(
             session=RealtimeTranscriptionSessionUpdatePayload.model_validate(fields)

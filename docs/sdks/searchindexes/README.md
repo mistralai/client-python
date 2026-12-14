@@ -11,6 +11,8 @@
 * [delete](#delete) - Delete a managed index
 * [ingest_documents](#ingest_documents) - Ingest documents into a managed index
 * [delete_documents](#delete_documents) - Delete documents from a managed index
+* [delete_documents_by_filter](#delete_documents_by_filter) - Delete the documents of a search index that match a filter
+* [update_document](#update_document) - Update a document's fields in a managed index
 * [search](#search) - Search a managed index
 * [navigate](#navigate) - Navigate to adjacent chunks
 * [read](#read) - Read chunks within a span
@@ -63,10 +65,12 @@ with Mistral(
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.SDKError            | 4XX, 5XX                   | \*/\*                      |
+| Error Type                       | Status Code                      | Content Type                     |
+| -------------------------------- | -------------------------------- | -------------------------------- |
+| errors.IndexRefusedResponseError | 409                              | application/json                 |
+| errors.HTTPValidationError       | 422                              | application/json                 |
+| errors.IndexRefusedResponseError | 422                              | application/json                 |
+| errors.SDKError                  | 4XX, 5XX                         | \*/\*                            |
 
 ## list
 
@@ -325,6 +329,101 @@ with Mistral(
 | -------------------------- | -------------------------- | -------------------------- |
 | errors.HTTPValidationError | 422                        | application/json           |
 | errors.SDKError            | 4XX, 5XX                   | \*/\*                      |
+
+## delete_documents_by_filter
+
+Deletes every document with at least one chunk matching `filter`, in `document_id` order, up to 1000 documents per request. The filter takes the same form as a search filter. While `has_more` is true, send the request again to delete the next documents.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="delete_documents_by_filter_v1_context_search_indexes__index_name__documents_delete_post" method="post" path="/v1/context/search-indexes/{index_name}/documents/delete" -->
+```python
+from mistralai.client import Mistral
+import os
+
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY"),
+) as mistral:
+
+    res = mistral.beta.context.search_indexes.delete_documents_by_filter(index_name="<value>", filter_={
+        "type": "in",
+        "field": "<value>",
+        "values": [],
+    })
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                                                                                                              | Type                                                                                                                                                   | Required                                                                                                                                               | Description                                                                                                                                            |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `index_name`                                                                                                                                           | *str*                                                                                                                                                  | :heavy_check_mark:                                                                                                                                     | N/A                                                                                                                                                    |
+| `filter_`                                                                                                                                              | [models.DeleteDocumentsByFilterRequestFilter](../../models/deletedocumentsbyfilterrequestfilter.md)                                                    | :heavy_check_mark:                                                                                                                                     | Documents with at least one chunk matching this filter are deleted, every chunk included. Every `and` and `or` in it must hold at least one condition. |
+| `retries`                                                                                                                                              | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                                                       | :heavy_minus_sign:                                                                                                                                     | Configuration to override the default retry behavior of the client.                                                                                    |
+
+### Response
+
+**[models.DeleteDocumentsByFilterResponse](../../models/deletedocumentsbyfilterresponse.md)**
+
+### Errors
+
+| Error Type                 | Status Code                | Content Type               |
+| -------------------------- | -------------------------- | -------------------------- |
+| errors.HTTPValidationError | 422                        | application/json           |
+| errors.SDKError            | 4XX, 5XX                   | \*/\*                      |
+
+## update_document
+
+Sets the given document fields on every chunk of the document, leaving its content, embeddings and other fields as they are. Only fields the index's `document_fields` declare can be set; any other field fails the request with 422, and nothing is written. Ingesting the document again replaces all its chunks, so it drops the values set here unless it carries them.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="update_document_v1_context_search_indexes__index_name__documents__document_id__patch" method="patch" path="/v1/context/search-indexes/{index_name}/documents/{document_id}" -->
+```python
+from mistralai.client import Mistral
+import os
+
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY"),
+) as mistral:
+
+    res = mistral.beta.context.search_indexes.update_document(index_name="<value>", document_id="<id>", request_body={
+        "key": "<value>",
+        "key1": "<value>",
+        "key2": "<value>",
+    })
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `index_name`                                                        | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `document_id`                                                       | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `request_body`                                                      | Dict[str, *Any*]                                                    | :heavy_check_mark:                                                  | N/A                                                                 |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.UpdateDocumentResponse](../../models/updatedocumentresponse.md)**
+
+### Errors
+
+| Error Type                           | Status Code                          | Content Type                         |
+| ------------------------------------ | ------------------------------------ | ------------------------------------ |
+| errors.DocumentNotFoundResponseError | 404                                  | application/json                     |
+| errors.IndexNotFoundResponseError    | 404                                  | application/json                     |
+| errors.HTTPValidationError           | 422                                  | application/json                     |
+| errors.SDKError                      | 4XX, 5XX                             | \*/\*                                |
 
 ## search
 

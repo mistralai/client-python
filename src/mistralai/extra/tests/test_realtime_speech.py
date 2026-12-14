@@ -374,10 +374,12 @@ class TestSessionKwargsMatchGeneratedPayload(unittest.TestCase):
 
     def test_helpers_expose_every_session_field(self) -> None:
         kwarg_names = {"voice": "voice_id"}
+        # Contextual TTS was dropped, so the helpers don't take its history.
+        deprecated = {"conversation_history"}
         fields = {
             kwarg_names.get(name, name)
             for name in RealtimeSpeechSessionUpdatePayload.model_fields
-        }
+        } - deprecated
         update_params = set(
             inspect.signature(RealtimeSpeechConnection.update_session).parameters
         )

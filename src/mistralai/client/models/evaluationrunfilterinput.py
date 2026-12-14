@@ -7,6 +7,7 @@ from .runownershipfilter import RunOwnershipFilter, RunOwnershipFilterTypedDict
 from .scorefiltergroup import ScoreFilterGroup, ScoreFilterGroupTypedDict
 from .systemfilter import SystemFilter, SystemFilterTypedDict
 from .tagfilter import TagFilter, TagFilterTypedDict
+from datetime import datetime
 from mistralai.client.types import (
     BaseModel,
     Nullable,
@@ -18,8 +19,17 @@ from mistralai.client.types import (
 )
 from mistralai.client.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
-from typing import List
+from typing import List, Literal
 from typing_extensions import NotRequired, TypedDict
+
+
+EvaluationRunFilterInputStatus = Literal[
+    "pending",
+    "running",
+    "completed",
+    "failed",
+    "cancelled",
+]
 
 
 class EvaluationRunFilterInputTypedDict(TypedDict):
@@ -33,6 +43,10 @@ class EvaluationRunFilterInputTypedDict(TypedDict):
     goal_filters: NotRequired[Nullable[GoalStatusFilterGroupTypedDict]]
     system: NotRequired[Nullable[SystemFilterTypedDict]]
     metadata: NotRequired[Nullable[MetadataFilterGroupTypedDict]]
+    statuses: NotRequired[Nullable[List[EvaluationRunFilterInputStatus]]]
+    r"""Keep runs whose lifecycle status is one of these values."""
+    updated_since: NotRequired[Nullable[datetime]]
+    r"""Keep runs updated at or after this time (inclusive). A run's `updated_at` moves on a status change, a record upload, an edit or a rescore, not on heartbeats, so combined with `statuses=['completed', 'failed']` it finds the runs that ended since then. A time without a timezone is read as UTC."""
 
 
 class EvaluationRunFilterInput(BaseModel):
@@ -56,6 +70,12 @@ class EvaluationRunFilterInput(BaseModel):
 
     metadata: OptionalNullable[MetadataFilterGroup] = UNSET
 
+    statuses: OptionalNullable[List[EvaluationRunFilterInputStatus]] = UNSET
+    r"""Keep runs whose lifecycle status is one of these values."""
+
+    updated_since: OptionalNullable[datetime] = UNSET
+    r"""Keep runs updated at or after this time (inclusive). A run's `updated_at` moves on a status change, a record upload, an edit or a rescore, not on heartbeats, so combined with `statuses=['completed', 'failed']` it finds the runs that ended since then. A time without a timezone is read as UTC."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -73,6 +93,8 @@ class EvaluationRunFilterInput(BaseModel):
                 "goal_filters",
                 "system",
                 "metadata",
+                "statuses",
+                "updated_since",
             ]
         )
         nullable_fields = set(
@@ -87,6 +109,8 @@ class EvaluationRunFilterInput(BaseModel):
                 "goal_filters",
                 "system",
                 "metadata",
+                "statuses",
+                "updated_since",
             ]
         )
         exclude_none = current_exclude_none()

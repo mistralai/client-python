@@ -7,9 +7,14 @@ from mistralai.client.types import OptionalNullable, UNSET
 from mistralai.client.utils import get_security_from_env
 from mistralai.client.utils.unmarshal_json_response import unmarshal_json_response
 from typing import Any, Iterable, List, Mapping, Optional, Union
+from typing_extensions import deprecated
 
 # region imports
-from mistralai.extra.voice_agents.client import init as voice_agent_init
+# Generated imports such as typing_extensions sit between the mistralai imports above and
+# this one, so pylint would report it as ungrouped.
+from mistralai.extra.voice_agents.client import (  # pylint: disable=ungrouped-imports
+    init as voice_agent_init,
+)
 # endregion imports
 
 
@@ -771,7 +776,10 @@ class AudioSessions(BaseSDK):
 
         raise errors.SDKError("Unexpected response received", http_res)
 
-    def close(
+    @deprecated(
+        "warning: ** DEPRECATED ** - Use POST /v1/audio/sessions/{session_id}/close instead.. Use close instead."
+    )
+    def delete(
         self,
         *,
         session_id: str,
@@ -782,7 +790,7 @@ class AudioSessions(BaseSDK):
     ):
         r"""Stop an agent session
 
-        Stop an audio agent session and release its resources.
+        Use POST /v1/audio/sessions/{session_id}/close instead.
 
         :param session_id:
         :param retries: Override the default retry configuration for this method
@@ -842,7 +850,11 @@ class AudioSessions(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["audio.sessions"],
-                extensions=None,
+                extensions={
+                    "x-deprecated-replacement": "/v1/audio/sessions/{session_id}/close",
+                    "x-deprecation-date": "2026-12-01",
+                    "x-sunset-date": "2027-06-01",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -866,7 +878,10 @@ class AudioSessions(BaseSDK):
 
         raise errors.SDKError("Unexpected response received", http_res)
 
-    async def close_async(
+    @deprecated(
+        "warning: ** DEPRECATED ** - Use POST /v1/audio/sessions/{session_id}/close instead.. Use close instead."
+    )
+    async def delete_async(
         self,
         *,
         session_id: str,
@@ -877,7 +892,7 @@ class AudioSessions(BaseSDK):
     ):
         r"""Stop an agent session
 
-        Stop an audio agent session and release its resources.
+        Use POST /v1/audio/sessions/{session_id}/close instead.
 
         :param session_id:
         :param retries: Override the default retry configuration for this method
@@ -932,6 +947,204 @@ class AudioSessions(BaseSDK):
                 config=self.sdk_configuration,
                 base_url=base_url or "",
                 operation_id="delete_session_v1_audio_sessions__session_id__delete",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, models.Security
+                ),
+                tags=["audio.sessions"],
+                extensions={
+                    "x-deprecated-replacement": "/v1/audio/sessions/{session_id}/close",
+                    "x-deprecation-date": "2026-12-01",
+                    "x-sunset-date": "2027-06-01",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "204", "*"):
+            return
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.HTTPValidationErrorData, http_res
+            )
+            raise errors.HTTPValidationError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKError("Unexpected response received", http_res)
+
+    def close(
+        self,
+        *,
+        session_id: str,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ):
+        r"""Close an agent session
+
+        Close an audio agent session: the agent leaves and a phone call hangs up.
+
+        The session stays readable. Closing a closed session succeeds.
+
+        :param session_id:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if timeout_ms is None:
+            timeout_ms = 300000
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.AudioV1SessionsCloseRequest(
+            session_id=session_id,
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/v1/audio/sessions/{session_id}/close",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="audio_v1_sessions_close",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, models.Security
+                ),
+                tags=["audio.sessions"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "204", "*"):
+            return
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.HTTPValidationErrorData, http_res
+            )
+            raise errors.HTTPValidationError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKError("Unexpected response received", http_res)
+
+    async def close_async(
+        self,
+        *,
+        session_id: str,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ):
+        r"""Close an agent session
+
+        Close an audio agent session: the agent leaves and a phone call hangs up.
+
+        The session stays readable. Closing a closed session succeeds.
+
+        :param session_id:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if timeout_ms is None:
+            timeout_ms = 300000
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.AudioV1SessionsCloseRequest(
+            session_id=session_id,
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/v1/audio/sessions/{session_id}/close",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="audio_v1_sessions_close",
                 oauth2_scopes=None,
                 security_source=get_security_from_env(
                     self.sdk_configuration.security, models.Security

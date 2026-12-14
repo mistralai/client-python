@@ -503,7 +503,8 @@ print(res.choices[0].message.content)
 * [create](https://github.com/mistralai/client-python/blob/main/docs/sdks/audiosessions/README.md#create) - Create an agent session
 * [get](https://github.com/mistralai/client-python/blob/main/docs/sdks/audiosessions/README.md#get) - Get session status
 * [update](https://github.com/mistralai/client-python/blob/main/docs/sdks/audiosessions/README.md#update) - Update a live agent session
-* [close](https://github.com/mistralai/client-python/blob/main/docs/sdks/audiosessions/README.md#close) - Stop an agent session
+* [~~delete~~](https://github.com/mistralai/client-python/blob/main/docs/sdks/audiosessions/README.md#delete) - Stop an agent session :warning: **Deprecated** Use [close](https://github.com/mistralai/client-python/blob/main/docs/sdks/audiosessions/README.md#close) instead.
+* [close](https://github.com/mistralai/client-python/blob/main/docs/sdks/audiosessions/README.md#close) - Close an agent session
 
 ### [Audio.Speech](https://github.com/mistralai/client-python/blob/main/docs/sdks/speech/README.md)
 
@@ -547,10 +548,15 @@ print(res.choices[0].message.content)
 * [list_version_aliases](https://github.com/mistralai/client-python/blob/main/docs/sdks/betaagents/README.md#list_version_aliases) - List all aliases for an agent.
 * [delete_version_alias](https://github.com/mistralai/client-python/blob/main/docs/sdks/betaagents/README.md#delete_version_alias) - Delete an agent version alias.
 
+### [Beta.ApiKeys](https://github.com/mistralai/client-python/blob/main/docs/sdks/apikeys/README.md)
+
+* [self_revoke](https://github.com/mistralai/client-python/blob/main/docs/sdks/apikeys/README.md#self_revoke) - Permanently revoke the API key making this request
+
 ### [Beta.Billing](https://github.com/mistralai/client-python/blob/main/docs/sdks/billing/README.md)
 
-* [get_budget](https://github.com/mistralai/client-python/blob/main/docs/sdks/billing/README.md#get_budget) - Get Budget
 * [get_subscription](https://github.com/mistralai/client-python/blob/main/docs/sdks/billing/README.md#get_subscription) - Get Subscription
+* [get_budget](https://github.com/mistralai/client-python/blob/main/docs/sdks/billing/README.md#get_budget) - Get Budget
+* [get_my_spending_limits](https://github.com/mistralai/client-python/blob/main/docs/sdks/billing/README.md#get_my_spending_limits) - Get My Spending Limits
 
 ### [Beta.Connectors](https://github.com/mistralai/client-python/blob/main/docs/sdks/connectors/README.md)
 
@@ -586,6 +592,8 @@ print(res.choices[0].message.content)
 * [delete](https://github.com/mistralai/client-python/blob/main/docs/sdks/searchindexes/README.md#delete) - Delete a managed index
 * [ingest_documents](https://github.com/mistralai/client-python/blob/main/docs/sdks/searchindexes/README.md#ingest_documents) - Ingest documents into a managed index
 * [delete_documents](https://github.com/mistralai/client-python/blob/main/docs/sdks/searchindexes/README.md#delete_documents) - Delete documents from a managed index
+* [delete_documents_by_filter](https://github.com/mistralai/client-python/blob/main/docs/sdks/searchindexes/README.md#delete_documents_by_filter) - Delete the documents of a search index that match a filter
+* [update_document](https://github.com/mistralai/client-python/blob/main/docs/sdks/searchindexes/README.md#update_document) - Update a document's fields in a managed index
 * [search](https://github.com/mistralai/client-python/blob/main/docs/sdks/searchindexes/README.md#search) - Search a managed index
 * [navigate](https://github.com/mistralai/client-python/blob/main/docs/sdks/searchindexes/README.md#navigate) - Navigate to adjacent chunks
 * [read](https://github.com/mistralai/client-python/blob/main/docs/sdks/searchindexes/README.md#read) - Read chunks within a span
@@ -692,7 +700,6 @@ print(res.choices[0].message.content)
 #### [Beta.Observability.Evaluations.Runs](https://github.com/mistralai/client-python/blob/main/docs/sdks/evaluationsruns/README.md)
 
 * [search](https://github.com/mistralai/client-python/blob/main/docs/sdks/evaluationsruns/README.md#search) - Search evaluation runs with filters
-* [compare](https://github.com/mistralai/client-python/blob/main/docs/sdks/evaluationsruns/README.md#compare) - Compare candidate runs against a baseline run of the same evaluation
 * [search_all](https://github.com/mistralai/client-python/blob/main/docs/sdks/evaluationsruns/README.md#search_all) - Search evaluation runs across all evaluations
 * [get](https://github.com/mistralai/client-python/blob/main/docs/sdks/evaluationsruns/README.md#get) - Get a specific evaluation run by ID
 * [get_statistics](https://github.com/mistralai/client-python/blob/main/docs/sdks/evaluationsruns/README.md#get_statistics) - Get statistics for a specific evaluation run
@@ -704,6 +711,10 @@ print(res.choices[0].message.content)
 * [create](https://github.com/mistralai/client-python/blob/main/docs/sdks/scorers/README.md#create) - Create a scorer
 * [get](https://github.com/mistralai/client-python/blob/main/docs/sdks/scorers/README.md#get) - Get a scorer by slug
 * [update](https://github.com/mistralai/client-python/blob/main/docs/sdks/scorers/README.md#update) - Edit a scorer
+* [delete](https://github.com/mistralai/client-python/blob/main/docs/sdks/scorers/README.md#delete) - Delete a scorer
+* [get_version](https://github.com/mistralai/client-python/blob/main/docs/sdks/scorers/README.md#get_version) - Get one version of a scorer
+* [list_templates](https://github.com/mistralai/client-python/blob/main/docs/sdks/scorers/README.md#list_templates) - List Mistral scorer templates
+* [get_template](https://github.com/mistralai/client-python/blob/main/docs/sdks/scorers/README.md#get_template) - Get a Mistral scorer template by slug
 
 ### [Beta.Observability.Logs](https://github.com/mistralai/client-python/blob/main/docs/sdks/logs/README.md)
 
@@ -761,6 +772,8 @@ print(res.choices[0].message.content)
 * [get](https://github.com/mistralai/client-python/blob/main/docs/sdks/serviceaccounts/README.md#get) - Get Service Account
 * [update](https://github.com/mistralai/client-python/blob/main/docs/sdks/serviceaccounts/README.md#update) - Update Service Account
 * [delete](https://github.com/mistralai/client-python/blob/main/docs/sdks/serviceaccounts/README.md#delete) - Delete Service Account
+* [suspend](https://github.com/mistralai/client-python/blob/main/docs/sdks/serviceaccounts/README.md#suspend) - Suspend Service Account
+* [resume](https://github.com/mistralai/client-python/blob/main/docs/sdks/serviceaccounts/README.md#resume) - Resume Service Account
 * [set_roles](https://github.com/mistralai/client-python/blob/main/docs/sdks/serviceaccounts/README.md#set_roles) - Set Service Account Roles
 * [list_roles](https://github.com/mistralai/client-python/blob/main/docs/sdks/serviceaccounts/README.md#list_roles) - List Service Account Roles
 
@@ -783,6 +796,8 @@ print(res.choices[0].message.content)
 * [get](https://github.com/mistralai/client-python/blob/main/docs/sdks/triggers/README.md#get) - Get Trigger
 * [delete](https://github.com/mistralai/client-python/blob/main/docs/sdks/triggers/README.md#delete) - Delete Trigger
 * [list_events](https://github.com/mistralai/client-python/blob/main/docs/sdks/triggers/README.md#list_events) - List Trigger Events
+* [deactivate](https://github.com/mistralai/client-python/blob/main/docs/sdks/triggers/README.md#deactivate) - Deactivate Trigger
+* [activate](https://github.com/mistralai/client-python/blob/main/docs/sdks/triggers/README.md#activate) - Activate Trigger
 
 ### [Beta.Users](https://github.com/mistralai/client-python/blob/main/docs/sdks/users/README.md)
 
@@ -927,6 +942,7 @@ print(res.choices[0].message.content)
 * [list_runs](https://github.com/mistralai/client-python/blob/main/docs/sdks/workflowsruns/README.md#list_runs) - List Runs
 * [get_run](https://github.com/mistralai/client-python/blob/main/docs/sdks/workflowsruns/README.md#get_run) - Get Run
 * [get_run_history](https://github.com/mistralai/client-python/blob/main/docs/sdks/workflowsruns/README.md#get_run_history) - Get Run History
+* [stream_run_history](https://github.com/mistralai/client-python/blob/main/docs/sdks/workflowsruns/README.md#stream_run_history) - Stream Run History
 
 #### [Workflows.Schedules](https://github.com/mistralai/client-python/blob/main/docs/sdks/schedules/README.md)
 
@@ -1177,7 +1193,7 @@ with Mistral(
 **Primary error:**
 * [`MistralError`](https://github.com/mistralai/client-python/blob/main/src/mistralai/client/errors/mistralerror.py): The base class for HTTP error responses.
 
-<details><summary>Less common errors (8)</summary>
+<details><summary>Less common errors (11)</summary>
 
 <br />
 
@@ -1188,9 +1204,12 @@ with Mistral(
 
 
 **Inherit from [`MistralError`](https://github.com/mistralai/client-python/blob/main/src/mistralai/client/errors/mistralerror.py)**:
-* [`HTTPValidationError`](https://github.com/mistralai/client-python/blob/main/src/mistralai/client/errors/httpvalidationerror.py): Validation Error. Status code `422`. Applicable to 189 of 303 methods.*
-* [`ObservabilityError`](https://github.com/mistralai/client-python/blob/main/src/mistralai/client/errors/observabilityerror.py): Bad Request - Invalid request parameters or data. Applicable to 64 of 303 methods.*
-* [`ConnectorErrorResponse`](https://github.com/mistralai/client-python/blob/main/src/mistralai/client/errors/connectorerrorresponse.py): Applicable to 4 of 303 methods.*
+* [`HTTPValidationError`](https://github.com/mistralai/client-python/blob/main/src/mistralai/client/errors/httpvalidationerror.py): Status code `422`. Applicable to 197 of 316 methods.*
+* [`ObservabilityError`](https://github.com/mistralai/client-python/blob/main/src/mistralai/client/errors/observabilityerror.py): Bad Request - Invalid request parameters or data. Applicable to 67 of 316 methods.*
+* [`ConnectorErrorResponse`](https://github.com/mistralai/client-python/blob/main/src/mistralai/client/errors/connectorerrorresponse.py): Applicable to 4 of 316 methods.*
+* [`DocumentNotFoundResponseError`](https://github.com/mistralai/client-python/blob/main/src/mistralai/client/errors/documentnotfoundresponseerror.py): The index holds no document with this id. Status code `404`. Applicable to 1 of 316 methods.*
+* [`IndexNotFoundResponseError`](https://github.com/mistralai/client-python/blob/main/src/mistralai/client/errors/indexnotfoundresponseerror.py): The index does not exist, or the caller may not see it. Status code `404`. Applicable to 1 of 316 methods.*
+* [`IndexRefusedResponseError`](https://github.com/mistralai/client-python/blob/main/src/mistralai/client/errors/indexrefusedresponseerror.py): The index refused the request; the detail says why. Applicable to 1 of 316 methods.*
 * [`ResponseValidationError`](https://github.com/mistralai/client-python/blob/main/src/mistralai/client/errors/responsevalidationerror.py): Type mismatch between the response data and the expected Pydantic model. Provides access to the Pydantic validation error via the `cause` attribute.
 
 </details>

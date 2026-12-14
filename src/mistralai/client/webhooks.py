@@ -205,7 +205,7 @@ class Webhooks(BaseSDK):
         :param provider:
         :param name: Human-readable name for this webhook
         :param owner_type:
-        :param description: What this webhook is used for
+        :param description: What this webhook is used for. Surrounding whitespace is trimmed; a blank value is stored as null.
         :param secret: Signing secret provided by the third-party provider
         :param encryption_key: Encryption key used to decrypt webhook payloads
         :param url_verification_token: Token the provider echoes back when verifying the URL. Required for WhatsApp (paste the same value in the Verify token field of the Meta App Dashboard), forbidden for other providers
@@ -357,7 +357,7 @@ class Webhooks(BaseSDK):
         :param provider:
         :param name: Human-readable name for this webhook
         :param owner_type:
-        :param description: What this webhook is used for
+        :param description: What this webhook is used for. Surrounding whitespace is trimmed; a blank value is stored as null.
         :param secret: Signing secret provided by the third-party provider
         :param encryption_key: Encryption key used to decrypt webhook payloads
         :param url_verification_token: Token the provider echoes back when verifying the URL. Required for WhatsApp (paste the same value in the Verify token field of the Meta App Dashboard), forbidden for other providers

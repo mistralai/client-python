@@ -10,7 +10,7 @@ from .audiotranscriptioncapabilities import (
     AudioTranscriptionCapabilitiesTypedDict,
 )
 from .modelcapabilities import ModelCapabilities, ModelCapabilitiesTypedDict
-from datetime import datetime
+from datetime import date, datetime
 from mistralai.client.types import (
     BaseModel,
     Nullable,
@@ -52,6 +52,7 @@ class BaseModelCardTypedDict(TypedDict):
         Nullable[AudioTranscriptionCapabilitiesTypedDict]
     ]
     audio_speech_capabilities: NotRequired[Nullable[AudioSpeechCapabilitiesTypedDict]]
+    released_at: NotRequired[Nullable[date]]
 
 
 class BaseModelCard(BaseModel):
@@ -97,6 +98,8 @@ class BaseModelCard(BaseModel):
 
     audio_speech_capabilities: OptionalNullable[AudioSpeechCapabilities] = UNSET
 
+    released_at: OptionalNullable[date] = UNSET
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -118,6 +121,7 @@ class BaseModelCard(BaseModel):
                 "billing_model_name",
                 "audio_transcription_capabilities",
                 "audio_speech_capabilities",
+                "released_at",
             ]
         )
         nullable_fields = set(
@@ -130,6 +134,7 @@ class BaseModelCard(BaseModel):
                 "billing_model_name",
                 "audio_transcription_capabilities",
                 "audio_speech_capabilities",
+                "released_at",
             ]
         )
         exclude_none = current_exclude_none()

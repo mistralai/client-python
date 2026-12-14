@@ -117,6 +117,8 @@ RAW_PAYLOADS: dict[str, str] = {
     "escapes": r'{"s": "é😀\/\b\f", "e": {"field_type": "__encrypted_str__", "data": "\u0000"}}',
     "lone_surrogates": r'{"s": "\ud800 \udc00 \ud83d\ude00", "e": {"field_type": "__encrypted_str__", "data": "x"}}',
     "no_encrypted_fields": '{"a":1,"b":[true,false,null]}',
+    "no_encrypted_fields_kept_as_is": ' {"a" : 1.50, "b": "\\u001b[0m", "c": "field_type"}\n',
+    "escaped_marker": r'{"e": {"field_type": "\u005F_encrypted_str\u005f_", "data": "x"}}',
     "not_json": "this is not json",
 }
 

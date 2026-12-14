@@ -3,6 +3,12 @@
 
 ## Supported Types
 
+### `bool`
+
+```python
+value: bool = /* values here */
+```
+
 ### `int`
 
 ```python

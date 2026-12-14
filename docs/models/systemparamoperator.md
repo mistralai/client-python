@@ -16,3 +16,4 @@ value: SystemParamOperator = "eq"
 - `"gte"`
 - `"lt"`
 - `"lte"`
+- `"in"`

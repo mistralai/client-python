@@ -16,11 +16,14 @@ import pydantic
 from pydantic import model_serializer
 from pydantic.functional_validators import AfterValidator
 from typing import Literal
-from typing_extensions import Annotated, NotRequired, TypedDict
+from typing_extensions import Annotated, NotRequired, TypedDict, deprecated
 
 
+@deprecated(
+    "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+)
 class DeploymentK8sBackendSpecTypedDict(TypedDict):
-    r"""Worker configuration for the Kubernetes backend."""
+    r"""Deprecated: no managed deployment runs on Kubernetes any more, and abraxas never returns this arm."""
 
     type: Literal["kubernetes"]
     entrypoint: NotRequired[Nullable[str]]
@@ -29,8 +32,11 @@ class DeploymentK8sBackendSpecTypedDict(TypedDict):
     r"""Path in the repo holding the worker's pyproject.toml, for monorepo layouts. Leave empty for single-package repos."""
 
 
+@deprecated(
+    "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+)
 class DeploymentK8sBackendSpec(BaseModel):
-    r"""Worker configuration for the Kubernetes backend."""
+    r"""Deprecated: no managed deployment runs on Kubernetes any more, and abraxas never returns this arm."""
 
     type: Annotated[
         Annotated[Literal["kubernetes"], AfterValidator(validate_const("kubernetes"))],

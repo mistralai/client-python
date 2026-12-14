@@ -76,6 +76,9 @@ from .workflowtasktimedoutresponse import (
 from datetime import datetime
 from mistralai.client.types import (
     BaseModel,
+    Nullable,
+    OptionalNullable,
+    UNSET,
     UNSET_SENTINEL,
     current_exclude_none,
     serialize_with_info,
@@ -139,7 +142,8 @@ class StreamEventSsePayloadTypedDict(TypedDict):
     data: StreamEventSsePayloadDataTypedDict
     workflow_context: StreamEventWorkflowContextTypedDict
     broker_sequence: int
-    timestamp: NotRequired[datetime]
+    timestamp_unix_nano: NotRequired[int]
+    timestamp: NotRequired[Nullable[datetime]]
     metadata: NotRequired[Dict[str, Any]]
 
 
@@ -152,7 +156,9 @@ class StreamEventSsePayload(BaseModel):
 
     broker_sequence: int
 
-    timestamp: Optional[datetime] = None
+    timestamp_unix_nano: Optional[int] = None
+
+    timestamp: OptionalNullable[datetime] = UNSET
 
     metadata: Optional[Dict[str, Any]] = None
 
@@ -161,7 +167,8 @@ class StreamEventSsePayload(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["timestamp", "metadata"])
+        optional_fields = set(["timestamp_unix_nano", "timestamp", "metadata"])
+        nullable_fields = set(["timestamp"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -172,9 +179,17 @@ class StreamEventSsePayload(BaseModel):
             if k not in serialized and n not in serialized and skip_filtered:
                 continue
             val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
 
             if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
                     m[k] = val
 
         return m

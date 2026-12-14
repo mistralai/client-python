@@ -10,10 +10,12 @@ from typing import List, Literal, Union
 from typing_extensions import Annotated, TypeAliasType, TypedDict
 
 
-InValueTypedDict = TypeAliasType("InValueTypedDict", Union[int, float, datetime, str])
+InValueTypedDict = TypeAliasType(
+    "InValueTypedDict", Union[bool, int, float, datetime, str]
+)
 
 
-InValue = TypeAliasType("InValue", Union[int, float, datetime, str])
+InValue = TypeAliasType("InValue", Union[bool, int, float, datetime, str])
 
 
 class InTypedDict(TypedDict):

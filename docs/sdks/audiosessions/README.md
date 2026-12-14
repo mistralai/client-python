@@ -7,7 +7,8 @@
 * [create](#create) - Create an agent session
 * [get](#get) - Get session status
 * [update](#update) - Update a live agent session
-* [close](#close) - Stop an agent session
+* [~~delete~~](#delete) - Stop an agent session :warning: **Deprecated** Use [close](docs/sdks/audiosessions/README.md#close) instead.
+* [close](#close) - Close an agent session
 
 ## create
 
@@ -150,9 +151,11 @@ with Mistral(
 | errors.HTTPValidationError | 422                        | application/json           |
 | errors.SDKError            | 4XX, 5XX                   | \*/\*                      |
 
-## close
+## ~~delete~~
 
-Stop an audio agent session and release its resources.
+Use POST /v1/audio/sessions/{session_id}/close instead.
+
+> :warning: **DEPRECATED**: Use POST /v1/audio/sessions/{session_id}/close instead.. Use `close` instead.
 
 ### Example Usage
 
@@ -166,7 +169,45 @@ with Mistral(
     api_key=os.getenv("MISTRAL_API_KEY"),
 ) as mistral:
 
-    mistral.audio.sessions.close(session_id="ce48313c-2e04-4918-9c23-e227a406a9e0")
+    mistral.audio.sessions.delete(session_id="ce48313c-2e04-4918-9c23-e227a406a9e0")
+
+    # Use the SDK ...
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `session_id`                                                        | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Errors
+
+| Error Type                 | Status Code                | Content Type               |
+| -------------------------- | -------------------------- | -------------------------- |
+| errors.HTTPValidationError | 422                        | application/json           |
+| errors.SDKError            | 4XX, 5XX                   | \*/\*                      |
+
+## close
+
+Close an audio agent session: the agent leaves and a phone call hangs up.
+
+The session stays readable. Closing a closed session succeeds.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="audio_v1_sessions_close" method="post" path="/v1/audio/sessions/{session_id}/close" -->
+```python
+from mistralai.client import Mistral
+import os
+
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY"),
+) as mistral:
+
+    mistral.audio.sessions.close(session_id="192bef4f-ad7b-4a99-80c0-f549af92f90c")
 
     # Use the SDK ...
 

@@ -8,6 +8,10 @@
 * [create](#create) - Create a scorer
 * [get](#get) - Get a scorer by slug
 * [update](#update) - Edit a scorer
+* [delete](#delete) - Delete a scorer
+* [get_version](#get_version) - Get one version of a scorer
+* [list_templates](#list_templates) - List Mistral scorer templates
+* [get_template](#get_template) - Get a Mistral scorer template by slug
 
 ## list
 
@@ -185,6 +189,165 @@ with Mistral(
 ### Response
 
 **[models.Scorer](../../models/scorer.md)**
+
+### Errors
+
+| Error Type                | Status Code               | Content Type              |
+| ------------------------- | ------------------------- | ------------------------- |
+| errors.ObservabilityError | 400, 404, 408, 409, 422   | application/json          |
+| errors.SDKError           | 4XX, 5XX                  | \*/\*                     |
+
+## delete
+
+Delete a scorer
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="delete_scorer_v1_observability_scorers__scorer_slug__delete" method="delete" path="/v1/observability/scorers/{scorer_slug}" -->
+```python
+from mistralai.client import Mistral
+import os
+
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY"),
+) as mistral:
+
+    mistral.beta.observability.evaluations.scorers.delete(scorer_slug="<value>")
+
+    # Use the SDK ...
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `scorer_slug`                                                       | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Errors
+
+| Error Type                | Status Code               | Content Type              |
+| ------------------------- | ------------------------- | ------------------------- |
+| errors.ObservabilityError | 400, 404, 408, 409, 422   | application/json          |
+| errors.SDKError           | 4XX, 5XX                  | \*/\*                     |
+
+## get_version
+
+Get one version of a scorer
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="get_scorer_version_v1_observability_scorers__scorer_slug__versions__version__get" method="get" path="/v1/observability/scorers/{scorer_slug}/versions/{version}" -->
+```python
+from mistralai.client import Mistral
+import os
+
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY"),
+) as mistral:
+
+    res = mistral.beta.observability.evaluations.scorers.get_version(scorer_slug="<value>", version=197391)
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `scorer_slug`                                                       | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `version`                                                           | *int*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.ScorerVersion](../../models/scorerversion.md)**
+
+### Errors
+
+| Error Type                | Status Code               | Content Type              |
+| ------------------------- | ------------------------- | ------------------------- |
+| errors.ObservabilityError | 400, 404, 408, 409, 422   | application/json          |
+| errors.SDKError           | 4XX, 5XX                  | \*/\*                     |
+
+## list_templates
+
+List Mistral scorer templates
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="list_scorer_templates_v1_observability_scorer_templates_get" method="get" path="/v1/observability/scorer-templates" -->
+```python
+from mistralai.client import Mistral
+import os
+
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY"),
+) as mistral:
+
+    res = mistral.beta.observability.evaluations.scorers.list_templates()
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.ListScorerTemplatesResponse](../../models/listscorertemplatesresponse.md)**
+
+### Errors
+
+| Error Type                | Status Code               | Content Type              |
+| ------------------------- | ------------------------- | ------------------------- |
+| errors.ObservabilityError | 400, 404, 408, 409, 422   | application/json          |
+| errors.SDKError           | 4XX, 5XX                  | \*/\*                     |
+
+## get_template
+
+Get a Mistral scorer template by slug
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="get_scorer_template_v1_observability_scorer_templates__slug__get" method="get" path="/v1/observability/scorer-templates/{slug}" -->
+```python
+from mistralai.client import Mistral
+import os
+
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY"),
+) as mistral:
+
+    res = mistral.beta.observability.evaluations.scorers.get_template(slug="<value>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `slug`                                                              | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.ScorerTemplate](../../models/scorertemplate.md)**
 
 ### Errors
 

@@ -294,6 +294,7 @@ class Conversations(BaseSDK):
                         retries=retries,
                         server_url=server_url,
                         timeout_ms=timeout_ms,
+                        http_headers=http_headers,
                     )
                 # Clear after first use
                 pending_tool_confirmations = None

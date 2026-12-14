@@ -10,6 +10,8 @@
 * [get](#get) - Get Service Account
 * [update](#update) - Update Service Account
 * [delete](#delete) - Delete Service Account
+* [suspend](#suspend) - Suspend Service Account
+* [resume](#resume) - Resume Service Account
 * [set_roles](#set_roles) - Set Service Account Roles
 * [list_roles](#list_roles) - List Service Account Roles
 
@@ -38,13 +40,13 @@ with Mistral(
 
 ### Parameters
 
-| Parameter                                                                                                                                                  | Type                                                                                                                                                       | Required                                                                                                                                                   | Description                                                                                                                                                |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`                                                                                                                                                     | *str*                                                                                                                                                      | :heavy_check_mark:                                                                                                                                         | N/A                                                                                                                                                        |
-| `workspace_id`                                                                                                                                             | *str*                                                                                                                                                      | :heavy_check_mark:                                                                                                                                         | N/A                                                                                                                                                        |
-| `description`                                                                                                                                              | *OptionalNullable[str]*                                                                                                                                    | :heavy_minus_sign:                                                                                                                                         | N/A                                                                                                                                                        |
-| `role_ids`                                                                                                                                                 | List[*str*]                                                                                                                                                | :heavy_minus_sign:                                                                                                                                         | Workspace role UUIDs to assign. Omitted or empty lists default to member, which grants no role permissions. Workspace-wide sharing may still grant access. |
-| `retries`                                                                                                                                                  | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                                                           | :heavy_minus_sign:                                                                                                                                         | Configuration to override the default retry behavior of the client.                                                                                        |
+| Parameter                                                                                                                                                                                                                                   | Type                                                                                                                                                                                                                                        | Required                                                                                                                                                                                                                                    | Description                                                                                                                                                                                                                                 |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`                                                                                                                                                                                                                                      | *str*                                                                                                                                                                                                                                       | :heavy_check_mark:                                                                                                                                                                                                                          | Workspace-unique, immutable slug: a lowercase letter followed by lowercase letters, digits, or hyphens, 2-63 characters total. The `agent-` prefix is reserved for agent service accounts, so new non-agent service accounts cannot use it. |
+| `workspace_id`                                                                                                                                                                                                                              | *str*                                                                                                                                                                                                                                       | :heavy_check_mark:                                                                                                                                                                                                                          | N/A                                                                                                                                                                                                                                         |
+| `description`                                                                                                                                                                                                                               | *OptionalNullable[str]*                                                                                                                                                                                                                     | :heavy_minus_sign:                                                                                                                                                                                                                          | N/A                                                                                                                                                                                                                                         |
+| `role_ids`                                                                                                                                                                                                                                  | List[*str*]                                                                                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                                                                                          | Workspace role UUIDs to assign. Omitted or empty lists default to member, which grants no role permissions. Workspace-wide sharing may still grant access.                                                                                  |
+| `retries`                                                                                                                                                                                                                                   | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                                                                                                                                            | :heavy_minus_sign:                                                                                                                                                                                                                          | Configuration to override the default retry behavior of the client.                                                                                                                                                                         |
 
 ### Response
 
@@ -66,7 +68,8 @@ it. Omitting the workspace lists the whole organization and requires the Organiz
 admin (`organization_admin`) role instead.
 
 ``q`` narrows the list to accounts whose name or description contains it. ``order``
-sorts by creation time (ascending by default).
+sorts by creation time (ascending by default). ``kind`` narrows the list to one
+kind of service account; omitted, every kind is returned.
 
 ### Example Usage
 
@@ -91,15 +94,16 @@ with Mistral(
 
 ### Parameters
 
-| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `offset`                                                            | *int*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
-| `limit`                                                             | *int*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
-| `workspace_id`                                                      | *OptionalNullable[str]*                                             | :heavy_minus_sign:                                                  | N/A                                                                 |
-| `include_deleted`                                                   | *Optional[bool]*                                                    | :heavy_minus_sign:                                                  | N/A                                                                 |
-| `q`                                                                 | *OptionalNullable[str]*                                             | :heavy_minus_sign:                                                  | N/A                                                                 |
-| `order`                                                             | [Optional[models.SortOrder]](../../models/sortorder.md)             | :heavy_minus_sign:                                                  | Direction to sort a service-account listing by creation time.       |
-| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+| Parameter                                                                         | Type                                                                              | Required                                                                          | Description                                                                       |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `offset`                                                                          | *int*                                                                             | :heavy_check_mark:                                                                | N/A                                                                               |
+| `limit`                                                                           | *int*                                                                             | :heavy_check_mark:                                                                | N/A                                                                               |
+| `workspace_id`                                                                    | *OptionalNullable[str]*                                                           | :heavy_minus_sign:                                                                | N/A                                                                               |
+| `include_deleted`                                                                 | *Optional[bool]*                                                                  | :heavy_minus_sign:                                                                | N/A                                                                               |
+| `q`                                                                               | *OptionalNullable[str]*                                                           | :heavy_minus_sign:                                                                | N/A                                                                               |
+| `order`                                                                           | [Optional[models.SortOrder]](../../models/sortorder.md)                           | :heavy_minus_sign:                                                                | Direction to sort a service-account listing by creation time.                     |
+| `kind`                                                                            | [OptionalNullable[models.ServiceAccountKind]](../../models/serviceaccountkind.md) | :heavy_minus_sign:                                                                | Immutable kind of a service account, set at creation.                             |
+| `retries`                                                                         | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                  | :heavy_minus_sign:                                                                | Configuration to override the default retry behavior of the client.               |
 
 ### Response
 
@@ -272,6 +276,92 @@ with Mistral(
 | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
 | `service_account_id`                                                | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
 | `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Errors
+
+| Error Type                 | Status Code                | Content Type               |
+| -------------------------- | -------------------------- | -------------------------- |
+| errors.HTTPValidationError | 422                        | application/json           |
+| errors.SDKError            | 4XX, 5XX                   | \*/\*                      |
+
+## suspend
+
+Suspend a service account so it can no longer authenticate, until it is resumed.
+
+Requires the Workspace admin (`workspace_admin`) role.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="suspend_service_account_v1_service_accounts__service_account_id__suspend_post" method="post" path="/v1/service-accounts/{service_account_id}/suspend" -->
+```python
+from mistralai.client import Mistral
+import os
+
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY"),
+) as mistral:
+
+    res = mistral.beta.service_accounts.suspend(service_account_id="3c42ecbb-0a52-433e-854e-d9cf3503a63a")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `service_account_id`                                                | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.ServiceAccount](../../models/serviceaccount.md)**
+
+### Errors
+
+| Error Type                 | Status Code                | Content Type               |
+| -------------------------- | -------------------------- | -------------------------- |
+| errors.HTTPValidationError | 422                        | application/json           |
+| errors.SDKError            | 4XX, 5XX                   | \*/\*                      |
+
+## resume
+
+Resume a suspended service account so it can authenticate again.
+
+Requires the Workspace admin (`workspace_admin`) role.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="resume_service_account_v1_service_accounts__service_account_id__resume_post" method="post" path="/v1/service-accounts/{service_account_id}/resume" -->
+```python
+from mistralai.client import Mistral
+import os
+
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY"),
+) as mistral:
+
+    res = mistral.beta.service_accounts.resume(service_account_id="5fad029a-52c3-4f3c-a9bf-4775b56bce94")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `service_account_id`                                                | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.ServiceAccount](../../models/serviceaccount.md)**
 
 ### Errors
 

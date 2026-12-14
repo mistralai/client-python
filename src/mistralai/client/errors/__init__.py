@@ -10,35 +10,75 @@ if TYPE_CHECKING:
         ConnectorErrorResponse,
         ConnectorErrorResponseData,
     )
+    from .create_index_v1_context_search_indexes_postop import (
+        UnprocessableEntity,
+        UnprocessableEntityUnion,
+    )
+    from .documentnotfoundresponse_error import (
+        DocumentNotFoundResponseError,
+        DocumentNotFoundResponseErrorData,
+    )
     from .httpvalidationerror import HTTPValidationError, HTTPValidationErrorData
+    from .indexnotfoundresponse_error import (
+        IndexNotFoundResponseError,
+        IndexNotFoundResponseErrorData,
+    )
+    from .indexrefusedresponse_error import (
+        IndexRefusedResponseError,
+        IndexRefusedResponseErrorData,
+    )
     from .no_response_error import NoResponseError
     from .observabilityerror import ObservabilityError, ObservabilityErrorData
     from .responsevalidationerror import ResponseValidationError
     from .sdkerror import SDKError
+    from .update_document_v1_context_search_indexes_index_name_documents_document_id_patchop import (
+        Response404UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIDPatch,
+        Response404UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIDPatchUnion,
+    )
 
 __all__ = [
     "ConnectorErrorResponse",
     "ConnectorErrorResponseData",
+    "DocumentNotFoundResponseError",
+    "DocumentNotFoundResponseErrorData",
     "HTTPValidationError",
     "HTTPValidationErrorData",
+    "IndexNotFoundResponseError",
+    "IndexNotFoundResponseErrorData",
+    "IndexRefusedResponseError",
+    "IndexRefusedResponseErrorData",
     "MistralError",
     "NoResponseError",
     "ObservabilityError",
     "ObservabilityErrorData",
+    "Response404UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIDPatch",
+    "Response404UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIDPatchUnion",
     "ResponseValidationError",
     "SDKError",
+    "UnprocessableEntity",
+    "UnprocessableEntityUnion",
 ]
 
 _dynamic_imports: dict[str, str] = {
     "ConnectorErrorResponse": ".connectorerrorresponse",
     "ConnectorErrorResponseData": ".connectorerrorresponse",
+    "UnprocessableEntity": ".create_index_v1_context_search_indexes_postop",
+    "UnprocessableEntityUnion": ".create_index_v1_context_search_indexes_postop",
+    "DocumentNotFoundResponseError": ".documentnotfoundresponse_error",
+    "DocumentNotFoundResponseErrorData": ".documentnotfoundresponse_error",
     "HTTPValidationError": ".httpvalidationerror",
     "HTTPValidationErrorData": ".httpvalidationerror",
+    "IndexNotFoundResponseError": ".indexnotfoundresponse_error",
+    "IndexNotFoundResponseErrorData": ".indexnotfoundresponse_error",
+    "IndexRefusedResponseError": ".indexrefusedresponse_error",
+    "IndexRefusedResponseErrorData": ".indexrefusedresponse_error",
     "NoResponseError": ".no_response_error",
     "ObservabilityError": ".observabilityerror",
     "ObservabilityErrorData": ".observabilityerror",
     "ResponseValidationError": ".responsevalidationerror",
     "SDKError": ".sdkerror",
+    "Response404UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIDPatch": ".update_document_v1_context_search_indexes_index_name_documents_document_id_patchop",
+    "Response404UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIDPatchUnion": ".update_document_v1_context_search_indexes_index_name_documents_document_id_patchop",
 }
 
 

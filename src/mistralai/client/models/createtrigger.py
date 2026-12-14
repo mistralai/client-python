@@ -15,6 +15,7 @@ from mistralai.client.types import (
 )
 from mistralai.client.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
+from typing import Any, Dict, Optional
 from typing_extensions import NotRequired, TypedDict
 
 
@@ -28,6 +29,10 @@ class CreateTriggerTypedDict(TypedDict):
     r"""Human-readable title of the trigger"""
     filters: NotRequired[Nullable[str]]
     r"""jmespath expression to filter events, e.g. event_type == 'push' && repository.name == 'dashboard'"""
+    description: NotRequired[Nullable[str]]
+    r"""What this trigger is for. Surrounding whitespace is trimmed; a blank value is stored as null."""
+    metadata: NotRequired[Dict[str, Any]]
+    r"""Optional key-value metadata for this trigger, at most 16 KiB as JSON."""
 
 
 class CreateTrigger(BaseModel):
@@ -46,13 +51,19 @@ class CreateTrigger(BaseModel):
     filters: OptionalNullable[str] = UNSET
     r"""jmespath expression to filter events, e.g. event_type == 'push' && repository.name == 'dashboard'"""
 
+    description: OptionalNullable[str] = UNSET
+    r"""What this trigger is for. Surrounding whitespace is trimmed; a blank value is stored as null."""
+
+    metadata: Optional[Dict[str, Any]] = None
+    r"""Optional key-value metadata for this trigger, at most 16 KiB as JSON."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["filters"])
-        nullable_fields = set(["filters"])
+        optional_fields = set(["filters", "description", "metadata"])
+        nullable_fields = set(["filters", "description"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

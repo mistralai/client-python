@@ -3,24 +3,35 @@
 from __future__ import annotations
 from .systemparamoperator import SystemParamOperator
 from mistralai.client.types import BaseModel
-from typing import Union
+from typing import List, Union
 from typing_extensions import TypeAliasType, TypedDict
 
 
-SystemParamFilterValueTypedDict = TypeAliasType(
-    "SystemParamFilterValueTypedDict", Union[float, str, bool]
+SystemParamFilterValue1TypedDict = TypeAliasType(
+    "SystemParamFilterValue1TypedDict", Union[float, str, bool]
 )
 
 
-SystemParamFilterValue = TypeAliasType(
-    "SystemParamFilterValue", Union[float, str, bool]
+SystemParamFilterValue1 = TypeAliasType(
+    "SystemParamFilterValue1", Union[float, str, bool]
+)
+
+
+SystemParamFilterValue2TypedDict = TypeAliasType(
+    "SystemParamFilterValue2TypedDict",
+    Union[float, str, bool, List[SystemParamFilterValue1TypedDict]],
+)
+
+
+SystemParamFilterValue2 = TypeAliasType(
+    "SystemParamFilterValue2", Union[float, str, bool, List[SystemParamFilterValue1]]
 )
 
 
 class SystemParamFilterTypedDict(TypedDict):
     key: str
     operator: SystemParamOperator
-    value: SystemParamFilterValueTypedDict
+    value: SystemParamFilterValue2TypedDict
 
 
 class SystemParamFilter(BaseModel):
@@ -28,4 +39,4 @@ class SystemParamFilter(BaseModel):
 
     operator: SystemParamOperator
 
-    value: SystemParamFilterValue
+    value: SystemParamFilterValue2

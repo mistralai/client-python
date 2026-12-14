@@ -2156,3 +2156,126 @@ Based on:
 - [python v3.11.0] .
 ### Releases
 - [PyPI v3.11.0] https://pypi.org/project/mistralai/3.11.0 - .
+
+## 2026-12-14 14:31:14
+### Generated SDK baseline differences
+The published SDK or generator baseline differs from the baseline used by the OpenAPI changelog.
+
+<details>
+<summary>Generated surface details</summary>
+
+#### Stable type changes
+Changed types or signatures on the stable surface (5):
+- `DeploymentWorkerSpecInput.backend_spec: OptionalNullable[DeploymentMistralCloudBackendSpec] -> Annotated[OptionalNullable[DeploymentMistralCloudBackendSpec], pydantic.Field(deprecated='warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible.')]`
+- `ManagedDeploymentResponse.runtime_principal_type: OptionalNullable[PrincipalType] -> Annotated[OptionalNullable[PrincipalType], pydantic.Field(deprecated='warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible.')]`
+- `StreamEventSsePayload.timestamp: Optional[datetime] -> OptionalNullable[datetime]`
+- `StreamEventSsePayloadTypedDict.timestamp: NotRequired[datetime] -> NotRequired[Nullable[datetime]]`
+- `WorkflowsWorkerSpecUpdate.backend_spec: OptionalNullable[DeploymentMistralCloudBackendSpec] -> Annotated[OptionalNullable[DeploymentMistralCloudBackendSpec], pydantic.Field(deprecated='warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible.')]`
+#### Beta surface changes
+Removed from the beta surface (97):
+- `ComparabilityCheck`
+- `CompareEvaluationRunsRequest`
+- `CompareEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsComparePostRequest`
+- `ComparedCandidate`
+- `ComparedRun`
+- `ComparisonEvidence`
+- `ComparisonExclusions`
+- `ComparisonFlips`
+- `ComparisonGate`
+- `ComparisonGateReason`
+- `ComparisonGoal`
+- `ComparisonGoalRule`
+- `ComparisonGoalSide`
+- `ComparisonMetric`
+- `ComparisonMetricID`
+- `ComparisonRecordCounts`
+- `EvaluationRunsComparison`
+- `ComparabilityCheck.code`
+- `ComparabilityCheck.message`
+- `CompareEvaluationRunsRequest.baseline_run_id`
+- `CompareEvaluationRunsRequest.candidate_run_ids`
+- `CompareEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsComparePostRequest.compare_evaluation_runs_request`
+- `CompareEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsComparePostRequest.evaluation_slug`
+- `ComparedCandidate.comparability`
+- `ComparedCandidate.gate`
+- ...and 72 more
+
+Changed types or signatures in beta (6):
+- `MetadataFilter.value: MetadataFilterValue -> MetadataFilterValue2`
+- `MetadataFilterTypedDict.value: MetadataFilterValueTypedDict -> MetadataFilterValue2TypedDict`
+- `ScoreSortInput.metric: Optional[NumericScoreMetric] -> Optional[str]`
+- `ScoreSortInputTypedDict.metric: NotRequired[NumericScoreMetric] -> NotRequired[str]`
+- `SystemParamFilter.value: SystemParamFilterValue -> SystemParamFilterValue2`
+- `SystemParamFilterTypedDict.value: SystemParamFilterValueTypedDict -> SystemParamFilterValue2TypedDict`
+
+Now required on an existing beta model (5):
+- `Beta.api_keys`
+- `ServiceAccount.kind`
+- `ServiceAccount.owner_id`
+- `ServiceAccount.owner_type`
+- `ServiceAccount.suspended_at`
+</details>
+
+### API changes
+#### Breaking changes
+
+- Changed variant `StreamEventSsePayload` in `sdk.workflows.executions.stream()`, `sdk.workflows.events.get_stream_events()`, and `sdk.events.get_stream_events()`.
+
+#### Beta API changes
+
+- Removed beta operations: `sdk.beta.observability.evaluations.runs.compare()`.
+- Changed field `metric` in `sdk.beta.observability.evaluations.runs.compute_statistics()` and `sdk.beta.observability.evaluations.records.search()`.
+- Changed field `error` in `sdk.beta.context.search_indexes.create()`.
+
+#### Added operations
+
+Stable:
+
+- `sdk.workflows.runs.stream_run_history()`
+- `sdk.audio.sessions.delete()`
+
+Beta:
+
+- `sdk.beta.api_keys.self_revoke()`
+- `sdk.beta.context.search_indexes.delete_documents_by_filter()`
+- `sdk.beta.context.search_indexes.update_document()`
+- `sdk.beta.triggers.deactivate()`
+- `sdk.beta.triggers.activate()`
+- `sdk.beta.billing.get_my_spending_limits()`
+- `sdk.beta.service_accounts.resume()`
+- `sdk.beta.service_accounts.suspend()`
+
+#### Schema changes
+
+- Added response field `histogram` across beta observability evaluations runs, beta observability evaluations records, beta observability evaluations optimizations (8 operations).
+- Added enum value `workspace_not_found` across beta observability evaluations runs, beta observability evaluations records, beta observability datasets, beta observability datasets records, beta observability evaluations, beta observability evaluations projects, beta observability evaluations optimizations, beta observability evaluations scorers, beta observability logs, beta observability traces, beta observability spans (67 operations).
+- Added request enum value `group` in `sdk.beta.libraries.accesses.update_or_create()` and `sdk.beta.libraries.accesses.delete()`.
+- Changed request field `request` in `sdk.beta.observability.evaluations.runs.search()` and `sdk.beta.triggers.create()`.
+- Changed request field `evaluation_run_filter_input` in `sdk.beta.observability.evaluations.runs.search_all()`.
+- Added response fields `evaluation`, `organization_id`, `project`, and `workspace_id` in `sdk.beta.observability.evaluations.runs.get()`.
+- Added field `status[404]` in `sdk.beta.rag.ingestion_pipeline_configurations.update_run_info()`.
+- Added field `status[400]` in `sdk.beta.context.search_indexes.list()`.
+- Added request variant `boolean` in `sdk.beta.context.search_indexes.search()`.
+- Changed request field `matches[]` in `sdk.beta.context.search_indexes.search()`.
+- Added response field `windows` in `sdk.beta.billing.get_budget()`.
+- Added request variant `amazon_connect` in `sdk.audio.sessions.create()`, `sdk.audio.sessions.update()`, `sdk.audio.agents.create()`, and `sdk.audio.agents.update()`.
+- Added response variant `amazon_connect` across audio agents (5 operations).
+- Added response field `released_at` in `sdk.models.list()` and `sdk.models.retrieve()`.
+- Added response field `error` across workflows, workflows executions, workflows runs (7 operations).
+- Changed response field `response` across beta service accounts, beta triggers, workflows deployments (11 operations).
+- Added request field `kind` in `sdk.beta.service_accounts.list()`.
+- Changed response field `items[]` in `sdk.beta.service_accounts.list()`.
+- Changed response field `[]` in `sdk.beta.triggers.list()`.
+- Added response enum value `google_pubsub` in `sdk.beta.webhooks.list()`, `sdk.beta.webhooks.create()`, and `sdk.beta.webhooks.get()`.
+- Added request enum value `google_pubsub` in `sdk.beta.webhooks.create()`.
+- Changed response field `managed` in `sdk.workflows.deployments.list_deployments()` and `sdk.workflows.deployments.get_deployment()`.
+- Changed request field `spec` in `sdk.workflows.deployments.create_deployment()` and `sdk.workflows.deployments.update_deployment()`.
+
+### Changes
+Based on:
+- OpenAPI Doc
+- Speakeasy CLI 1.807.0 (2.956.1) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [python v3.12.0] .
+### Releases
+- [PyPI v3.12.0] https://pypi.org/project/mistralai/3.12.0 - .

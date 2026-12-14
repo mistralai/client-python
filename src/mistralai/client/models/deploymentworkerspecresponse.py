@@ -9,6 +9,10 @@ from .deploymentmistralcloudbackendspec import (
     DeploymentMistralCloudBackendSpec,
     DeploymentMistralCloudBackendSpecTypedDict,
 )
+from .deploymentsecretbinding import (
+    DeploymentSecretBinding,
+    DeploymentSecretBindingTypedDict,
+)
 from .gitcommitmetadata import GitCommitMetadata, GitCommitMetadataTypedDict
 from functools import partial
 from mistralai.client.types import (
@@ -35,7 +39,7 @@ BackendSpecTypedDict = TypeAliasType(
         DeploymentK8sBackendSpecTypedDict, DeploymentMistralCloudBackendSpecTypedDict
     ],
 )
-r"""Backend-specific configuration. 'mistral_cloud' is Mistral Cloud; 'kubernetes' is a deployment that already runs on Kubernetes."""
+r"""Deprecated: read 'build_directory', 'dockerfile_path' and 'secrets' on the spec instead. Always 'mistral_cloud'."""
 
 
 class UnknownBackendSpec(BaseModel):
@@ -72,20 +76,32 @@ BackendSpec = Annotated[
         )
     ),
 ]
-r"""Backend-specific configuration. 'mistral_cloud' is Mistral Cloud; 'kubernetes' is a deployment that already runs on Kubernetes."""
+r"""Deprecated: read 'build_directory', 'dockerfile_path' and 'secrets' on the spec instead. Always 'mistral_cloud'."""
 
 
 class DeploymentWorkerSpecResponseTypedDict(TypedDict):
     github_url: str
     r"""Deprecated: read 'repository_url'. The GitHub repository the worker builds from, empty for any other source."""
     backend_spec: BackendSpecTypedDict
-    r"""Backend-specific configuration. 'mistral_cloud' is Mistral Cloud; 'kubernetes' is a deployment that already runs on Kubernetes."""
+    r"""Deprecated: read 'build_directory', 'dockerfile_path' and 'secrets' on the spec instead. Always 'mistral_cloud'."""
     type: NotRequired[str]
     repository_url: NotRequired[Nullable[str]]
     r"""Repository the worker builds from, on GitHub or the git server, if any."""
     revision: NotRequired[Nullable[str]]
     archive_id: NotRequired[Nullable[str]]
     r"""Archive the worker builds from, if any."""
+    image: NotRequired[Nullable[str]]
+    r"""Prebuilt Docker image the worker runs, if any."""
+    registry_secret: NotRequired[Nullable[str]]
+    r"""Secret the image is pulled with, as 'secret:workspace:<name>', if any."""
+    build_directory: NotRequired[Nullable[str]]
+    r"""Docker build context, as a path in the repo. Defaults to the repo root."""
+    dockerfile_path: NotRequired[Nullable[str]]
+    r"""Path to the Dockerfile, relative to 'build_directory'. Defaults to 'Dockerfile'."""
+    skip_submodules: NotRequired[Nullable[bool]]
+    r"""Skip initializing git submodules when the builder clones the repository. Set it when the repository has private submodules the build cannot fetch. Applies to a repository source only: an archive is the build context, with no submodules to skip."""
+    secrets: NotRequired[Nullable[List[DeploymentSecretBindingTypedDict]]]
+    r"""Secrets to bind to the worker, as 'secret:workspace:<NAME>' references. Each is available during build and run: as a Dockerfile build arg (declare a matching 'ARG') and as an env var. On update, the field carries the complete set: send the full list to rebind, an empty list to unbind all, omit it to leave the bindings unchanged."""
     restarted_at: NotRequired[Nullable[str]]
     commit: NotRequired[Nullable[GitCommitMetadataTypedDict]]
     requested_roles: NotRequired[Nullable[List[str]]]
@@ -101,7 +117,7 @@ class DeploymentWorkerSpecResponse(BaseModel):
     r"""Deprecated: read 'repository_url'. The GitHub repository the worker builds from, empty for any other source."""
 
     backend_spec: BackendSpec
-    r"""Backend-specific configuration. 'mistral_cloud' is Mistral Cloud; 'kubernetes' is a deployment that already runs on Kubernetes."""
+    r"""Deprecated: read 'build_directory', 'dockerfile_path' and 'secrets' on the spec instead. Always 'mistral_cloud'."""
 
     type: Optional[str] = "workflows_worker"
 
@@ -112,6 +128,24 @@ class DeploymentWorkerSpecResponse(BaseModel):
 
     archive_id: OptionalNullable[str] = UNSET
     r"""Archive the worker builds from, if any."""
+
+    image: OptionalNullable[str] = UNSET
+    r"""Prebuilt Docker image the worker runs, if any."""
+
+    registry_secret: OptionalNullable[str] = UNSET
+    r"""Secret the image is pulled with, as 'secret:workspace:<name>', if any."""
+
+    build_directory: OptionalNullable[str] = UNSET
+    r"""Docker build context, as a path in the repo. Defaults to the repo root."""
+
+    dockerfile_path: OptionalNullable[str] = UNSET
+    r"""Path to the Dockerfile, relative to 'build_directory'. Defaults to 'Dockerfile'."""
+
+    skip_submodules: OptionalNullable[bool] = UNSET
+    r"""Skip initializing git submodules when the builder clones the repository. Set it when the repository has private submodules the build cannot fetch. Applies to a repository source only: an archive is the build context, with no submodules to skip."""
+
+    secrets: OptionalNullable[List[DeploymentSecretBinding]] = UNSET
+    r"""Secrets to bind to the worker, as 'secret:workspace:<NAME>' references. Each is available during build and run: as a Dockerfile build arg (declare a matching 'ARG') and as an env var. On update, the field carries the complete set: send the full list to rebind, an empty list to unbind all, omit it to leave the bindings unchanged."""
 
     restarted_at: OptionalNullable[str] = UNSET
 
@@ -130,6 +164,12 @@ class DeploymentWorkerSpecResponse(BaseModel):
                 "repository_url",
                 "revision",
                 "archive_id",
+                "image",
+                "registry_secret",
+                "build_directory",
+                "dockerfile_path",
+                "skip_submodules",
+                "secrets",
                 "restarted_at",
                 "commit",
                 "requested_roles",
@@ -140,6 +180,12 @@ class DeploymentWorkerSpecResponse(BaseModel):
                 "repository_url",
                 "revision",
                 "archive_id",
+                "image",
+                "registry_secret",
+                "build_directory",
+                "dockerfile_path",
+                "skip_submodules",
+                "secrets",
                 "restarted_at",
                 "commit",
                 "requested_roles",
