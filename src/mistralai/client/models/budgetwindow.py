@@ -16,34 +16,39 @@ from typing_extensions import TypedDict
 
 class BudgetWindowTypedDict(TypedDict):
     name: str
-    r"""The window: `month` for the budget's billing period, or a window inside it, such as `week` or `5h`. A name this list doesn't show today may come later."""
+    r"""The window: `month` for the budget's billing period (a member's own month included, there), `member_month` for a member's own month in the list of the organization's seats, or a window inside the month, such as `week` or `5h`. A name this list doesn't show today may come later."""
     counts_for: str
-    r"""Whose usage the window counts: `customer` (the organization), `seat` (the seat the user asking holds, on a plan with seats) or `user` (the user asking, alone)."""
-    amount: float
+    r"""Whose usage the window counts: `customer` (the organization), `member` (one member's own usage while they hold a seat, on a plan with seats: the user asking, or the member listed) or `user` (the user asking, alone)."""
+    amount: Nullable[float]
     r"""What the budget pays at most in the window, in the budget currency."""
-    used: float
+    used: Nullable[float]
     r"""What the budget has paid in the window, in the budget currency."""
     usage_percentage: float
     r"""Percentage of the window's amount used (0-100)."""
+    included: bool
+    r"""Whether the plan includes an amount in the window: more than 0, shown or not. False when it includes none: on the organization's month, no budget, not 0% used; on a member's or user's own window, a cap of 0, used up from the start."""
     resets_at: Nullable[datetime]
     r"""When the window resets. Null for a user's window that starts with their next request."""
 
 
 class BudgetWindow(BaseModel):
     name: str
-    r"""The window: `month` for the budget's billing period, or a window inside it, such as `week` or `5h`. A name this list doesn't show today may come later."""
+    r"""The window: `month` for the budget's billing period (a member's own month included, there), `member_month` for a member's own month in the list of the organization's seats, or a window inside the month, such as `week` or `5h`. A name this list doesn't show today may come later."""
 
     counts_for: str
-    r"""Whose usage the window counts: `customer` (the organization), `seat` (the seat the user asking holds, on a plan with seats) or `user` (the user asking, alone)."""
+    r"""Whose usage the window counts: `customer` (the organization), `member` (one member's own usage while they hold a seat, on a plan with seats: the user asking, or the member listed) or `user` (the user asking, alone)."""
 
-    amount: float
+    amount: Nullable[float]
     r"""What the budget pays at most in the window, in the budget currency."""
 
-    used: float
+    used: Nullable[float]
     r"""What the budget has paid in the window, in the budget currency."""
 
     usage_percentage: float
     r"""Percentage of the window's amount used (0-100)."""
+
+    included: bool
+    r"""Whether the plan includes an amount in the window: more than 0, shown or not. False when it includes none: on the organization's month, no budget, not 0% used; on a member's or user's own window, a cap of 0, used up from the start."""
 
     resets_at: Nullable[datetime]
     r"""When the window resets. Null for a user's window that starts with their next request."""

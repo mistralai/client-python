@@ -45,6 +45,7 @@ class VoiceResponseTypedDict(TypedDict):
     description: NotRequired[Nullable[str]]
     retention_notice: NotRequired[int]
     trimmed_seconds: NotRequired[Nullable[float]]
+    r"""Seconds cut from the end of the uploaded sample to fit the maximum reference duration. Only set in the create response. Null when nothing was cut, or when the upload does not state its duration."""
     kind: NotRequired[VoiceKind]
 
 
@@ -78,6 +79,7 @@ class VoiceResponse(BaseModel):
     retention_notice: Optional[int] = 30
 
     trimmed_seconds: OptionalNullable[float] = UNSET
+    r"""Seconds cut from the end of the uploaded sample to fit the maximum reference duration. Only set in the create response. Null when nothing was cut, or when the upload does not state its duration."""
 
     kind: Optional[VoiceKind] = None
 

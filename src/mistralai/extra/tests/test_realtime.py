@@ -28,10 +28,11 @@ PCM_16K = {"encoding": "pcm_s16le", "sample_rate": 16000}
 SESSION = {"request_id": "ws-123", "model": MODEL, "audio_format": PCM_16K}
 SESSION_CREATED = {"type": "session.created", "session": SESSION}
 DEFAULT_TURN_DETECTION = TurnDetectionConfig().model_dump()
-# Flush and verbatim are in the preview SDK only: each side runs where it applies.
+# Models generated before Voxtral 3.1 have no flush or languages, so each side runs
+# where it applies.
 HAS_FLUSH_NOW = hasattr(models, "RealtimeTranscriptionInputAudioFlushNow")
-PREVIEW_SESSION_FIELDS = {"verbatim"}
-HAS_VERBATIM = "verbatim" in RealtimeTranscriptionSessionUpdatePayload.model_fields
+NEW_SESSION_FIELDS = {"languages"}
+HAS_LANGUAGES = "languages" in RealtimeTranscriptionSessionUpdatePayload.model_fields
 
 
 class FakeWebSocket:
@@ -142,19 +143,17 @@ class TestUpdateSession(unittest.IsolatedAsyncioTestCase):
             ws.sent, [_session_update({"turn_detection": expected_turn_detection})]
         )
 
-    @unittest.skipUnless(HAS_VERBATIM, "preview SDK only")
-    async def test_sends_verbatim(self) -> None:
+    @unittest.skipUnless(HAS_LANGUAGES, "models with languages only")
+    async def test_sends_languages(self) -> None:
         ws = FakeWebSocket()
-        await _connection(ws).update_session(verbatim=True)
-        self.assertEqual(ws.sent, [_session_update({"verbatim": True})])
+        await _connection(ws).update_session(languages=["en", "fr"])
+        self.assertEqual(ws.sent, [_session_update({"languages": ["en", "fr"]})])
 
-    @unittest.skipIf(HAS_VERBATIM, "public SDK only")
-    async def test_verbatim_needs_the_preview_sdk(self) -> None:
+    @unittest.skipIf(HAS_LANGUAGES, "models without languages only")
+    async def test_languages_needs_a_newer_sdk(self) -> None:
         ws = FakeWebSocket()
-        with self.assertRaisesRegex(
-            ValueError, "verbatim: only available in the preview"
-        ):
-            await _connection(ws).update_session(verbatim=True)
+        with self.assertRaisesRegex(ValueError, "languages: not available"):
+            await _connection(ws).update_session(languages=["en", "fr"])
         self.assertEqual(ws.sent, [])
 
     async def test_rejects_empty_update(self) -> None:
@@ -170,22 +169,26 @@ class TestConnect(unittest.IsolatedAsyncioTestCase):
         sdk_config.get_server_details.return_value = ("https://example.com", {})
         return RealtimeTranscription(sdk_config)
 
-    def _patch(self, ws: FakeWebSocket) -> Any:
+    def _patch(
+        self, ws: FakeWebSocket, connect_mock: mock.AsyncMock | None = None
+    ) -> Any:
         return mock.patch.multiple(
             "mistralai.extra.realtime.transcription",
-            connect=mock.AsyncMock(return_value=ws),
+            connect=connect_mock or mock.AsyncMock(return_value=ws),
             read_service_account_token=mock.Mock(return_value=None),
         )
 
     async def test_sends_session_after_handshake(self) -> None:
         ws = FakeWebSocket([SESSION_CREATED])
-        with self._patch(ws):
+        connect_mock = mock.AsyncMock(return_value=ws)
+        with self._patch(ws, connect_mock):
             await self._client().connect(
                 MODEL,
                 audio_format=AudioFormat(encoding="pcm_s16le", sample_rate=16000),
                 language="fr",
                 turn_detection=TurnDetectionConfig(),
             )
+        self.assertIsNone(connect_mock.call_args.kwargs["compression"])
         self.assertEqual(
             ws.sent,
             [
@@ -220,7 +223,7 @@ class TestConnect(unittest.IsolatedAsyncioTestCase):
 
 
 class TestFlushNow(unittest.IsolatedAsyncioTestCase):
-    @unittest.skipUnless(HAS_FLUSH_NOW, "preview SDK only")
+    @unittest.skipUnless(HAS_FLUSH_NOW, "models with flush_now only")
     async def test_sends_flush_now(self) -> None:
         ws = FakeWebSocket()
         await _connection(ws).flush_now()
@@ -231,10 +234,10 @@ class TestFlushNow(unittest.IsolatedAsyncioTestCase):
         event = parse_realtime_event({"type": "transcription.flush_done"})
         self.assertIsInstance(event, TranscriptionFlushDoneEvent)
 
-    @unittest.skipIf(HAS_FLUSH_NOW, "public SDK only")
-    async def test_flush_now_needs_the_preview_sdk(self) -> None:
+    @unittest.skipIf(HAS_FLUSH_NOW, "models without flush_now only")
+    async def test_flush_now_needs_a_newer_sdk(self) -> None:
         ws = FakeWebSocket()
-        with self.assertRaisesRegex(RuntimeError, "only available in the preview"):
+        with self.assertRaisesRegex(RuntimeError, "not available in this SDK"):
             await _connection(ws).flush_now()
         self.assertEqual(ws.sent, [])
 
@@ -247,7 +250,7 @@ class TestSessionKwargsMatchGeneratedPayload(unittest.TestCase):
         update_params = set(
             inspect.signature(RealtimeConnection.update_session).parameters
         )
-        self.assertEqual(update_params - {"self"}, fields | PREVIEW_SESSION_FIELDS)
+        self.assertEqual(update_params - {"self"}, fields | NEW_SESSION_FIELDS)
 
         for method in (
             RealtimeTranscription.connect,

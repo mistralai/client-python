@@ -1,6 +1,6 @@
 # ListDeploymentsV1WorkflowsDeploymentsGetOrder
 
-Sort direction. Applied to order_by when set, or within each activity group when omitted.
+Sort direction. Applied to created_at, within each activity group unless order_by is `created_at`.
 
 ## Example Usage
 

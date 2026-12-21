@@ -23,6 +23,8 @@ class BudgetDetailTypedDict(TypedDict):
     r"""Percentage of the budget consumed for the requested billing period (0-100)."""
     initial_budget: float
     r"""Initial budget allocated for the billing period, expressed in the budget currency."""
+    included: bool
+    r"""Whether the plan includes the budget: `initial_budget`, its month's amount, is more than 0. False when it includes none: for the organization, no budget, not 0% used; for a member's own month, a cap of 0, used up from the start."""
     reset_at: datetime
     r"""Timestamp at which the requested billing period resets (start of the next period)."""
     currency: NotRequired[Nullable[str]]
@@ -30,7 +32,7 @@ class BudgetDetailTypedDict(TypedDict):
     payg_enabled: NotRequired[bool]
     r"""Whether pay-as-you-go overage is enabled for this budget type. Only meaningful for the Vibe budget."""
     windows: NotRequired[List[BudgetWindowTypedDict]]
-    r"""The budget's windows: its billing period (`month`), then, on the Vibe budget for a user whose plan applies them, their own windows inside it (`week`, `5h`)."""
+    r"""The budget's windows: its billing period (`month`), then, on the Vibe budget for a user whose plan applies them, their own windows inside it (`week`, `5h`). When `merged`, both budgets list the merged budget's."""
 
 
 class BudgetDetail(BaseModel):
@@ -39,6 +41,9 @@ class BudgetDetail(BaseModel):
 
     initial_budget: float
     r"""Initial budget allocated for the billing period, expressed in the budget currency."""
+
+    included: bool
+    r"""Whether the plan includes the budget: `initial_budget`, its month's amount, is more than 0. False when it includes none: for the organization, no budget, not 0% used; for a member's own month, a cap of 0, used up from the start."""
 
     reset_at: datetime
     r"""Timestamp at which the requested billing period resets (start of the next period)."""
@@ -50,7 +55,7 @@ class BudgetDetail(BaseModel):
     r"""Whether pay-as-you-go overage is enabled for this budget type. Only meaningful for the Vibe budget."""
 
     windows: Optional[List[BudgetWindow]] = None
-    r"""The budget's windows: its billing period (`month`), then, on the Vibe budget for a user whose plan applies them, their own windows inside it (`week`, `5h`)."""
+    r"""The budget's windows: its billing period (`month`), then, on the Vibe budget for a user whose plan applies them, their own windows inside it (`week`, `5h`). When `merged`, both budgets list the merged budget's."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

@@ -427,12 +427,6 @@ class Workflows(BaseSDK):
             next_cursor = next_cursor[0]
             if next_cursor is None or str(next_cursor).strip() == "":
                 return None
-            results = JSONPath("$.workflows").parse(body)
-            if len(results) == 0 or len(results[0]) == 0:
-                return None
-            limit_ = request.limit if isinstance(request.limit, int) else 50
-            if len(results[0]) < limit_:
-                return None
 
             return self.get_workflows(
                 status=status,
@@ -610,12 +604,6 @@ class Workflows(BaseSDK):
 
             next_cursor = next_cursor[0]
             if next_cursor is None or str(next_cursor).strip() == "":
-                return empty_result()
-            results = JSONPath("$.workflows").parse(body)
-            if len(results) == 0 or len(results[0]) == 0:
-                return empty_result()
-            limit_ = request.limit if isinstance(request.limit, int) else 50
-            if len(results[0]) < limit_:
                 return empty_result()
 
             return self.get_workflows_async(

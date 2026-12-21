@@ -22,6 +22,7 @@ class BetaPrompts(BaseSDK):
         sort_direction_query_parameter: Optional[models.ListSortDirection] = None,
         sort_by: Optional[str] = None,
         sort_direction_query_parameter1: Optional[str] = None,
+        search: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -37,6 +38,7 @@ class BetaPrompts(BaseSDK):
         :param sort_direction_query_parameter: Defaults to descending for timestamp fields and ascending for text fields.
         :param sort_by: REST-friendly alias for sort.field. Supported values: created_at, last_modified_at, name, title.
         :param sort_direction_query_parameter1: REST-friendly alias for sort.direction. Supported values: asc, desc.
+        :param search: Case-insensitive substring match against the prompt name, title, description and content. Blank values do not filter.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -64,6 +66,7 @@ class BetaPrompts(BaseSDK):
             sort_direction_query_parameter=sort_direction_query_parameter,
             sort_by=sort_by,
             sort_direction_query_parameter1=sort_direction_query_parameter1,
+            search=search,
         )
 
         req = self._build_request(
@@ -135,6 +138,7 @@ class BetaPrompts(BaseSDK):
                 sort_direction_query_parameter=sort_direction_query_parameter,
                 sort_by=sort_by,
                 sort_direction_query_parameter1=sort_direction_query_parameter1,
+                search=search,
                 retries=retries,
                 server_url=server_url,
                 timeout_ms=timeout_ms,
@@ -166,6 +170,7 @@ class BetaPrompts(BaseSDK):
         sort_direction_query_parameter: Optional[models.ListSortDirection] = None,
         sort_by: Optional[str] = None,
         sort_direction_query_parameter1: Optional[str] = None,
+        search: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -181,6 +186,7 @@ class BetaPrompts(BaseSDK):
         :param sort_direction_query_parameter: Defaults to descending for timestamp fields and ascending for text fields.
         :param sort_by: REST-friendly alias for sort.field. Supported values: created_at, last_modified_at, name, title.
         :param sort_direction_query_parameter1: REST-friendly alias for sort.direction. Supported values: asc, desc.
+        :param search: Case-insensitive substring match against the prompt name, title, description and content. Blank values do not filter.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -208,6 +214,7 @@ class BetaPrompts(BaseSDK):
             sort_direction_query_parameter=sort_direction_query_parameter,
             sort_by=sort_by,
             sort_direction_query_parameter1=sort_direction_query_parameter1,
+            search=search,
         )
 
         req = self._build_request_async(
@@ -282,6 +289,7 @@ class BetaPrompts(BaseSDK):
                 sort_direction_query_parameter=sort_direction_query_parameter,
                 sort_by=sort_by,
                 sort_direction_query_parameter1=sort_direction_query_parameter1,
+                search=search,
                 retries=retries,
                 server_url=server_url,
                 timeout_ms=timeout_ms,

@@ -11,6 +11,7 @@ TranscriptionStreamEventTypes = Union[
         "transcription.segment",
         "transcription.text.delta",
         "transcription.done",
+        "transcription.flush_done",
         "turn.start",
         "turn.eager_end",
         "turn.resume",

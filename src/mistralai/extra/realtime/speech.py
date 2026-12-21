@@ -163,6 +163,7 @@ class RealtimeSpeechConnection:
         expressiveness: Optional[float] = None,
         phoneme_hints: Optional[Dict[str, List[IPAPhoneme]]] = None,
         watermarking: Optional[bool] = None,
+        language: Optional[str] = None,
     ) -> None:
         if self._closed:
             raise RuntimeError("Connection is closed")
@@ -175,6 +176,7 @@ class RealtimeSpeechConnection:
             "expressiveness": expressiveness,
             "phoneme_hints": phoneme_hints,
             "watermarking": watermarking,
+            "language": language,
         }
         fields = {name: value for name, value in fields.items() if value is not None}
         if not fields:
@@ -263,6 +265,7 @@ class RealtimeSpeech:
         expressiveness: Optional[float] = None,
         phoneme_hints: Optional[Dict[str, List[IPAPhoneme]]] = None,
         watermarking: Optional[bool] = None,
+        language: Optional[str] = None,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
@@ -315,6 +318,7 @@ class RealtimeSpeech:
                 additional_headers=dict(headers),
                 open_timeout=open_timeout,
                 user_agent_header=self._sdk_config.user_agent,
+                compression=None,
             )
 
             created_session, initial_events = await _recv_handshake(
@@ -334,6 +338,7 @@ class RealtimeSpeech:
                 expressiveness,
                 phoneme_hints,
                 watermarking,
+                language,
             )
             if any(value is not None for value in session_fields):
                 await connection.update_session(
@@ -344,6 +349,7 @@ class RealtimeSpeech:
                     expressiveness=expressiveness,
                     phoneme_hints=phoneme_hints,
                     watermarking=watermarking,
+                    language=language,
                 )
 
             return connection
@@ -369,6 +375,7 @@ class RealtimeSpeech:
         expressiveness: Optional[float] = None,
         phoneme_hints: Optional[Dict[str, List[IPAPhoneme]]] = None,
         watermarking: Optional[bool] = None,
+        language: Optional[str] = None,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
@@ -382,6 +389,7 @@ class RealtimeSpeech:
             expressiveness=expressiveness,
             phoneme_hints=phoneme_hints,
             watermarking=watermarking,
+            language=language,
             server_url=server_url,
             timeout_ms=timeout_ms,
             http_headers=http_headers,

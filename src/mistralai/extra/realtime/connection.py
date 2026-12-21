@@ -176,10 +176,10 @@ class RealtimeConnection:
 
     async def flush_now(self) -> None:
         """Ask for every word spoken so far, keeping the audio open. A
-        `transcription.flush_done` event follows those words. Preview SDK only."""
+        `transcription.flush_done` event follows those words."""
         flush_now = getattr(models, "RealtimeTranscriptionInputAudioFlushNow", None)
         if flush_now is None:
-            raise RuntimeError("flush_now is only available in the preview SDK")
+            raise RuntimeError("flush_now is not available in this SDK version")
         if self._closed:
             raise RuntimeError("Connection is closed")
         await self._websocket.send(flush_now().model_dump_json())
@@ -192,11 +192,11 @@ class RealtimeConnection:
         diarize: Optional[bool] = None,
         context_bias: Optional[List[str]] = None,
         language: Optional[str] = None,
+        languages: Optional[List[str]] = None,
         speaker_references: Optional[Dict[str, str]] = None,
         turn_detection: Optional[
             Union[TurnDetectionConfig, TurnDetectionConfigTypedDict]
         ] = None,
-        verbatim: Optional[bool] = None,
     ) -> None:
         if self._closed:
             raise RuntimeError("Connection is closed")
@@ -207,18 +207,18 @@ class RealtimeConnection:
             "diarize": diarize,
             "context_bias": context_bias,
             "language": language,
+            "languages": languages,
             "speaker_references": speaker_references,
             "turn_detection": turn_detection,
-            "verbatim": verbatim,
         }
         fields = {name: value for name, value in fields.items() if value is not None}
         if not fields:
             raise ValueError("At least one session field must be provided")
-        # The public SDK's payload has no preview fields and would drop them.
+        # A payload generated before these fields existed would drop them.
         payload_fields = RealtimeTranscriptionSessionUpdatePayload.model_fields
         unknown = sorted(set(fields) - set(payload_fields))
         if unknown:
-            raise ValueError(f"{', '.join(unknown)}: only available in the preview SDK")
+            raise ValueError(f"{', '.join(unknown)}: not available in this SDK version")
 
         message = RealtimeTranscriptionSessionUpdateMessage(
             session=RealtimeTranscriptionSessionUpdatePayload.model_validate(fields)

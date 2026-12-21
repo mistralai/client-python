@@ -3,6 +3,7 @@ from __future__ import annotations
 import base64
 import functools
 import hashlib
+import hmac
 from importlib import import_module
 import json
 import logging
@@ -16,11 +17,15 @@ from pydantic import BaseModel, ValidationError
 
 if TYPE_CHECKING:
     from cryptography.exceptions import InvalidTag
+    from cryptography.hazmat.primitives import hashes
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 
 try:
     from cryptography.exceptions import InvalidTag
+    from cryptography.hazmat.primitives import hashes
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 
     _HAS_CRYPTO = True
 except ImportError:
@@ -136,12 +141,16 @@ class PayloadEncoder:
 
     BLOB_STORAGE_KEY_PREFIX = "temporal-payload"
     _NONCE_SIZE = 12
+    # Domain separation for the blob-name key derived from the encryption key.
+    # The TS client must use the exact same value.
+    _BLOB_KEY_HKDF_INFO = b"mistralai-workflows/blob-key/v1"
 
     offloading_config: Optional[PayloadOffloadingConfig]
     encryption_config: Optional[PayloadEncryptionConfig]
 
     encryptor_main: Optional[AESGCM] = None
     encryptor_secondary: Optional[AESGCM] = None
+    _blob_key_hmac_key: Optional[bytes] = None
 
     def __init__(
         self,
@@ -174,7 +183,16 @@ class PayloadEncoder:
                 raise WorkflowPayloadEncryptionException(
                     "You must configure payload encryption key"
                 )
-            self.encryptor_main = AESGCM(bytes.fromhex(main_key))
+            main_key_bytes = bytes.fromhex(main_key)
+            self.encryptor_main = AESGCM(main_key_bytes)
+            # Never use the encryption key itself to name blobs: derive a
+            # separate key for it.
+            self._blob_key_hmac_key = HKDF(
+                algorithm=hashes.SHA256(),
+                length=32,
+                salt=None,
+                info=self._BLOB_KEY_HKDF_INFO,
+            ).derive(main_key_bytes)
             secondary_key_secret = self.encryption_config.secondary_key
             secondary_key = (
                 secondary_key_secret.get_secret_value()
@@ -202,6 +220,13 @@ class PayloadEncoder:
             )
         nonce = os.urandom(self._NONCE_SIZE)
         return nonce + self.encryptor_main.encrypt(nonce, data, None)
+
+    def _blob_key_hmac(self, data: bytes) -> str:
+        if self._blob_key_hmac_key is None:
+            raise WorkflowPayloadEncryptionException(
+                "You must configure payload encryption"
+            )
+        return hmac.new(self._blob_key_hmac_key, data, hashlib.sha256).hexdigest()
 
     def _decrypt(self, data: bytes) -> bytes:
         if self.encryptor_main is None:
@@ -233,7 +258,16 @@ class PayloadEncoder:
         data: bytes,
         context: Optional[WorkflowContext],
         force: bool = False,
+        blob_name_source: Optional[bytes] = None,
     ) -> tuple[bytes, bool]:
+        """Upload `data` to the blob storage and return the blob reference.
+
+        The blob is named after a digest of `blob_name_source`, or of `data` when
+        it is not given. When `data` is encrypted, pass the bytes it was encrypted
+        from: its ciphertext changes on every call (random nonce), so naming the
+        blob after it would re-upload the same payload each time it is encoded,
+        e.g. on every workflow replay.
+        """
         if (
             self.offloading_config is None
             or self.offloading_config.storage_config is None
@@ -251,8 +285,14 @@ class PayloadEncoder:
             )
             return data, False
 
-        # Hash the content to have a uniq idempotent key for this payload
-        blob_key = f"sha256:{hashlib.sha256(data).hexdigest()}"
+        if blob_name_source is None:
+            # Hash the content to have a unique, idempotent key for this payload
+            blob_key = f"sha256:{hashlib.sha256(data).hexdigest()}"
+        else:
+            # Keyed, so that the blob name does not fingerprint the plaintext
+            # for whoever can list the bucket. Encoding the same plaintext again
+            # gives the same name, and the existence check below skips the upload.
+            blob_key = f"hmac-sha256:{self._blob_key_hmac(blob_name_source)}"
         payload_key = f"{self.blob_storage_key_prefix(context)}/{blob_key}"
         async with get_blob_storage(
             self.offloading_config.storage_config
@@ -368,6 +408,10 @@ class PayloadEncoder:
             data = data.encode()
 
         encoding_options: list[EncodedPayloadOptions] = []
+        full_encryption = (
+            self.encryption_config is not None
+            and self.encryption_config.mode == PayloadEncryptionMode.FULL
+        )
 
         # Partial encryption needs the original JSON fields. It must run before
         # compression or offloading, which make field-level markers unavailable.
@@ -385,22 +429,30 @@ class PayloadEncoder:
         if compressed:
             encoding_options.append(EncodedPayloadOptions.COMPRESSED)
 
+        # Full encryption runs before offloading so the blob storage only ever
+        # holds encrypted bytes. The blob is named after an HMAC of what was
+        # encrypted, not of the ciphertext: that keeps the name stable across
+        # encodings (Temporal encodes again on replay) without fingerprinting
+        # the plaintext.
+        blob_name_source = data if full_encryption else None
+        if full_encryption:
+            data = self._encrypt(data)
+            encoding_options.append(EncodedPayloadOptions.ENCRYPTED)
+
         if allow_offloading and self.offloading_config is not None:
             data, offloaded = await self._handle_offloading(
-                data, context, force=force_offload
+                data,
+                context,
+                force=force_offload,
+                blob_name_source=blob_name_source,
             )
             if offloaded:
                 encoding_options.append(EncodedPayloadOptions.OFFLOADED)
-
-        # Full encryption intentionally remains the final transform. If the
-        # payload was offloaded, this encrypts the small blob-reference envelope
-        # rather than the blob bytes.
-        if (
-            self.encryption_config is not None
-            and self.encryption_config.mode == PayloadEncryptionMode.FULL
-        ):
-            data = self._encrypt(data)
-            encoding_options.append(EncodedPayloadOptions.ENCRYPTED)
+                # Encrypt the blob reference as well, so a fully encrypted
+                # payload stays opaque to the control plane and to Temporal.
+                if full_encryption:
+                    data = self._encrypt(data)
+                    encoding_options.append(EncodedPayloadOptions.ENCRYPTED)
 
         return data, encoding_options
 

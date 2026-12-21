@@ -224,8 +224,8 @@ class Deployments(BaseSDK):
         :param owner: Filter deployments by owner's user id
         :param location_types: Filter deployments with at least one worker on any of these location types (OR)
         :param search: Filter deployments by name or ID prefix
-        :param order_by: Field to sort by. When omitted, active and managed deployments are grouped first, then sorted by created_at. When set, results are sorted purely by the specified field with no grouping.
-        :param order: Sort direction. Applied to order_by when set, or within each activity group when omitted.
+        :param order_by: Field to sort by. When omitted or `updated_at`, active and managed deployments are grouped first, then sorted by created_at. `created_at` sorts by creation time with no grouping.
+        :param order: Sort direction. Applied to created_at, within each activity group unless order_by is `created_at`.
         :param limit: Maximum number of deployments to return
         :param cursor: Cursor from a previous response for pagination
         :param workspace_id: Workspace ID to scope the request to. Defaults to the caller's context.
@@ -360,8 +360,8 @@ class Deployments(BaseSDK):
         :param owner: Filter deployments by owner's user id
         :param location_types: Filter deployments with at least one worker on any of these location types (OR)
         :param search: Filter deployments by name or ID prefix
-        :param order_by: Field to sort by. When omitted, active and managed deployments are grouped first, then sorted by created_at. When set, results are sorted purely by the specified field with no grouping.
-        :param order: Sort direction. Applied to order_by when set, or within each activity group when omitted.
+        :param order_by: Field to sort by. When omitted or `updated_at`, active and managed deployments are grouped first, then sorted by created_at. `created_at` sorts by creation time with no grouping.
+        :param order: Sort direction. Applied to created_at, within each activity group unless order_by is `created_at`.
         :param limit: Maximum number of deployments to return
         :param cursor: Cursor from a previous response for pagination
         :param workspace_id: Workspace ID to scope the request to. Defaults to the caller's context.

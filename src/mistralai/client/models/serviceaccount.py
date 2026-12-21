@@ -7,13 +7,16 @@ from datetime import datetime
 from mistralai.client.types import (
     BaseModel,
     Nullable,
+    OptionalNullable,
+    UNSET,
     UNSET_SENTINEL,
     current_exclude_none,
     serialize_with_info,
 )
 from mistralai.client.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
-from typing_extensions import TypedDict
+from typing import List
+from typing_extensions import NotRequired, TypedDict
 
 
 class ServiceAccountTypedDict(TypedDict):
@@ -33,6 +36,8 @@ class ServiceAccountTypedDict(TypedDict):
     r"""ID of the user or service account (see owner_type) who sponsored the service account, if any. Recorded at creation and not updated afterwards, so it may name a user who has since left the organization or a service account that has since been deleted."""
     owner_type: Nullable[PrincipalType]
     r"""Whether owner_id names a user or a service account; null when there is no owner."""
+    role_ids: NotRequired[Nullable[List[str]]]
+    r"""Workspace role UUIDs the service account holds, when the caller may see them."""
 
 
 class ServiceAccount(BaseModel):
@@ -65,11 +70,25 @@ class ServiceAccount(BaseModel):
     owner_type: Nullable[PrincipalType]
     r"""Whether owner_id names a user or a service account; null when there is no owner."""
 
+    role_ids: OptionalNullable[List[str]] = UNSET
+    r"""Workspace role UUIDs the service account holds, when the caller may see them."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
+        optional_fields = set(["role_ids"])
+        nullable_fields = set(
+            [
+                "description",
+                "deleted_at",
+                "suspended_at",
+                "owner_id",
+                "owner_type",
+                "role_ids",
+            ]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -80,8 +99,17 @@ class ServiceAccount(BaseModel):
             if k not in serialized and n not in serialized and skip_filtered:
                 continue
             val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
 
             if val != UNSET_SENTINEL:
-                m[k] = val
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
+                    m[k] = val
 
         return m

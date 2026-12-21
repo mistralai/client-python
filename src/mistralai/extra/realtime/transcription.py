@@ -81,11 +81,11 @@ class RealtimeTranscription:
         diarize: Optional[bool] = None,
         context_bias: Optional[List[str]] = None,
         language: Optional[str] = None,
+        languages: Optional[List[str]] = None,
         speaker_references: Optional[Dict[str, str]] = None,
         turn_detection: Optional[
             Union[TurnDetectionConfig, TurnDetectionConfigTypedDict]
         ] = None,
-        verbatim: Optional[bool] = None,
     ) -> RealtimeConnection:
         if timeout_ms is None:
             timeout_ms = self._sdk_config.timeout_ms
@@ -137,6 +137,7 @@ class RealtimeTranscription:
                 additional_headers=dict(headers),
                 open_timeout=open_timeout,
                 user_agent_header=user_agent,
+                compression=None,
             )
 
             created_session, initial_events = await _recv_handshake(
@@ -154,9 +155,9 @@ class RealtimeTranscription:
                 diarize,
                 context_bias,
                 language,
+                languages,
                 speaker_references,
                 turn_detection,
-                verbatim,
             )
             if any(value is not None for value in session_fields):
                 await connection.update_session(
@@ -165,9 +166,9 @@ class RealtimeTranscription:
                     diarize=diarize,
                     context_bias=context_bias,
                     language=language,
+                    languages=languages,
                     speaker_references=speaker_references,
                     turn_detection=turn_detection,
-                    verbatim=verbatim,
                 )
 
             return connection
@@ -194,11 +195,11 @@ class RealtimeTranscription:
         diarize: Optional[bool] = None,
         context_bias: Optional[List[str]] = None,
         language: Optional[str] = None,
+        languages: Optional[List[str]] = None,
         speaker_references: Optional[Dict[str, str]] = None,
         turn_detection: Optional[
             Union[TurnDetectionConfig, TurnDetectionConfigTypedDict]
         ] = None,
-        verbatim: Optional[bool] = None,
     ) -> AsyncIterator[RealtimeEvent]:
         """
         Flow
@@ -216,9 +217,9 @@ class RealtimeTranscription:
             diarize=diarize,
             context_bias=context_bias,
             language=language,
+            languages=languages,
             speaker_references=speaker_references,
             turn_detection=turn_detection,
-            verbatim=verbatim,
         ) as connection:
 
             async def _send() -> None:

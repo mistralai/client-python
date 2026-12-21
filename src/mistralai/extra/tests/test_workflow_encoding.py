@@ -591,6 +591,7 @@ async def test_payload_encoder_partially_encrypts_before_offloading(monkeypatch)
             PayloadEncryptionMode.FULL,
             [
                 EncodedPayloadOptions.COMPRESSED,
+                EncodedPayloadOptions.ENCRYPTED,
                 EncodedPayloadOptions.OFFLOADED,
                 EncodedPayloadOptions.ENCRYPTED,
             ],
@@ -637,6 +638,159 @@ async def test_payload_encoder_compression_offloading_encryption_roundtrip(
     assert len(storage.blobs) == 1
     decoded = await encoder.decode_network_result(encoded.model_dump(mode="json"))
     assert decoded == payload
+
+
+_FULL_ENCRYPTION_KEY = "0" * 64
+
+
+def _expected_blob_hmac(plaintext: bytes) -> str:
+    """HMAC-SHA256 under an HKDF-SHA256 (RFC 5869) derivation of the encryption
+    key, written with the standard library to check the encoder independently."""
+    prk = hmac.new(b"\x00" * 32, bytes.fromhex(_FULL_ENCRYPTION_KEY), hashlib.sha256)
+    okm = hmac.new(
+        prk.digest(), b"mistralai-workflows/blob-key/v1\x01", hashlib.sha256
+    ).digest()
+    return hmac.new(okm, plaintext, hashlib.sha256).hexdigest()
+
+
+def _full_encryption_offloading_encoder() -> PayloadEncoder:
+    return PayloadEncoder(
+        encoding_config=WorkflowEncodingConfig(
+            payload_encryption=PayloadEncryptionConfig(
+                mode=PayloadEncryptionMode.FULL,
+                main_key=SecretStr(_FULL_ENCRYPTION_KEY),
+            ),
+            payload_offloading=PayloadOffloadingConfig(
+                min_size_bytes=1,
+                storage_config=BlobStorageConfig(
+                    storage_provider=StorageProvider.S3,
+                    bucket_name="test-bucket",
+                ),
+            ),
+        )
+    )
+
+
+@pytest.mark.asyncio
+async def test_payload_encoder_full_encryption_encrypts_offloaded_blobs(monkeypatch):
+    storage = InMemoryBlobStorage()
+    monkeypatch.setattr(
+        "mistralai.extra.workflows.encoding.payload_encoder.get_blob_storage",
+        lambda _: storage,
+    )
+    encoder = _full_encryption_offloading_encoder()
+    payload = {"data": "plain value"}
+
+    encoded = await encoder.encode_network_input(
+        payload, WorkflowContext(namespace="test", execution_id="exec")
+    )
+
+    assert encoded.encoding_options == [
+        EncodedPayloadOptions.ENCRYPTED,
+        EncodedPayloadOptions.OFFLOADED,
+        EncodedPayloadOptions.ENCRYPTED,
+    ]
+    [(blob_key, blob)] = storage.blobs.items()
+    assert b"plain value" not in blob
+    # The blob is named after a keyed digest of the plaintext: it fingerprints
+    # neither the plaintext nor the ciphertext.
+    plaintext = encoder._decrypt(blob)
+    assert blob_key.endswith(f"hmac-sha256:{_expected_blob_hmac(plaintext)}")
+    assert hashlib.sha256(plaintext).hexdigest() not in blob_key
+    assert hashlib.sha256(blob).hexdigest() not in blob_key
+    # The blob reference sent to the control plane is encrypted too.
+    assert blob_key.encode() not in encoded.get_payload()
+    decoded = await encoder.decode_network_result(encoded.model_dump(mode="json"))
+    assert decoded == payload
+
+
+class _CountingBlobStorage(InMemoryBlobStorage):
+    def __init__(self) -> None:
+        super().__init__()
+        self.uploads = 0
+
+    async def upload_blob(self, key: str, content: bytes) -> str:
+        self.uploads += 1
+        return await super().upload_blob(key, content)
+
+
+@pytest.mark.asyncio
+async def test_payload_encoder_full_encryption_encodes_the_same_payload_to_the_same_blob(
+    monkeypatch,
+):
+    """Temporal encodes workflow task completions again on replay: the same
+    payload must reuse its blob instead of uploading a new one each time."""
+    storage = _CountingBlobStorage()
+    monkeypatch.setattr(
+        "mistralai.extra.workflows.encoding.payload_encoder.get_blob_storage",
+        lambda _: storage,
+    )
+    encoder = _full_encryption_offloading_encoder()
+    context = WorkflowContext(namespace="test", execution_id="exec")
+
+    first = await encoder.encode_network_input({"data": "plain value"}, context)
+    second = await encoder.encode_network_input({"data": "plain value"}, context)
+    other = await encoder.encode_network_input({"data": "other value"}, context)
+
+    assert storage.uploads == 2
+    assert len(storage.blobs) == 2
+    # The references differ (fresh nonces) but both resolve to the shared blob.
+    assert first.get_payload() != second.get_payload()
+    for encoded in (first, second):
+        assert await encoder.decode_network_result(encoded.model_dump(mode="json")) == {
+            "data": "plain value"
+        }
+    assert await encoder.decode_network_result(other.model_dump(mode="json")) == {
+        "data": "other value"
+    }
+
+
+@pytest.mark.asyncio
+async def test_payload_encoder_full_encryption_blob_name_depends_on_the_key(
+    monkeypatch,
+):
+    storage = InMemoryBlobStorage()
+    monkeypatch.setattr(
+        "mistralai.extra.workflows.encoding.payload_encoder.get_blob_storage",
+        lambda _: storage,
+    )
+    context = WorkflowContext(namespace="test", execution_id="exec")
+    other_encoder = PayloadEncoder(
+        encoding_config=WorkflowEncodingConfig(
+            payload_encryption=PayloadEncryptionConfig(
+                mode=PayloadEncryptionMode.FULL, main_key=SecretStr("1" * 64)
+            ),
+            payload_offloading=_full_encryption_offloading_encoder().offloading_config,
+        )
+    )
+
+    await _full_encryption_offloading_encoder().encode_network_input(
+        {"data": "plain value"}, context
+    )
+    await other_encoder.encode_network_input({"data": "plain value"}, context)
+
+    assert len(storage.blobs) == 2
+
+
+@pytest.mark.asyncio
+async def test_payload_encoder_decodes_blobs_offloaded_before_encryption(monkeypatch):
+    """Payloads offloaded before blobs were encrypted stay readable."""
+    storage = InMemoryBlobStorage()
+    monkeypatch.setattr(
+        "mistralai.extra.workflows.encoding.payload_encoder.get_blob_storage",
+        lambda _: storage,
+    )
+    encoder = _full_encryption_offloading_encoder()
+    payload_key = "temporal-payload/test/exec/sha256:legacy"
+    await storage.upload_blob(key=payload_key, content=b'{"data":"plain value"}')
+    reference = json.dumps({"key": payload_key}).encode()
+
+    decoded = await encoder.decode_payload_content(
+        encoder._encrypt(reference),
+        [EncodedPayloadOptions.OFFLOADED, EncodedPayloadOptions.ENCRYPTED],
+    )
+
+    assert decoded == b'{"data":"plain value"}'
 
 
 @pytest.mark.asyncio

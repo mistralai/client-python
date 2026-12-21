@@ -43,6 +43,8 @@ class Speech(BaseSDK):
         ] = UNSET,
         response_format: Optional[models.SpeechOutputFormat] = None,
         watermarking: OptionalNullable[bool] = UNSET,
+        voice_locale: OptionalNullable[str] = UNSET,
+        language: OptionalNullable[str] = UNSET,
         additional_properties: Optional[Mapping[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -56,13 +58,15 @@ class Speech(BaseSDK):
         :param metadata:
         :param stream:
         :param prompt_cache_key:
-        :param voice_id: The preset or custom voice to use for generating the speech.
-        :param ref_audio: The audio reference for generating the speech.
+        :param voice_id: The preset or custom voice to use for generating the speech. Cannot be combined with ref_audio.
+        :param ref_audio: The audio reference for generating the speech. Cannot be combined with voice_id.
         :param expressiveness: Speaker flow-matching classifier-free guidance scale. Must be finite and at least 1.0.
         :param phoneme_hints: Optional pronunciation hints mapping a (case-sensitive) word to its ordered list of IPA phones.
-        :param conversation_history: Prior turns, oldest first, alternating and ending on a user turn: `input` is the assistant reply to it. Conditions delivery, not speaker: set `voice_id` to choose the speaker. Requires `voice_id` to be a preset voice whose `kind` is `pvc`. Cannot be combined with `ref_audio`.
+        :param conversation_history: Deprecated: contextual TTS is no longer supported.
         :param response_format:
         :param watermarking: Set to true to mark this output: an audio watermark, plus C2PA content credentials on non-streamed WAV, MP3 and FLAC.
+        :param voice_locale: Speak a custom professional voice localized to this language or accent, e.g. 'fr', 'en_gb'. Falls back to the voice's own profile when it has not been localized to it.
+        :param language: Base language code to force the spoken language (for example 'en', 'hi', 'fr', 'zh', 'yue'). Must be supported by the target model.
         :param additional_properties:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -93,6 +97,8 @@ class Speech(BaseSDK):
         ] = UNSET,
         response_format: Optional[models.SpeechOutputFormat] = None,
         watermarking: OptionalNullable[bool] = UNSET,
+        voice_locale: OptionalNullable[str] = UNSET,
+        language: OptionalNullable[str] = UNSET,
         additional_properties: Optional[Mapping[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -106,13 +112,15 @@ class Speech(BaseSDK):
         :param metadata:
         :param stream:
         :param prompt_cache_key:
-        :param voice_id: The preset or custom voice to use for generating the speech.
-        :param ref_audio: The audio reference for generating the speech.
+        :param voice_id: The preset or custom voice to use for generating the speech. Cannot be combined with ref_audio.
+        :param ref_audio: The audio reference for generating the speech. Cannot be combined with voice_id.
         :param expressiveness: Speaker flow-matching classifier-free guidance scale. Must be finite and at least 1.0.
         :param phoneme_hints: Optional pronunciation hints mapping a (case-sensitive) word to its ordered list of IPA phones.
-        :param conversation_history: Prior turns, oldest first, alternating and ending on a user turn: `input` is the assistant reply to it. Conditions delivery, not speaker: set `voice_id` to choose the speaker. Requires `voice_id` to be a preset voice whose `kind` is `pvc`. Cannot be combined with `ref_audio`.
+        :param conversation_history: Deprecated: contextual TTS is no longer supported.
         :param response_format:
         :param watermarking: Set to true to mark this output: an audio watermark, plus C2PA content credentials on non-streamed WAV, MP3 and FLAC.
+        :param voice_locale: Speak a custom professional voice localized to this language or accent, e.g. 'fr', 'en_gb'. Falls back to the voice's own profile when it has not been localized to it.
+        :param language: Base language code to force the spoken language (for example 'en', 'hi', 'fr', 'zh', 'yue'). Must be supported by the target model.
         :param additional_properties:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -143,6 +151,8 @@ class Speech(BaseSDK):
         ] = UNSET,
         response_format: Optional[models.SpeechOutputFormat] = None,
         watermarking: OptionalNullable[bool] = UNSET,
+        voice_locale: OptionalNullable[str] = UNSET,
+        language: OptionalNullable[str] = UNSET,
         additional_properties: Optional[Mapping[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -158,13 +168,15 @@ class Speech(BaseSDK):
         :param metadata:
         :param stream:
         :param prompt_cache_key:
-        :param voice_id: The preset or custom voice to use for generating the speech.
-        :param ref_audio: The audio reference for generating the speech.
+        :param voice_id: The preset or custom voice to use for generating the speech. Cannot be combined with ref_audio.
+        :param ref_audio: The audio reference for generating the speech. Cannot be combined with voice_id.
         :param expressiveness: Speaker flow-matching classifier-free guidance scale. Must be finite and at least 1.0.
         :param phoneme_hints: Optional pronunciation hints mapping a (case-sensitive) word to its ordered list of IPA phones.
-        :param conversation_history: Prior turns, oldest first, alternating and ending on a user turn: `input` is the assistant reply to it. Conditions delivery, not speaker: set `voice_id` to choose the speaker. Requires `voice_id` to be a preset voice whose `kind` is `pvc`. Cannot be combined with `ref_audio`.
+        :param conversation_history: Deprecated: contextual TTS is no longer supported.
         :param response_format:
         :param watermarking: Set to true to mark this output: an audio watermark, plus C2PA content credentials on non-streamed WAV, MP3 and FLAC.
+        :param voice_locale: Speak a custom professional voice localized to this language or accent, e.g. 'fr', 'en_gb'. Falls back to the voice's own profile when it has not been localized to it.
+        :param language: Base language code to force the spoken language (for example 'en', 'hi', 'fr', 'zh', 'yue'). Must be supported by the target model.
         :param additional_properties:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -194,6 +206,8 @@ class Speech(BaseSDK):
         ] = UNSET,
         response_format: Optional[models.SpeechOutputFormat] = None,
         watermarking: OptionalNullable[bool] = UNSET,
+        voice_locale: OptionalNullable[str] = UNSET,
+        language: OptionalNullable[str] = UNSET,
         additional_properties: Optional[Mapping[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -209,13 +223,15 @@ class Speech(BaseSDK):
         :param metadata:
         :param stream:
         :param prompt_cache_key:
-        :param voice_id: The preset or custom voice to use for generating the speech.
-        :param ref_audio: The audio reference for generating the speech.
+        :param voice_id: The preset or custom voice to use for generating the speech. Cannot be combined with ref_audio.
+        :param ref_audio: The audio reference for generating the speech. Cannot be combined with voice_id.
         :param expressiveness: Speaker flow-matching classifier-free guidance scale. Must be finite and at least 1.0.
         :param phoneme_hints: Optional pronunciation hints mapping a (case-sensitive) word to its ordered list of IPA phones.
-        :param conversation_history: Prior turns, oldest first, alternating and ending on a user turn: `input` is the assistant reply to it. Conditions delivery, not speaker: set `voice_id` to choose the speaker. Requires `voice_id` to be a preset voice whose `kind` is `pvc`. Cannot be combined with `ref_audio`.
+        :param conversation_history: Deprecated: contextual TTS is no longer supported.
         :param response_format:
         :param watermarking: Set to true to mark this output: an audio watermark, plus C2PA content credentials on non-streamed WAV, MP3 and FLAC.
+        :param voice_locale: Speak a custom professional voice localized to this language or accent, e.g. 'fr', 'en_gb'. Falls back to the voice's own profile when it has not been localized to it.
+        :param language: Base language code to force the spoken language (for example 'en', 'hi', 'fr', 'zh', 'yue'). Must be supported by the target model.
         :param additional_properties:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -253,6 +269,8 @@ class Speech(BaseSDK):
             ),
             response_format=response_format,
             watermarking=watermarking,
+            voice_locale=voice_locale,
+            language=language,
             **(utils.unmarshal(additional_properties, Optional[Dict[str, Any]]) or {}),
         )
 
@@ -357,6 +375,8 @@ class Speech(BaseSDK):
         ] = UNSET,
         response_format: Optional[models.SpeechOutputFormat] = None,
         watermarking: OptionalNullable[bool] = UNSET,
+        voice_locale: OptionalNullable[str] = UNSET,
+        language: OptionalNullable[str] = UNSET,
         additional_properties: Optional[Mapping[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -370,13 +390,15 @@ class Speech(BaseSDK):
         :param metadata:
         :param stream:
         :param prompt_cache_key:
-        :param voice_id: The preset or custom voice to use for generating the speech.
-        :param ref_audio: The audio reference for generating the speech.
+        :param voice_id: The preset or custom voice to use for generating the speech. Cannot be combined with ref_audio.
+        :param ref_audio: The audio reference for generating the speech. Cannot be combined with voice_id.
         :param expressiveness: Speaker flow-matching classifier-free guidance scale. Must be finite and at least 1.0.
         :param phoneme_hints: Optional pronunciation hints mapping a (case-sensitive) word to its ordered list of IPA phones.
-        :param conversation_history: Prior turns, oldest first, alternating and ending on a user turn: `input` is the assistant reply to it. Conditions delivery, not speaker: set `voice_id` to choose the speaker. Requires `voice_id` to be a preset voice whose `kind` is `pvc`. Cannot be combined with `ref_audio`.
+        :param conversation_history: Deprecated: contextual TTS is no longer supported.
         :param response_format:
         :param watermarking: Set to true to mark this output: an audio watermark, plus C2PA content credentials on non-streamed WAV, MP3 and FLAC.
+        :param voice_locale: Speak a custom professional voice localized to this language or accent, e.g. 'fr', 'en_gb'. Falls back to the voice's own profile when it has not been localized to it.
+        :param language: Base language code to force the spoken language (for example 'en', 'hi', 'fr', 'zh', 'yue'). Must be supported by the target model.
         :param additional_properties:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -407,6 +429,8 @@ class Speech(BaseSDK):
         ] = UNSET,
         response_format: Optional[models.SpeechOutputFormat] = None,
         watermarking: OptionalNullable[bool] = UNSET,
+        voice_locale: OptionalNullable[str] = UNSET,
+        language: OptionalNullable[str] = UNSET,
         additional_properties: Optional[Mapping[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -420,13 +444,15 @@ class Speech(BaseSDK):
         :param metadata:
         :param stream:
         :param prompt_cache_key:
-        :param voice_id: The preset or custom voice to use for generating the speech.
-        :param ref_audio: The audio reference for generating the speech.
+        :param voice_id: The preset or custom voice to use for generating the speech. Cannot be combined with ref_audio.
+        :param ref_audio: The audio reference for generating the speech. Cannot be combined with voice_id.
         :param expressiveness: Speaker flow-matching classifier-free guidance scale. Must be finite and at least 1.0.
         :param phoneme_hints: Optional pronunciation hints mapping a (case-sensitive) word to its ordered list of IPA phones.
-        :param conversation_history: Prior turns, oldest first, alternating and ending on a user turn: `input` is the assistant reply to it. Conditions delivery, not speaker: set `voice_id` to choose the speaker. Requires `voice_id` to be a preset voice whose `kind` is `pvc`. Cannot be combined with `ref_audio`.
+        :param conversation_history: Deprecated: contextual TTS is no longer supported.
         :param response_format:
         :param watermarking: Set to true to mark this output: an audio watermark, plus C2PA content credentials on non-streamed WAV, MP3 and FLAC.
+        :param voice_locale: Speak a custom professional voice localized to this language or accent, e.g. 'fr', 'en_gb'. Falls back to the voice's own profile when it has not been localized to it.
+        :param language: Base language code to force the spoken language (for example 'en', 'hi', 'fr', 'zh', 'yue'). Must be supported by the target model.
         :param additional_properties:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -457,6 +483,8 @@ class Speech(BaseSDK):
         ] = UNSET,
         response_format: Optional[models.SpeechOutputFormat] = None,
         watermarking: OptionalNullable[bool] = UNSET,
+        voice_locale: OptionalNullable[str] = UNSET,
+        language: OptionalNullable[str] = UNSET,
         additional_properties: Optional[Mapping[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -473,13 +501,15 @@ class Speech(BaseSDK):
         :param metadata:
         :param stream:
         :param prompt_cache_key:
-        :param voice_id: The preset or custom voice to use for generating the speech.
-        :param ref_audio: The audio reference for generating the speech.
+        :param voice_id: The preset or custom voice to use for generating the speech. Cannot be combined with ref_audio.
+        :param ref_audio: The audio reference for generating the speech. Cannot be combined with voice_id.
         :param expressiveness: Speaker flow-matching classifier-free guidance scale. Must be finite and at least 1.0.
         :param phoneme_hints: Optional pronunciation hints mapping a (case-sensitive) word to its ordered list of IPA phones.
-        :param conversation_history: Prior turns, oldest first, alternating and ending on a user turn: `input` is the assistant reply to it. Conditions delivery, not speaker: set `voice_id` to choose the speaker. Requires `voice_id` to be a preset voice whose `kind` is `pvc`. Cannot be combined with `ref_audio`.
+        :param conversation_history: Deprecated: contextual TTS is no longer supported.
         :param response_format:
         :param watermarking: Set to true to mark this output: an audio watermark, plus C2PA content credentials on non-streamed WAV, MP3 and FLAC.
+        :param voice_locale: Speak a custom professional voice localized to this language or accent, e.g. 'fr', 'en_gb'. Falls back to the voice's own profile when it has not been localized to it.
+        :param language: Base language code to force the spoken language (for example 'en', 'hi', 'fr', 'zh', 'yue'). Must be supported by the target model.
         :param additional_properties:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -509,6 +539,8 @@ class Speech(BaseSDK):
         ] = UNSET,
         response_format: Optional[models.SpeechOutputFormat] = None,
         watermarking: OptionalNullable[bool] = UNSET,
+        voice_locale: OptionalNullable[str] = UNSET,
+        language: OptionalNullable[str] = UNSET,
         additional_properties: Optional[Mapping[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -525,13 +557,15 @@ class Speech(BaseSDK):
         :param metadata:
         :param stream:
         :param prompt_cache_key:
-        :param voice_id: The preset or custom voice to use for generating the speech.
-        :param ref_audio: The audio reference for generating the speech.
+        :param voice_id: The preset or custom voice to use for generating the speech. Cannot be combined with ref_audio.
+        :param ref_audio: The audio reference for generating the speech. Cannot be combined with voice_id.
         :param expressiveness: Speaker flow-matching classifier-free guidance scale. Must be finite and at least 1.0.
         :param phoneme_hints: Optional pronunciation hints mapping a (case-sensitive) word to its ordered list of IPA phones.
-        :param conversation_history: Prior turns, oldest first, alternating and ending on a user turn: `input` is the assistant reply to it. Conditions delivery, not speaker: set `voice_id` to choose the speaker. Requires `voice_id` to be a preset voice whose `kind` is `pvc`. Cannot be combined with `ref_audio`.
+        :param conversation_history: Deprecated: contextual TTS is no longer supported.
         :param response_format:
         :param watermarking: Set to true to mark this output: an audio watermark, plus C2PA content credentials on non-streamed WAV, MP3 and FLAC.
+        :param voice_locale: Speak a custom professional voice localized to this language or accent, e.g. 'fr', 'en_gb'. Falls back to the voice's own profile when it has not been localized to it.
+        :param language: Base language code to force the spoken language (for example 'en', 'hi', 'fr', 'zh', 'yue'). Must be supported by the target model.
         :param additional_properties:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -569,6 +603,8 @@ class Speech(BaseSDK):
             ),
             response_format=response_format,
             watermarking=watermarking,
+            voice_locale=voice_locale,
+            language=language,
             **(utils.unmarshal(additional_properties, Optional[Dict[str, Any]]) or {}),
         )
 

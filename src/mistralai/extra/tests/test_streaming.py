@@ -92,6 +92,47 @@ class TestParseSseChunks(unittest.TestCase):
     def test_empty_bytes(self):
         self.assertEqual(parse_sse_chunks(b""), [])
 
+    def test_data_without_space(self):
+        # github.com/mistralai/client-python/issues/665: `data:` with no space.
+        chunk = _single_choice_chunk(content="hi", finish_reason="stop")
+        sse = f"data:{json.dumps(_dump(chunk))}\n\ndata:[DONE]\n\n".encode()
+        self.assertEqual(parse_sse_chunks(sse), [chunk])
+
+    def test_multi_line_data_is_joined_with_newlines(self):
+        # github.com/mistralai/client-python/issues/665: one event, several data lines.
+        chunk = _single_choice_chunk(content="hi", finish_reason="stop")
+        pretty = json.dumps(_dump(chunk), indent=2)
+        sse = "".join(f"data: {line}\n" for line in pretty.split("\n")) + "\n"
+        self.assertEqual(parse_sse_chunks(sse.encode()), [chunk])
+
+    def test_only_one_leading_space_is_removed(self):
+        chunk = _single_choice_chunk(content="hi", finish_reason="stop")
+        sse = f"data:  {json.dumps(_dump(chunk))}\n\n".encode()
+        self.assertEqual(parse_sse_chunks(sse), [chunk])
+
+    def test_crlf_and_cr_line_endings(self):
+        chunks = [
+            _single_choice_chunk(content="a"),
+            _single_choice_chunk(content="b", finish_reason="stop"),
+        ]
+        first, second = (json.dumps(_dump(c)) for c in chunks)
+        for eol in ("\r\n", "\r"):
+            with self.subTest(eol=repr(eol)):
+                sse = f"data: {first}{eol}{eol}data:{second}{eol}{eol}".encode()
+                self.assertEqual(parse_sse_chunks(sse), chunks)
+
+    def test_skips_comments_and_other_fields(self):
+        chunk = _single_choice_chunk(content="hi", finish_reason="stop")
+        sse = (
+            f": keep-alive\nevent: message\nid: 1\ndata: {json.dumps(_dump(chunk))}\n\n"
+        )
+        self.assertEqual(parse_sse_chunks(sse.encode()), [chunk])
+
+    def test_last_event_without_blank_line(self):
+        chunk = _single_choice_chunk(content="hi", finish_reason="stop")
+        sse = f"data: {json.dumps(_dump(chunk))}".encode()
+        self.assertEqual(parse_sse_chunks(sse), [chunk])
+
 
 class TestAccumulateChunks(unittest.TestCase):
     def test_simple_content_concatenation(self):

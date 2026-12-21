@@ -25,6 +25,8 @@ class AudioTranscriptionCapabilitiesTypedDict(TypedDict):
     r"""Offline only: `segment` and/or `word`."""
     languages: NotRequired[List[str]]
     r"""ISO 639-1 codes accepted by `language`. Empty if it cannot be set."""
+    multi_language: NotRequired[bool]
+    r"""Accepts several candidate languages in the request's `languages` parameter."""
     streaming_delays_ms: NotRequired[List[StreamingDelayRangeTypedDict]]
     r"""Realtime only: inclusive ranges of accepted target streaming delays."""
 
@@ -46,6 +48,9 @@ class AudioTranscriptionCapabilities(BaseModel):
     languages: Optional[List[str]] = None
     r"""ISO 639-1 codes accepted by `language`. Empty if it cannot be set."""
 
+    multi_language: Optional[bool] = False
+    r"""Accepts several candidate languages in the request's `languages` parameter."""
+
     streaming_delays_ms: Optional[List[StreamingDelayRange]] = None
     r"""Realtime only: inclusive ranges of accepted target streaming delays."""
 
@@ -62,6 +67,7 @@ class AudioTranscriptionCapabilities(BaseModel):
                 "turn_detection",
                 "timestamp_granularities",
                 "languages",
+                "multi_language",
                 "streaming_delays_ms",
             ]
         )

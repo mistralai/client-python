@@ -30,7 +30,7 @@ class ServiceAccounts(BaseSDK):
         :param name: Workspace-unique, immutable slug: a lowercase letter followed by lowercase letters, digits, or hyphens, 2-63 characters total. The `agent-` prefix is reserved for agent service accounts, so new non-agent service accounts cannot use it.
         :param workspace_id:
         :param description:
-        :param role_ids: Workspace role UUIDs to assign. Omitted or empty lists default to member, which grants no role permissions. Workspace-wide sharing may still grant access.
+        :param role_ids: Workspace role UUIDs to assign; omit them to get member, which grants no role permissions.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -137,7 +137,7 @@ class ServiceAccounts(BaseSDK):
         :param name: Workspace-unique, immutable slug: a lowercase letter followed by lowercase letters, digits, or hyphens, 2-63 characters total. The `agent-` prefix is reserved for agent service accounts, so new non-agent service accounts cannot use it.
         :param workspace_id:
         :param description:
-        :param role_ids: Workspace role UUIDs to assign. Omitted or empty lists default to member, which grants no role permissions. Workspace-wide sharing may still grant access.
+        :param role_ids: Workspace role UUIDs to assign; omit them to get member, which grants no role permissions.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -754,6 +754,7 @@ class ServiceAccounts(BaseSDK):
         Retrieve a service account.
 
         Requires the `see_all_workspace_service_accounts` or `read_workspace_service_account` permission.
+        Only the former returns the account's `role_ids`.
 
         :param service_account_id:
         :param retries: Override the default retry configuration for this method
@@ -851,6 +852,7 @@ class ServiceAccounts(BaseSDK):
         Retrieve a service account.
 
         Requires the `see_all_workspace_service_accounts` or `read_workspace_service_account` permission.
+        Only the former returns the account's `role_ids`.
 
         :param service_account_id:
         :param retries: Override the default retry configuration for this method
@@ -939,6 +941,7 @@ class ServiceAccounts(BaseSDK):
         *,
         service_account_id: str,
         description: OptionalNullable[str] = UNSET,
+        role_ids: OptionalNullable[Iterable[str]] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -948,10 +951,12 @@ class ServiceAccounts(BaseSDK):
 
         Update a service account.
 
+        `role_ids`, when set, becomes the account's full set of workspace roles.
         Requires the Workspace admin (`workspace_admin`) role.
 
         :param service_account_id:
         :param description:
+        :param role_ids: Workspace role UUIDs that become the service account's full set of roles; omit to keep them.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -975,6 +980,7 @@ class ServiceAccounts(BaseSDK):
                 service_account_id=service_account_id,
                 update_service_account_request=models.UpdateServiceAccountRequest(
                     description=description,
+                    role_ids=utils.unmarshal(role_ids, OptionalNullable[List[str]]),
                 ),
             )
         )
@@ -1050,6 +1056,7 @@ class ServiceAccounts(BaseSDK):
         *,
         service_account_id: str,
         description: OptionalNullable[str] = UNSET,
+        role_ids: OptionalNullable[Iterable[str]] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1059,10 +1066,12 @@ class ServiceAccounts(BaseSDK):
 
         Update a service account.
 
+        `role_ids`, when set, becomes the account's full set of workspace roles.
         Requires the Workspace admin (`workspace_admin`) role.
 
         :param service_account_id:
         :param description:
+        :param role_ids: Workspace role UUIDs that become the service account's full set of roles; omit to keep them.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1086,6 +1095,7 @@ class ServiceAccounts(BaseSDK):
                 service_account_id=service_account_id,
                 update_service_account_request=models.UpdateServiceAccountRequest(
                     description=description,
+                    role_ids=utils.unmarshal(role_ids, OptionalNullable[List[str]]),
                 ),
             )
         )

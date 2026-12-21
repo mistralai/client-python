@@ -31,6 +31,8 @@ class PromptsListRequestTypedDict(TypedDict):
     r"""REST-friendly alias for sort.field. Supported values: created_at, last_modified_at, name, title."""
     sort_direction_query_parameter1: NotRequired[str]
     r"""REST-friendly alias for sort.direction. Supported values: asc, desc."""
+    search: NotRequired[str]
+    r"""Case-insensitive substring match against the prompt name, title, description and content. Blank values do not filter."""
 
 
 class PromptsListRequest(BaseModel):
@@ -83,6 +85,12 @@ class PromptsListRequest(BaseModel):
     ] = None
     r"""REST-friendly alias for sort.direction. Supported values: asc, desc."""
 
+    search: Annotated[
+        Optional[str],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
+    ] = None
+    r"""Case-insensitive substring match against the prompt name, title, description and content. Blank values do not filter."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -98,6 +106,7 @@ class PromptsListRequest(BaseModel):
                 "sort.directionQueryParameter",
                 "sort_by",
                 "sort_directionQueryParameter1",
+                "search",
             ]
         )
         exclude_none = current_exclude_none()

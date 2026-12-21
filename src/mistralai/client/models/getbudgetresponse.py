@@ -2,16 +2,52 @@
 
 from __future__ import annotations
 from .budgetdetail import BudgetDetail, BudgetDetailTypedDict
-from mistralai.client.types import BaseModel
-from typing_extensions import TypedDict
+from mistralai.client.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from mistralai.client.types.basemodel import current_filtered_dump
+from pydantic import model_serializer
+from typing import Optional
+from typing_extensions import NotRequired, TypedDict
 
 
 class GetBudgetResponseTypedDict(TypedDict):
     vibe_budget: BudgetDetailTypedDict
     api_budget: BudgetDetailTypedDict
+    merged: NotRequired[bool]
+    r"""Whether API and Vibe usage draw one budget in this billing period. When true, the API and Vibe fields both report that one budget, windows included: show it once, and don't add the two."""
 
 
 class GetBudgetResponse(BaseModel):
     vibe_budget: BudgetDetail
 
     api_budget: BudgetDetail
+
+    merged: Optional[bool] = False
+    r"""Whether API and Vibe usage draw one budget in this billing period. When true, the API and Vibe fields both report that one budget, windows included: show it once, and don't add the two."""
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(["merged"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m

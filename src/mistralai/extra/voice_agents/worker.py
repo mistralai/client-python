@@ -3,15 +3,14 @@
 from __future__ import annotations
 
 import asyncio
-import contextlib
 import importlib
 import logging
 import os
 from dataclasses import dataclass
 from datetime import datetime
 from ipaddress import ip_address
-from typing import Any, Callable, Iterator
-from urllib.parse import urlparse
+from typing import Any, Callable
+from urllib.parse import urljoin, urlparse
 
 import httpx2 as httpx
 
@@ -20,7 +19,7 @@ logger = logging.getLogger(__name__)
 # livekit-agents versions this override has been verified against. Other versions
 # still run — the smoke test is the real guard — but log a warning so an
 # unverified bump is visible.
-_VERIFIED_LIVEKIT_AGENTS_VERSIONS = frozenset({"1.5.17", "1.6.4"})
+_VERIFIED_LIVEKIT_AGENTS_VERSIONS = frozenset({"1.5.17", "1.6.4", "1.8.9", "1.9.0"})
 
 _REGISTRATION_TOKEN_PATH = "/v1/audio/workers/registration-token"
 
@@ -131,73 +130,29 @@ class WorkerTokenClient:
         return self.fetch().token
 
 
-def _is_agent_registration_grant(grants: Any) -> bool:
-    """True iff ``grants`` is the worker registration grant (agent=True, no room).
-
-    Guards the override so it substitutes our token *only* for the registration
-    mint and never for any other AccessToken produced in-process.
-    """
-    if not bool(getattr(grants, "agent", False)):
-        return False
-    for room_field in ("room_join", "room_create", "room_admin", "room_list", "room"):
-        if getattr(grants, room_field, None):
-            return False
-    return True
-
-
-class _TokenProviderAccessToken:
-    """Drop-in for ``api.AccessToken`` that returns a pre-minted registration
-    token for the worker's ``agent=True`` join JWT and delegates everything else
-    to the real class, so no other token minting is affected."""
-
-    def __init__(
-        self,
-        real_cls: Any,
-        token_provider: TokenProvider,
-        api_key: str = "",
-        api_secret: str = "",
-    ) -> None:
-        self._real = real_cls(api_key, api_secret)
-        self._token_provider = token_provider
-        self._is_registration = False
-
-    def with_grants(self, grants: Any) -> "_TokenProviderAccessToken":
-        self._real = self._real.with_grants(grants)
-        self._is_registration = _is_agent_registration_grant(grants)
-        return self
-
-    def with_identity(self, *args: Any, **kwargs: Any) -> "_TokenProviderAccessToken":
-        self._real = self._real.with_identity(*args, **kwargs)
-        return self
-
-    def with_ttl(self, *args: Any, **kwargs: Any) -> "_TokenProviderAccessToken":
-        self._real = self._real.with_ttl(*args, **kwargs)
-        return self
-
-    def to_jwt(self) -> str:
-        if self._is_registration:
-            return self._token_provider()
-        return self._real.to_jwt()
+def _agent_registration_url_key(ws_url: str) -> tuple[str, str, str] | None:
+    """Normalized ``(scheme, netloc, path)`` for LiveKit's worker ``/agent`` URL."""
+    parsed = urlparse(ws_url)
+    if not parsed.scheme or not parsed.netloc:
+        return None
+    scheme = parsed.scheme.lower()
+    if scheme.startswith("http"):
+        scheme = scheme.replace("http", "ws", 1)
+    # Mirror livekit-agents' urljoin normalization so dot/double-slash paths match.
+    base = f"{scheme}://{parsed.netloc}{parsed.path}".rstrip("/") + "/"
+    agent_parsed = urlparse(urljoin(base, "agent"))
+    return (agent_parsed.scheme.lower(), agent_parsed.netloc.lower(), agent_parsed.path)
 
 
-@contextlib.contextmanager
-def _patched_registration_token(token_provider: TokenProvider) -> Iterator[None]:
-    """Swap ``AccessToken`` on the livekit worker module for the shim."""
-    worker_module = importlib.import_module("livekit.agents.worker")
-
-    real_cls = worker_module.api.AccessToken
-
-    def _factory(api_key: str = "", api_secret: str = "") -> _TokenProviderAccessToken:
-        return _TokenProviderAccessToken(real_cls, token_provider, api_key, api_secret)
-
-    # Deliberate shadowing of the AccessToken class with our shim factory
-    # (reassigning a class attribute that is itself a type; mypy flags both the
-    # incompatible type and can't-assign-to-a-type — intentional here).
-    worker_module.api.AccessToken = _factory  # type: ignore
-    try:
-        yield
-    finally:
-        worker_module.api.AccessToken = real_cls  # type: ignore
+def _is_agent_registration_url(
+    url: Any, expected_key: tuple[str, str, str]
+) -> bool:
+    candidate = urlparse(str(url))
+    return (
+        candidate.scheme.lower(),
+        candidate.netloc.lower(),
+        candidate.path,
+    ) == expected_key
 
 
 def _build_managed_server(
@@ -205,21 +160,63 @@ def _build_managed_server(
     ws_url: str,
     token_provider: TokenProvider,
     api_key: str = "managed",
-    api_secret: str = "managed",
+    # >= 32 bytes so PyJWT does not emit InsecureKeyLengthWarning when
+    # livekit-agents locally signs the placeholder JWT we replace on ws_connect.
+    api_secret: str = "managed-placeholder-secret-unused",
     **server_kwargs: Any,
 ) -> Any:
     """Construct an AgentServer subclass whose registration token comes from
     ``token_provider``. ``api_key``/``api_secret`` are non-secret placeholders
     only to satisfy construction — they are never used to mint a real token."""
     AgentServer = importlib.import_module("livekit.agents").AgentServer
+    CIMultiDict = importlib.import_module("multidict").CIMultiDict
+    expected_agent_url = _agent_registration_url_key(ws_url)
+    if expected_agent_url is None:
+        raise ValueError(f"ws_url must be an absolute URL, got: {ws_url!r}")
+    pinned_agent_url: tuple[str, str, str] = expected_agent_url
 
     class _ManagedAgentServer(AgentServer):  # type: ignore[misc, valid-type]
         async def _connection_task(self) -> None:
-            # Run the blocking HTTP fetch in a thread so the event loop stays
-            # free during the 10 s timeout window on every (re)connect.
-            token = await asyncio.to_thread(token_provider)
-            with _patched_registration_token(lambda: token):
+            # Pin registration to the validated control-plane ws_url so CLI
+            # overrides (LIVEKIT_URL / --url) cannot redirect the token or fall
+            # through with the placeholder JWT.
+            if _agent_registration_url_key(self._ws_url) != pinned_agent_url:
+                raise ValueError(
+                    f"ws_url was overridden to {self._ws_url!r}, expected {ws_url!r}"
+                )
+
+            http_session = self._http_session
+            assert http_session is not None
+
+            session_dict = getattr(http_session, "__dict__", None)
+            is_instance_attr = session_dict is None or "ws_connect" in session_dict
+            original_ws_connect = http_session.ws_connect
+
+            async def _connect_agent(url: Any, *args: Any, **kwargs: Any) -> Any:
+                # Fetch in a worker thread on every (re)connect inside
+                # super()._connection_task()'s retry loop so reconnects never
+                # reuse an expired JWT and transient token errors back off.
+                token = await asyncio.to_thread(token_provider)
+                headers = CIMultiDict(kwargs.get("headers") or ())
+                headers["Authorization"] = f"Bearer {token}"
+                updated_kwargs = {**kwargs, "headers": headers}
+                return await original_ws_connect(url, *args, **updated_kwargs)
+
+            def _ws_connect(url: Any, *args: Any, **kwargs: Any) -> Any:
+                # Keep non-/agent calls synchronous so callers using
+                # `async with session.ws_connect(...)` keep working untouched.
+                if not _is_agent_registration_url(url, pinned_agent_url):
+                    return original_ws_connect(url, *args, **kwargs)
+                return _connect_agent(url, *args, **kwargs)
+
+            http_session.ws_connect = _ws_connect
+            try:
                 await super()._connection_task()
+            finally:
+                if is_instance_attr:
+                    http_session.ws_connect = original_ws_connect
+                else:
+                    delattr(http_session, "ws_connect")
 
     return _ManagedAgentServer(
         ws_url=ws_url,

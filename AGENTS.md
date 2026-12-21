@@ -60,3 +60,16 @@ runs in the Buildkite pipeline `eng-sdk-codegen` in the dashboard monorepo, not 
 
 The full procedure, its options and its safety checks are in the dashboard skill
 `openapi/.agents/skills/deploy-public-sdk/SKILL.md`.
+
+## Install, Test and Call the API Locally
+
+From this directory, on a machine or agent sandbox without the portaudio headers:
+
+```bash
+make install   # uv sync --locked --all-extras, minus pyaudio (needs portaudio19-dev to build)
+make test      # as in CI: unittest, then two pytest runs; expect "OK", "653 passed", "394 passed" (counts grow)
+make smoke     # needs MISTRAL_API_KEY; prints "ok: <N> models"
+```
+
+A plain `uv sync --locked --all-extras` fails there with `portaudio.h: No such file or directory`. No test imports
+pyaudio. `make smoke` also works behind an HTTPS egress proxy, because httpx follows `HTTPS_PROXY`.

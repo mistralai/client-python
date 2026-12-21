@@ -21,22 +21,39 @@ from mistralai.client.models import CompletionChunk, TextChunk, UsageInfo
 def parse_sse_chunks(raw_sse_bytes: bytes) -> list[CompletionChunk]:
     """Parse raw SSE bytes into a list of typed CompletionChunk models.
 
+    Follows the SSE field rules
+    (https://html.spec.whatwg.org/multipage/server-sent-events.html#event-stream-interpretation):
+    lines end in CRLF, LF or CR; one optional space follows ``data:``; the data
+    lines of one event are joined with ``\\n``; a blank line ends the event; lines
+    starting with ``:`` are comments. An event left open at the end of the bytes
+    is still parsed, as the bytes may stop before the final blank line.
+
     Only CompletionChunk is handled.  If new SSE-streamed response types
     are added, parsing and typing here will need updating.
     """
     chunks: list[CompletionChunk] = []
-    text = raw_sse_bytes.decode("utf-8", errors="replace")
-    for line in text.split("\n"):
-        line = line.strip()
-        if not line.startswith("data: "):
-            continue
-        payload = line[6:]
-        if payload == "[DONE]":
-            continue
+    data_lines: list[str] = []
+
+    def dispatch() -> None:
+        payload = "\n".join(data_lines)
+        data_lines.clear()
+        if not payload or payload == "[DONE]":
+            return
         try:
             chunks.append(CompletionChunk.model_validate_json(payload))
         except Exception:
+            pass
+
+    text = raw_sse_bytes.decode("utf-8", errors="replace")
+    for line in text.replace("\r\n", "\n").replace("\r", "\n").split("\n"):
+        if not line:
+            dispatch()
             continue
+        field, _, value = line.partition(":")
+        if field != "data":
+            continue
+        data_lines.append(value[1:] if value.startswith(" ") else value)
+    dispatch()
     return chunks
 
 

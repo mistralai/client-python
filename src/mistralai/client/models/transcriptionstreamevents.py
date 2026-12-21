@@ -6,6 +6,10 @@ from .transcriptionstreamdone import (
     TranscriptionStreamDoneTypedDict,
 )
 from .transcriptionstreameventtypes import TranscriptionStreamEventTypes
+from .transcriptionstreamflushdone import (
+    TranscriptionStreamFlushDone,
+    TranscriptionStreamFlushDoneTypedDict,
+)
 from .transcriptionstreamlanguage import (
     TranscriptionStreamLanguage,
     TranscriptionStreamLanguageTypedDict,
@@ -43,6 +47,7 @@ from typing_extensions import Annotated, TypeAliasType, TypedDict
 TranscriptionStreamEventsDataTypedDict = TypeAliasType(
     "TranscriptionStreamEventsDataTypedDict",
     Union[
+        TranscriptionStreamFlushDoneTypedDict,
         TurnDetectionStartEventTypedDict,
         TurnDetectionEagerEndEventTypedDict,
         TurnDetectionResumeEventTypedDict,
@@ -67,6 +72,7 @@ class UnknownTranscriptionStreamEventsData(BaseModel):
 
 _TRANSCRIPTION_STREAM_EVENTS_DATA_VARIANTS: dict[str, Any] = {
     "transcription.done": TranscriptionStreamDone,
+    "transcription.flush_done": TranscriptionStreamFlushDone,
     "transcription.language": TranscriptionStreamLanguage,
     "transcription.segment": TranscriptionStreamSegmentDelta,
     "transcription.text.delta": TranscriptionStreamTextDelta,
@@ -80,6 +86,7 @@ _TRANSCRIPTION_STREAM_EVENTS_DATA_VARIANTS: dict[str, Any] = {
 TranscriptionStreamEventsData = Annotated[
     Union[
         TranscriptionStreamDone,
+        TranscriptionStreamFlushDone,
         TranscriptionStreamLanguage,
         TranscriptionStreamSegmentDelta,
         TranscriptionStreamTextDelta,

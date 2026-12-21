@@ -17,6 +17,10 @@ class AudioSpeechCapabilitiesTypedDict(TypedDict):
     modes: NotRequired[List[str]]
     r"""Supported modes: `offline` and/or `realtime`."""
     instruction: NotRequired[bool]
+    expressiveness: NotRequired[bool]
+    r"""Accepts `expressiveness` in the speech request."""
+    phoneme_hints: NotRequired[bool]
+    r"""Accepts `phoneme_hints` in the speech request."""
     response_formats: NotRequired[List[str]]
     r"""Accepted `response_format` values."""
 
@@ -27,6 +31,12 @@ class AudioSpeechCapabilities(BaseModel):
 
     instruction: Optional[bool] = False
 
+    expressiveness: Optional[bool] = False
+    r"""Accepts `expressiveness` in the speech request."""
+
+    phoneme_hints: Optional[bool] = False
+    r"""Accepts `phoneme_hints` in the speech request."""
+
     response_formats: Optional[List[str]] = None
     r"""Accepted `response_format` values."""
 
@@ -35,7 +45,15 @@ class AudioSpeechCapabilities(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["modes", "instruction", "response_formats"])
+        optional_fields = set(
+            [
+                "modes",
+                "instruction",
+                "expressiveness",
+                "phoneme_hints",
+                "response_formats",
+            ]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

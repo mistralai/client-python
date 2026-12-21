@@ -29,11 +29,13 @@ class RealtimeSpeechSessionUpdatePayloadTypedDict(TypedDict):
     response_format: NotRequired[Nullable[SpeechOutputFormat]]
     r"""Audio encoding of speech.audio.delta events. pcm is raw 32-bit float little-endian mono."""
     expressiveness: NotRequired[Nullable[float]]
-    r"""Higher values make the delivery more expressive. Minimum 1.0."""
+    r"""Higher values make the delivery more expressive. Between 1.0 and 4.0."""
     watermarking: NotRequired[Nullable[bool]]
     r"""Apply the server's configured audio watermark. Updates apply before the next synthesis starts."""
     phoneme_hints: NotRequired[Nullable[Dict[str, List[IPAPhoneme]]]]
     r"""Pronunciation hints mapping a (case-sensitive) word to its ordered list of IPA phones. Replaces the current hints; an empty object clears them."""
+    language: NotRequired[Nullable[str]]
+    r"""Base language code to force the spoken language (for example 'en', 'hi', 'fr', 'zh', 'yue'). Must be supported by the target model."""
 
 
 class RealtimeSpeechSessionUpdatePayload(BaseModel):
@@ -50,13 +52,16 @@ class RealtimeSpeechSessionUpdatePayload(BaseModel):
     r"""Audio encoding of speech.audio.delta events. pcm is raw 32-bit float little-endian mono."""
 
     expressiveness: OptionalNullable[float] = UNSET
-    r"""Higher values make the delivery more expressive. Minimum 1.0."""
+    r"""Higher values make the delivery more expressive. Between 1.0 and 4.0."""
 
     watermarking: OptionalNullable[bool] = UNSET
     r"""Apply the server's configured audio watermark. Updates apply before the next synthesis starts."""
 
     phoneme_hints: OptionalNullable[Dict[str, List[IPAPhoneme]]] = UNSET
     r"""Pronunciation hints mapping a (case-sensitive) word to its ordered list of IPA phones. Replaces the current hints; an empty object clears them."""
+
+    language: OptionalNullable[str] = UNSET
+    r"""Base language code to force the spoken language (for example 'en', 'hi', 'fr', 'zh', 'yue'). Must be supported by the target model."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
@@ -72,6 +77,7 @@ class RealtimeSpeechSessionUpdatePayload(BaseModel):
                 "expressiveness",
                 "watermarking",
                 "phoneme_hints",
+                "language",
             ]
         )
         nullable_fields = set(
@@ -83,6 +89,7 @@ class RealtimeSpeechSessionUpdatePayload(BaseModel):
                 "expressiveness",
                 "watermarking",
                 "phoneme_hints",
+                "language",
             ]
         )
         exclude_none = current_exclude_none()

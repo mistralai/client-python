@@ -22,14 +22,14 @@ ListDeploymentsV1WorkflowsDeploymentsGetOrderBy = Literal[
     "updated_at",
     "created_at",
 ]
-r"""Field to sort by. When omitted, active and managed deployments are grouped first, then sorted by created_at. When set, results are sorted purely by the specified field with no grouping."""
+r"""Field to sort by. When omitted or `updated_at`, active and managed deployments are grouped first, then sorted by created_at. `created_at` sorts by creation time with no grouping."""
 
 
 ListDeploymentsV1WorkflowsDeploymentsGetOrder = Literal[
     "asc",
     "desc",
 ]
-r"""Sort direction. Applied to order_by when set, or within each activity group when omitted."""
+r"""Sort direction. Applied to created_at, within each activity group unless order_by is `created_at`."""
 
 
 class ListDeploymentsV1WorkflowsDeploymentsGetRequestTypedDict(TypedDict):
@@ -46,9 +46,9 @@ class ListDeploymentsV1WorkflowsDeploymentsGetRequestTypedDict(TypedDict):
     search: NotRequired[Nullable[str]]
     r"""Filter deployments by name or ID prefix"""
     order_by: NotRequired[Nullable[ListDeploymentsV1WorkflowsDeploymentsGetOrderBy]]
-    r"""Field to sort by. When omitted, active and managed deployments are grouped first, then sorted by created_at. When set, results are sorted purely by the specified field with no grouping."""
+    r"""Field to sort by. When omitted or `updated_at`, active and managed deployments are grouped first, then sorted by created_at. `created_at` sorts by creation time with no grouping."""
     order: NotRequired[ListDeploymentsV1WorkflowsDeploymentsGetOrder]
-    r"""Sort direction. Applied to order_by when set, or within each activity group when omitted."""
+    r"""Sort direction. Applied to created_at, within each activity group unless order_by is `created_at`."""
     limit: NotRequired[int]
     r"""Maximum number of deployments to return"""
     cursor: NotRequired[Nullable[str]]
@@ -106,13 +106,13 @@ class ListDeploymentsV1WorkflowsDeploymentsGetRequest(BaseModel):
         OptionalNullable[ListDeploymentsV1WorkflowsDeploymentsGetOrderBy],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = UNSET
-    r"""Field to sort by. When omitted, active and managed deployments are grouped first, then sorted by created_at. When set, results are sorted purely by the specified field with no grouping."""
+    r"""Field to sort by. When omitted or `updated_at`, active and managed deployments are grouped first, then sorted by created_at. `created_at` sorts by creation time with no grouping."""
 
     order: Annotated[
         Optional[ListDeploymentsV1WorkflowsDeploymentsGetOrder],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = "desc"
-    r"""Sort direction. Applied to order_by when set, or within each activity group when omitted."""
+    r"""Sort direction. Applied to created_at, within each activity group unless order_by is `created_at`."""
 
     limit: Annotated[
         Optional[int],

@@ -1,6 +1,6 @@
 # ListDeploymentsV1WorkflowsDeploymentsGetOrderBy
 
-Field to sort by. When omitted, active and managed deployments are grouped first, then sorted by created_at. When set, results are sorted purely by the specified field with no grouping.
+Field to sort by. When omitted or `updated_at`, active and managed deployments are grouped first, then sorted by created_at. `created_at` sorts by creation time with no grouping.
 
 ## Example Usage
 

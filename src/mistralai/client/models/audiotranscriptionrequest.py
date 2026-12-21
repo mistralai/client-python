@@ -31,6 +31,8 @@ class AudioTranscriptionRequestTypedDict(TypedDict):
     r"""ID of a file uploaded to /v1/files"""
     language: NotRequired[Nullable[str]]
     r"""Language of the audio, e.g. 'en'. Providing the language can boost accuracy."""
+    languages: NotRequired[Nullable[List[str]]]
+    r"""BCP 47 language tags of the candidate languages when the audio is known to be in one of them. Exclusive with language."""
     temperature: NotRequired[Nullable[float]]
     stream: Literal[False]
     diarize: NotRequired[bool]
@@ -57,6 +59,11 @@ class AudioTranscriptionRequest(BaseModel):
 
     language: Annotated[OptionalNullable[str], FieldMetadata(multipart=True)] = UNSET
     r"""Language of the audio, e.g. 'en'. Providing the language can boost accuracy."""
+
+    languages: Annotated[OptionalNullable[List[str]], FieldMetadata(multipart=True)] = (
+        UNSET
+    )
+    r"""BCP 47 language tags of the candidate languages when the audio is known to be in one of them. Exclusive with language."""
 
     temperature: Annotated[OptionalNullable[float], FieldMetadata(multipart=True)] = (
         UNSET
@@ -94,6 +101,7 @@ class AudioTranscriptionRequest(BaseModel):
                 "file_url",
                 "file_id",
                 "language",
+                "languages",
                 "temperature",
                 "stream",
                 "diarize",
@@ -102,7 +110,9 @@ class AudioTranscriptionRequest(BaseModel):
                 "timestamp_granularities",
             ]
         )
-        nullable_fields = set(["file_url", "file_id", "language", "temperature"])
+        nullable_fields = set(
+            ["file_url", "file_id", "language", "languages", "temperature"]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
