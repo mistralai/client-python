@@ -18,6 +18,7 @@ This is an open enum. Unrecognized values will not fail type checks.
 - `"transcription.segment"`
 - `"transcription.text.delta"`
 - `"transcription.done"`
+- `"transcription.flush_done"`
 - `"turn.start"`
 - `"turn.eager_end"`
 - `"turn.resume"`

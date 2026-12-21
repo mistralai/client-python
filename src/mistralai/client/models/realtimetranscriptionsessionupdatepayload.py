@@ -31,6 +31,8 @@ class RealtimeTranscriptionSessionUpdatePayloadTypedDict(TypedDict):
     r"""Anticipated phrases or terms to bias transcription towards. Replaces the current list. Can be updated after audio starts: takes effect after the next input_audio.flush, or from the next utterance if no audio was sent since the last flush."""
     language: NotRequired[Nullable[str]]
     r"""BCP 47 language tag of the input audio (e.g. 'fr'). Set before audio starts."""
+    languages: NotRequired[Nullable[List[str]]]
+    r"""BCP 47 language tags of the candidate languages when the input audio is known to be in one of them. Exclusive with language. Set before audio starts."""
     speaker_references: NotRequired[Nullable[Dict[str, str]]]
     r"""Reference audio for known speakers, keyed by speaker name. Predicted speakers are matched against these references. Requires diarize. Set before sending audio."""
     turn_detection: NotRequired[Nullable[TurnDetectionConfigTypedDict]]
@@ -55,6 +57,9 @@ class RealtimeTranscriptionSessionUpdatePayload(BaseModel):
     language: OptionalNullable[str] = UNSET
     r"""BCP 47 language tag of the input audio (e.g. 'fr'). Set before audio starts."""
 
+    languages: OptionalNullable[List[str]] = UNSET
+    r"""BCP 47 language tags of the candidate languages when the input audio is known to be in one of them. Exclusive with language. Set before audio starts."""
+
     speaker_references: OptionalNullable[Dict[str, str]] = UNSET
     r"""Reference audio for known speakers, keyed by speaker name. Predicted speakers are matched against these references. Requires diarize. Set before sending audio."""
 
@@ -73,6 +78,7 @@ class RealtimeTranscriptionSessionUpdatePayload(BaseModel):
                 "diarize",
                 "context_bias",
                 "language",
+                "languages",
                 "speaker_references",
                 "turn_detection",
             ]
@@ -84,6 +90,7 @@ class RealtimeTranscriptionSessionUpdatePayload(BaseModel):
                 "diarize",
                 "context_bias",
                 "language",
+                "languages",
                 "speaker_references",
                 "turn_detection",
             ]

@@ -37,6 +37,10 @@ class FTModelCardTypedDict(TypedDict):
     name: NotRequired[Nullable[str]]
     description: NotRequired[Nullable[str]]
     max_context_length: NotRequired[int]
+    max_images: NotRequired[Nullable[int]]
+    r"""The most images one request may hold; null when the model takes no images or its limit is unknown."""
+    reasoning_efforts: NotRequired[Nullable[List[str]]]
+    r"""API-level reasoning_effort values accepted by this model, ordered from lowest to highest; null when not applicable or unknown, empty when the model reasons without accepting reasoning_effort."""
     aliases: NotRequired[List[str]]
     deprecation: NotRequired[Nullable[datetime]]
     deprecation_replacement_model: NotRequired[Nullable[str]]
@@ -73,6 +77,12 @@ class FTModelCard(BaseModel):
 
     max_context_length: Optional[int] = 32768
 
+    max_images: OptionalNullable[int] = UNSET
+    r"""The most images one request may hold; null when the model takes no images or its limit is unknown."""
+
+    reasoning_efforts: OptionalNullable[List[str]] = UNSET
+    r"""API-level reasoning_effort values accepted by this model, ordered from lowest to highest; null when not applicable or unknown, empty when the model reasons without accepting reasoning_effort."""
+
     aliases: Optional[List[str]] = None
 
     deprecation: OptionalNullable[datetime] = UNSET
@@ -105,6 +115,8 @@ class FTModelCard(BaseModel):
                 "name",
                 "description",
                 "max_context_length",
+                "max_images",
+                "reasoning_efforts",
                 "aliases",
                 "deprecation",
                 "deprecation_replacement_model",
@@ -118,6 +130,8 @@ class FTModelCard(BaseModel):
             [
                 "name",
                 "description",
+                "max_images",
+                "reasoning_efforts",
                 "deprecation",
                 "deprecation_replacement_model",
                 "default_model_temperature",

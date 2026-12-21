@@ -26,6 +26,7 @@ class RealtimeTranscriptionSessionTypedDict(TypedDict):
     diarize: NotRequired[Nullable[bool]]
     context_bias: NotRequired[Nullable[List[str]]]
     language: NotRequired[Nullable[str]]
+    languages: NotRequired[Nullable[List[str]]]
     speaker_references: NotRequired[Nullable[List[str]]]
     turn_detection: NotRequired[Nullable[TurnDetectionConfigTypedDict]]
 
@@ -45,6 +46,8 @@ class RealtimeTranscriptionSession(BaseModel):
 
     language: OptionalNullable[str] = UNSET
 
+    languages: OptionalNullable[List[str]] = UNSET
+
     speaker_references: OptionalNullable[List[str]] = UNSET
 
     turn_detection: OptionalNullable[TurnDetectionConfig] = UNSET
@@ -60,6 +63,7 @@ class RealtimeTranscriptionSession(BaseModel):
                 "diarize",
                 "context_bias",
                 "language",
+                "languages",
                 "speaker_references",
                 "turn_detection",
             ]
@@ -70,6 +74,7 @@ class RealtimeTranscriptionSession(BaseModel):
                 "diarize",
                 "context_bias",
                 "language",
+                "languages",
                 "speaker_references",
                 "turn_detection",
             ]

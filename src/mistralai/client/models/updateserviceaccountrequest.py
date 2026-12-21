@@ -12,23 +12,29 @@ from mistralai.client.types import (
 )
 from mistralai.client.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
+from typing import List
 from typing_extensions import NotRequired, TypedDict
 
 
 class UpdateServiceAccountRequestTypedDict(TypedDict):
     description: NotRequired[Nullable[str]]
+    role_ids: NotRequired[Nullable[List[str]]]
+    r"""Workspace role UUIDs that become the service account's full set of roles; omit to keep them."""
 
 
 class UpdateServiceAccountRequest(BaseModel):
     description: OptionalNullable[str] = UNSET
+
+    role_ids: OptionalNullable[List[str]] = UNSET
+    r"""Workspace role UUIDs that become the service account's full set of roles; omit to keep them."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["description"])
-        nullable_fields = set(["description"])
+        optional_fields = set(["description", "role_ids"])
+        nullable_fields = set(["description", "role_ids"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

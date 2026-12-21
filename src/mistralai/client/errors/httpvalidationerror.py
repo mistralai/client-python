@@ -4,13 +4,21 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import httpx2 as httpx
 from mistralai.client.errors import MistralError
-from mistralai.client.models import validationerror as models_validationerror
-from mistralai.client.types import BaseModel
+from mistralai.client.models import (
+    httpvalidationerrorcode as models_httpvalidationerrorcode,
+    validationerror as models_validationerror,
+)
+from mistralai.client.types import BaseModel, OptionalNullable, UNSET
 from typing import List, Optional
 
 
 class HTTPValidationErrorData(BaseModel):
     detail: Optional[List[models_validationerror.ValidationError]] = None
+    object: Optional[str] = None
+    message: Optional[str] = ""
+    type: Optional[str] = None
+    code: Optional[models_httpvalidationerrorcode.HTTPValidationErrorCode] = None
+    param: OptionalNullable[str] = UNSET
 
 
 @dataclass(unsafe_hash=True)
@@ -23,6 +31,7 @@ class HTTPValidationError(MistralError):
         raw_response: httpx.Response,
         body: Optional[str] = None,
     ):
-        message = body or raw_response.text
+        fallback = body or raw_response.text
+        message = str(data.message) or fallback
         super().__init__(message, raw_response, body)
         object.__setattr__(self, "data", data)

@@ -29,9 +29,11 @@ class AmazonConnectContactTypedDict(TypedDict):
     instance_id: NotRequired[Nullable[str]]
     contact_arn: NotRequired[Nullable[str]]
     contact_id: NotRequired[Nullable[str]]
-    caller_number: NotRequired[Nullable[str]]
-    called_number: NotRequired[Nullable[str]]
     channel: NotRequired[Nullable[str]]
+    caller_number: NotRequired[Nullable[str]]
+    r"""Deprecated: no longer recorded, always null."""
+    called_number: NotRequired[Nullable[str]]
+    r"""Deprecated: no longer recorded, always null."""
 
 
 class AmazonConnectContact(BaseModel):
@@ -55,11 +57,23 @@ class AmazonConnectContact(BaseModel):
 
     contact_id: OptionalNullable[str] = UNSET
 
-    caller_number: OptionalNullable[str] = UNSET
-
-    called_number: OptionalNullable[str] = UNSET
-
     channel: OptionalNullable[str] = UNSET
+
+    caller_number: Annotated[
+        OptionalNullable[str],
+        pydantic.Field(
+            deprecated="warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+        ),
+    ] = UNSET
+    r"""Deprecated: no longer recorded, always null."""
+
+    called_number: Annotated[
+        OptionalNullable[str],
+        pydantic.Field(
+            deprecated="warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+        ),
+    ] = UNSET
+    r"""Deprecated: no longer recorded, always null."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
@@ -72,9 +86,9 @@ class AmazonConnectContact(BaseModel):
                 "instance_id",
                 "contact_arn",
                 "contact_id",
+                "channel",
                 "caller_number",
                 "called_number",
-                "channel",
             ]
         )
         nullable_fields = set(
@@ -83,9 +97,9 @@ class AmazonConnectContact(BaseModel):
                 "instance_id",
                 "contact_arn",
                 "contact_id",
+                "channel",
                 "caller_number",
                 "called_number",
-                "channel",
             ]
         )
         exclude_none = current_exclude_none()

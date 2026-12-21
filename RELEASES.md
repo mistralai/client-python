@@ -2279,3 +2279,94 @@ Based on:
 - [python v3.12.0] .
 ### Releases
 - [PyPI v3.12.0] https://pypi.org/project/mistralai/3.12.0 - .
+
+## 2026-12-21 18:14:47
+### Generated SDK baseline differences
+The published SDK or generator baseline differs from the baseline used by the OpenAPI changelog.
+
+<details>
+<summary>Generated surface details</summary>
+
+#### Stable type changes
+Changed types or signatures on the stable surface (3):
+- `AmazonConnectContact.called_number: OptionalNullable[str] -> Annotated[OptionalNullable[str], pydantic.Field(deprecated='warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible.')]`
+- `AmazonConnectContact.caller_number: OptionalNullable[str] -> Annotated[OptionalNullable[str], pydantic.Field(deprecated='warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible.')]`
+- `SpeechRequest.conversation_history: OptionalNullable[List[ConversationHistoryUnion]] -> Annotated[OptionalNullable[List[ConversationHistoryUnion]], pydantic.Field(deprecated='warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible.')]`
+#### Beta surface changes
+Changed types or signatures in beta (2):
+- `BudgetWindow.amount: float -> Nullable[float]`
+- `BudgetWindow.used: float -> Nullable[float]`
+
+Now required on an existing beta model (3):
+- `BudgetDetail.included`
+- `BudgetWindow.included`
+- `Observability.destinations`
+</details>
+
+### API changes
+#### Breaking changes
+
+- Changed variant `StreamEventSsePayload` in `sdk.workflows.executions.stream()`, `sdk.workflows.events.get_stream_events()`, and `sdk.events.get_stream_events()`.
+
+#### Beta API changes
+
+- Changed fields `amount` and `used` in `sdk.beta.billing.get_budget()`.
+
+#### Added operations
+
+Beta:
+
+- `sdk.beta.observability.destinations.list()`
+- `sdk.beta.observability.destinations.create()`
+- `sdk.beta.observability.destinations.get()`
+- `sdk.beta.observability.destinations.update()`
+- `sdk.beta.observability.destinations.delete()`
+- `sdk.beta.observability.evaluations.scorers.delete()`
+- `sdk.beta.observability.evaluations.scorers.list_templates()`
+- `sdk.beta.observability.evaluations.scorers.get_template()`
+- `sdk.beta.observability.evaluations.scorers.get_version()`
+
+#### Schema changes
+
+- Added response fields `merged` and `included` in `sdk.beta.billing.get_budget()`.
+- Added request field `search` in `sdk.beta.prompts.list()`.
+- Added response field `role_ids` across beta service accounts (6 operations).
+- Added fields `code`, `message`, `object`, `param`, and `type` across beta service accounts, beta conversations, beta agents, beta libraries, beta libraries documents, beta libraries accesses, beta connectors, beta RAG ingestion pipeline configurations, beta context search indexes, beta triggers, beta webhooks, audio speech, audio voices, audio sessions, audio agents, models, realtime sessions, chat, FIM, agents, embeddings, classifiers, ocr, workflows, workflows executions, workflows metrics, workflows runs, workflows schedules, workflows events, workflows deployments, events (199 operations).
+- Added request field `role_ids` in `sdk.beta.service_accounts.update()`.
+- Added response field `process_error_code` across beta libraries documents (6 operations).
+- Added response fields `input_record_count`, `last_heartbeat_at`, `progress_snapshot`, and `status_reason` in `sdk.beta.observability.evaluations.runs.search()`, `sdk.beta.observability.evaluations.runs.search_all()`, `sdk.beta.observability.evaluations.runs.get()`, and `sdk.beta.observability.evaluations.optimizations.list_trials()`.
+- Changed field `error_code` across beta observability evaluations runs, beta observability evaluations records, beta observability evaluations optimizations, beta observability datasets, beta observability datasets records, beta observability evaluations, beta observability evaluations projects, beta observability evaluations scorers, beta observability logs, beta observability traces, beta observability spans (63 operations).
+- Added request field `statuses` in `sdk.beta.observability.evaluations.runs.compute_statistics()` and `sdk.beta.observability.evaluations.records.search()`.
+- Added response field `scopes_outdated` across beta connectors (7 operations).
+- Added response enum value `linear_app` across beta connectors (8 operations).
+- Changed response variant `http` in `sdk.beta.connectors.list()`.
+- Added enum values `service_account_share_not_supported` and `shared_credentials_ambiguous` in `sdk.beta.connectors.create()`, `sdk.beta.connectors.create_credentials()`, `sdk.beta.connectors.update_credentials()`, and `sdk.beta.connectors.update()`.
+- Added request enum value `linear_app` across beta connectors (5 operations).
+- Changed request field `match` in `sdk.beta.context.search_indexes.search()`.
+- Added field `status[409]` in `sdk.beta.context.search_indexes.generate_index_summary()`, `sdk.beta.context.search_indexes.set_index_summary()`, and `sdk.beta.webhooks.delete()`.
+- Added response enum value `gitlab` across beta triggers, beta webhooks (8 operations).
+- Added field `status[403]` in `sdk.beta.triggers.activate()`.
+- Added request enum value `gitlab` in `sdk.beta.webhooks.create()`.
+- Added request fields `language` and `voice_locale` in `sdk.audio.speech.complete()`.
+- Added request field `languages` in `sdk.audio.transcriptions.complete()` and `sdk.audio.transcriptions.stream()`.
+- Added response variant `transcription.flush_done` in `sdk.audio.transcriptions.stream()`.
+- Added response enum value `transcription.flush_done` in `sdk.audio.transcriptions.stream()`.
+- Added request field `timeout_ms` in `sdk.audio.sessions.create()`, `sdk.audio.sessions.update()`, `sdk.audio.agents.create()`, and `sdk.audio.agents.update()`.
+- Added request field `phoneme_hints` in `sdk.audio.sessions.create()`, `sdk.audio.agents.create()`, and `sdk.audio.agents.update()`.
+- Changed response field `bridge_metadata` in `sdk.audio.sessions.get()`, `sdk.audio.sessions.update()`, and `sdk.audio.agents.list_sessions()`.
+- Added response field `timeout_ms` across audio agents (5 operations).
+- Added response field `phoneme_hints` across audio agents, models (7 operations).
+- Added response fields `expressiveness`, `multi_language`, `max_images`, and `reasoning_efforts` in `sdk.models.list()` and `sdk.models.retrieve()`.
+- Added request variants `Array<Array<ModerationContentChunk>>` and `Array<ModerationContentChunk>` in `sdk.classifiers.moderate()`.
+- Added response field `error` across workflows, workflows executions, workflows runs (7 operations).
+- Changed response field `managed` in `sdk.workflows.deployments.list_deployments()` and `sdk.workflows.deployments.get_deployment()`.
+- Changed response field `response` in `sdk.workflows.deployments.delete_deployment()`, `sdk.workflows.deployments.stop_deployment()`, `sdk.workflows.deployments.start_deployment()`, and `sdk.workflows.deployments.restart_deployment()`.
+
+### Changes
+Based on:
+- OpenAPI Doc
+- Speakeasy CLI 1.807.0 (2.956.1) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [python v3.13.0] .
+### Releases
+- [PyPI v3.13.0] https://pypi.org/project/mistralai/3.13.0 - .

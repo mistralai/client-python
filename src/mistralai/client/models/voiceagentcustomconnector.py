@@ -26,42 +26,6 @@ from typing import Any, Literal, Union
 from typing_extensions import Annotated, NotRequired, TypeAliasType, TypedDict
 
 
-VoiceAgentCustomConnectorAuthorizationTypedDict = TypeAliasType(
-    "VoiceAgentCustomConnectorAuthorizationTypedDict",
-    Union[OAuth2TokenAuthTypedDict, APIKeyAuthTypedDict],
-)
-
-
-class UnknownVoiceAgentCustomConnectorAuthorization(BaseModel):
-    r"""A VoiceAgentCustomConnectorAuthorization variant the SDK doesn't recognize. Preserves the raw payload."""
-
-    type: Literal["UNKNOWN"] = "UNKNOWN"
-    raw: Any
-    is_unknown: Literal[True] = True
-
-    model_config = ConfigDict(frozen=True)
-
-
-_VOICE_AGENT_CUSTOM_CONNECTOR_AUTHORIZATION_VARIANTS: dict[str, Any] = {
-    "api-key": APIKeyAuth,
-    "oauth2-token": OAuth2TokenAuth,
-}
-
-
-VoiceAgentCustomConnectorAuthorization = Annotated[
-    Union[APIKeyAuth, OAuth2TokenAuth, UnknownVoiceAgentCustomConnectorAuthorization],
-    BeforeValidator(
-        partial(
-            parse_open_union,
-            disc_key="type",
-            variants=_VOICE_AGENT_CUSTOM_CONNECTOR_AUTHORIZATION_VARIANTS,
-            unknown_cls=UnknownVoiceAgentCustomConnectorAuthorization,
-            union_name="VoiceAgentCustomConnectorAuthorization",
-        )
-    ),
-]
-
-
 VoiceAgentCustomConnectorFillerTypedDict = TypeAliasType(
     "VoiceAgentCustomConnectorFillerTypedDict",
     Union[StaticToolFillerTypedDict, GeneratedToolFillerTypedDict],
@@ -100,15 +64,53 @@ VoiceAgentCustomConnectorFiller = Annotated[
 ]
 
 
+VoiceAgentCustomConnectorAuthorizationTypedDict = TypeAliasType(
+    "VoiceAgentCustomConnectorAuthorizationTypedDict",
+    Union[OAuth2TokenAuthTypedDict, APIKeyAuthTypedDict],
+)
+
+
+class UnknownVoiceAgentCustomConnectorAuthorization(BaseModel):
+    r"""A VoiceAgentCustomConnectorAuthorization variant the SDK doesn't recognize. Preserves the raw payload."""
+
+    type: Literal["UNKNOWN"] = "UNKNOWN"
+    raw: Any
+    is_unknown: Literal[True] = True
+
+    model_config = ConfigDict(frozen=True)
+
+
+_VOICE_AGENT_CUSTOM_CONNECTOR_AUTHORIZATION_VARIANTS: dict[str, Any] = {
+    "api-key": APIKeyAuth,
+    "oauth2-token": OAuth2TokenAuth,
+}
+
+
+VoiceAgentCustomConnectorAuthorization = Annotated[
+    Union[APIKeyAuth, OAuth2TokenAuth, UnknownVoiceAgentCustomConnectorAuthorization],
+    BeforeValidator(
+        partial(
+            parse_open_union,
+            disc_key="type",
+            variants=_VOICE_AGENT_CUSTOM_CONNECTOR_AUTHORIZATION_VARIANTS,
+            unknown_cls=UnknownVoiceAgentCustomConnectorAuthorization,
+            union_name="VoiceAgentCustomConnectorAuthorization",
+        )
+    ),
+]
+
+
 class VoiceAgentCustomConnectorTypedDict(TypedDict):
     connector_id: str
     type: Literal["connector"]
+    tool_configuration: NotRequired[Nullable[ToolConfigurationTypedDict]]
+    filler: NotRequired[Nullable[VoiceAgentCustomConnectorFillerTypedDict]]
+    timeout_ms: NotRequired[Nullable[int]]
+    r"""Maximum time in milliseconds the agent waits for each tool call on this connector. Applies to all tools of the connector. Defaults to 30000 when unset. Between 5000 and 60000."""
     authorization: NotRequired[
         Nullable[VoiceAgentCustomConnectorAuthorizationTypedDict]
     ]
     r"""Deprecated: per-request connector credentials will be removed. Authenticate the connector through the Connectors API instead."""
-    tool_configuration: NotRequired[Nullable[ToolConfigurationTypedDict]]
-    filler: NotRequired[Nullable[VoiceAgentCustomConnectorFillerTypedDict]]
 
 
 class VoiceAgentCustomConnector(BaseModel):
@@ -119,6 +121,13 @@ class VoiceAgentCustomConnector(BaseModel):
         pydantic.Field(alias="type"),
     ] = "connector"
 
+    tool_configuration: OptionalNullable[ToolConfiguration] = UNSET
+
+    filler: OptionalNullable[VoiceAgentCustomConnectorFiller] = UNSET
+
+    timeout_ms: OptionalNullable[int] = UNSET
+    r"""Maximum time in milliseconds the agent waits for each tool call on this connector. Applies to all tools of the connector. Defaults to 30000 when unset. Between 5000 and 60000."""
+
     authorization: Annotated[
         OptionalNullable[VoiceAgentCustomConnectorAuthorization],
         pydantic.Field(
@@ -127,17 +136,17 @@ class VoiceAgentCustomConnector(BaseModel):
     ] = UNSET
     r"""Deprecated: per-request connector credentials will be removed. Authenticate the connector through the Connectors API instead."""
 
-    tool_configuration: OptionalNullable[ToolConfiguration] = UNSET
-
-    filler: OptionalNullable[VoiceAgentCustomConnectorFiller] = UNSET
-
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["authorization", "tool_configuration", "filler"])
-        nullable_fields = set(["authorization", "tool_configuration", "filler"])
+        optional_fields = set(
+            ["tool_configuration", "filler", "timeout_ms", "authorization"]
+        )
+        nullable_fields = set(
+            ["tool_configuration", "filler", "timeout_ms", "authorization"]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

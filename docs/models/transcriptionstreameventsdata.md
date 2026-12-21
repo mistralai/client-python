@@ -9,6 +9,12 @@
 value: models.TranscriptionStreamDone = /* values here */
 ```
 
+### `models.TranscriptionStreamFlushDone`
+
+```python
+value: models.TranscriptionStreamFlushDone = /* values here */
+```
+
 ### `models.TranscriptionStreamLanguage`
 
 ```python

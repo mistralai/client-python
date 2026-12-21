@@ -12,6 +12,7 @@ AuthenticationType = Union[
         "none",
         "github_app",
         "slack_app",
+        "linear_app",
     ],
     UnrecognizedStr,
 ]

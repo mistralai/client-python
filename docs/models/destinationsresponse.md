@@ -1,0 +1,9 @@
+# DestinationsResponse
+
+
+## Fields
+
+| Field                                                                                                             | Type                                                                                                              | Required                                                                                                          | Description                                                                                                       |
+| ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `destinations`                                                                                                    | [models.PaginatedResultDestination](../models/paginatedresultdestination.md)                                      | :heavy_check_mark:                                                                                                | N/A                                                                                                               |
+| `scope`                                                                                                           | [models.DestinationsScope](../models/destinationsscope.md)                                                        | :heavy_check_mark:                                                                                                | Which destinations are listed: those of every workspace of the organization, or those of the session's workspace. |

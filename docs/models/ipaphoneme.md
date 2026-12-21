@@ -11,11 +11,15 @@ reorder or remove entries, only add new phones (e.g. for future languages) at th
 
 ```python
 from mistralai.client.models import IPAPhoneme
+
+# Open enum: unrecognized values are captured as UnrecognizedStr
 value: IPAPhoneme = "a"
 ```
 
 
 ## Values
+
+This is an open enum. Unrecognized values will not fail type checks.
 
 - `"a"`
 - `"aɪ"`

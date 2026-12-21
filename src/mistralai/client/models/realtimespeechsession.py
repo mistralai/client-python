@@ -29,6 +29,7 @@ class RealtimeSpeechSessionTypedDict(TypedDict):
     voice: NotRequired[Nullable[str]]
     watermarking: NotRequired[bool]
     phoneme_hints: NotRequired[Nullable[Dict[str, List[IPAPhoneme]]]]
+    language: NotRequired[Nullable[str]]
 
 
 class RealtimeSpeechSession(BaseModel):
@@ -50,13 +51,15 @@ class RealtimeSpeechSession(BaseModel):
 
     phoneme_hints: OptionalNullable[Dict[str, List[IPAPhoneme]]] = UNSET
 
+    language: OptionalNullable[str] = UNSET
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["voice", "watermarking", "phoneme_hints"])
-        nullable_fields = set(["voice", "phoneme_hints"])
+        optional_fields = set(["voice", "watermarking", "phoneme_hints", "language"])
+        nullable_fields = set(["voice", "phoneme_hints", "language"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

@@ -78,7 +78,9 @@ def reconstitute_message_content(
             if len(content) and isinstance(content[-1], TextChunk):
                 content[-1].text += chunk.text
             else:
-                content.append(chunk)
+                # Copy it: the text of the next chunks is appended to this one,
+                # and the caller may still hold the streamed event.
+                content.append(chunk.model_copy())
         else:
             content.append(chunk)
     return content

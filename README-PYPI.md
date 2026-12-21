@@ -671,6 +671,14 @@ print(res.choices[0].message.content)
 * [update_payload](https://github.com/mistralai/client-python/blob/main/docs/sdks/datasetsrecords/README.md#update_payload) - Update a dataset record payload
 * [update_properties](https://github.com/mistralai/client-python/blob/main/docs/sdks/datasetsrecords/README.md#update_properties) - Update dataset record properties
 
+### [Beta.Observability.Destinations](https://github.com/mistralai/client-python/blob/main/docs/sdks/destinations/README.md)
+
+* [create](https://github.com/mistralai/client-python/blob/main/docs/sdks/destinations/README.md#create) - Create a destination
+* [list](https://github.com/mistralai/client-python/blob/main/docs/sdks/destinations/README.md#list) - List destinations
+* [get](https://github.com/mistralai/client-python/blob/main/docs/sdks/destinations/README.md#get) - Get a destination
+* [update](https://github.com/mistralai/client-python/blob/main/docs/sdks/destinations/README.md#update) - Update a destination
+* [delete](https://github.com/mistralai/client-python/blob/main/docs/sdks/destinations/README.md#delete) - Delete a destination
+
 ### [Beta.Observability.Evaluations](https://github.com/mistralai/client-python/blob/main/docs/sdks/evaluations/README.md)
 
 * [create_pipeline](https://github.com/mistralai/client-python/blob/main/docs/sdks/evaluations/README.md#create_pipeline) - Create a pipeline
@@ -1187,6 +1195,10 @@ with Mistral(
         # Depending on the method different errors may be thrown
         if isinstance(e, errors.HTTPValidationError):
             print(e.data.detail)  # Optional[List[models.ValidationError]]
+            print(e.data.object)  # Optional[str]
+            print(e.data.message)  # Optional[str]
+            print(e.data.type)  # Optional[str]
+            print(e.data.code)  # Optional[models.HTTPValidationErrorCode]
 ```
 
 ### Error Classes
@@ -1204,12 +1216,12 @@ with Mistral(
 
 
 **Inherit from [`MistralError`](https://github.com/mistralai/client-python/blob/main/src/mistralai/client/errors/mistralerror.py)**:
-* [`HTTPValidationError`](https://github.com/mistralai/client-python/blob/main/src/mistralai/client/errors/httpvalidationerror.py): Status code `422`. Applicable to 197 of 316 methods.*
-* [`ObservabilityError`](https://github.com/mistralai/client-python/blob/main/src/mistralai/client/errors/observabilityerror.py): Bad Request - Invalid request parameters or data. Applicable to 67 of 316 methods.*
-* [`ConnectorErrorResponse`](https://github.com/mistralai/client-python/blob/main/src/mistralai/client/errors/connectorerrorresponse.py): Applicable to 4 of 316 methods.*
-* [`DocumentNotFoundResponseError`](https://github.com/mistralai/client-python/blob/main/src/mistralai/client/errors/documentnotfoundresponseerror.py): The index holds no document with this id. Status code `404`. Applicable to 1 of 316 methods.*
-* [`IndexNotFoundResponseError`](https://github.com/mistralai/client-python/blob/main/src/mistralai/client/errors/indexnotfoundresponseerror.py): The index does not exist, or the caller may not see it. Status code `404`. Applicable to 1 of 316 methods.*
-* [`IndexRefusedResponseError`](https://github.com/mistralai/client-python/blob/main/src/mistralai/client/errors/indexrefusedresponseerror.py): The index refused the request; the detail says why. Applicable to 1 of 316 methods.*
+* [`HTTPValidationError`](https://github.com/mistralai/client-python/blob/main/src/mistralai/client/errors/httpvalidationerror.py): Status code `422`. Applicable to 197 of 321 methods.*
+* [`ObservabilityError`](https://github.com/mistralai/client-python/blob/main/src/mistralai/client/errors/observabilityerror.py): Bad Request - Invalid request parameters or data. Applicable to 72 of 321 methods.*
+* [`ConnectorErrorResponse`](https://github.com/mistralai/client-python/blob/main/src/mistralai/client/errors/connectorerrorresponse.py): Applicable to 4 of 321 methods.*
+* [`DocumentNotFoundResponseError`](https://github.com/mistralai/client-python/blob/main/src/mistralai/client/errors/documentnotfoundresponseerror.py): The index holds no document with this id. Status code `404`. Applicable to 1 of 321 methods.*
+* [`IndexNotFoundResponseError`](https://github.com/mistralai/client-python/blob/main/src/mistralai/client/errors/indexnotfoundresponseerror.py): The index does not exist, or the caller may not see it. Status code `404`. Applicable to 1 of 321 methods.*
+* [`IndexRefusedResponseError`](https://github.com/mistralai/client-python/blob/main/src/mistralai/client/errors/indexrefusedresponseerror.py): The index refused the request; the detail says why. Applicable to 1 of 321 methods.*
 * [`ResponseValidationError`](https://github.com/mistralai/client-python/blob/main/src/mistralai/client/errors/responsevalidationerror.py): Type mismatch between the response data and the expected Pydantic model. Provides access to the Pydantic validation error via the `cause` attribute.
 
 </details>

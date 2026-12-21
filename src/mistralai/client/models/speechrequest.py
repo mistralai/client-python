@@ -40,18 +40,22 @@ class SpeechRequestTypedDict(TypedDict):
     stream: NotRequired[bool]
     prompt_cache_key: NotRequired[Nullable[str]]
     voice_id: NotRequired[Nullable[str]]
-    r"""The preset or custom voice to use for generating the speech."""
+    r"""The preset or custom voice to use for generating the speech. Cannot be combined with ref_audio."""
     ref_audio: NotRequired[Nullable[str]]
-    r"""The audio reference for generating the speech."""
+    r"""The audio reference for generating the speech. Cannot be combined with voice_id."""
     expressiveness: NotRequired[Nullable[float]]
     r"""Speaker flow-matching classifier-free guidance scale. Must be finite and at least 1.0."""
     phoneme_hints: NotRequired[Nullable[Dict[str, List[IPAPhoneme]]]]
     r"""Optional pronunciation hints mapping a (case-sensitive) word to its ordered list of IPA phones."""
     conversation_history: NotRequired[Nullable[List[ConversationHistoryUnionTypedDict]]]
-    r"""Prior turns, oldest first, alternating and ending on a user turn: `input` is the assistant reply to it. Conditions delivery, not speaker: set `voice_id` to choose the speaker. Requires `voice_id` to be a preset voice whose `kind` is `pvc`. Cannot be combined with `ref_audio`."""
+    r"""Deprecated: contextual TTS is no longer supported."""
     response_format: NotRequired[SpeechOutputFormat]
     watermarking: NotRequired[Nullable[bool]]
     r"""Set to true to mark this output: an audio watermark, plus C2PA content credentials on non-streamed WAV, MP3 and FLAC."""
+    voice_locale: NotRequired[Nullable[str]]
+    r"""Speak a custom professional voice localized to this language or accent, e.g. 'fr', 'en_gb'. Falls back to the voice's own profile when it has not been localized to it."""
+    language: NotRequired[Nullable[str]]
+    r"""Base language code to force the spoken language (for example 'en', 'hi', 'fr', 'zh', 'yue'). Must be supported by the target model."""
 
 
 class SpeechRequest(BaseModel):
@@ -72,10 +76,10 @@ class SpeechRequest(BaseModel):
     prompt_cache_key: OptionalNullable[str] = UNSET
 
     voice_id: OptionalNullable[str] = UNSET
-    r"""The preset or custom voice to use for generating the speech."""
+    r"""The preset or custom voice to use for generating the speech. Cannot be combined with ref_audio."""
 
     ref_audio: OptionalNullable[str] = UNSET
-    r"""The audio reference for generating the speech."""
+    r"""The audio reference for generating the speech. Cannot be combined with voice_id."""
 
     expressiveness: OptionalNullable[float] = UNSET
     r"""Speaker flow-matching classifier-free guidance scale. Must be finite and at least 1.0."""
@@ -83,13 +87,24 @@ class SpeechRequest(BaseModel):
     phoneme_hints: OptionalNullable[Dict[str, List[IPAPhoneme]]] = UNSET
     r"""Optional pronunciation hints mapping a (case-sensitive) word to its ordered list of IPA phones."""
 
-    conversation_history: OptionalNullable[List[ConversationHistoryUnion]] = UNSET
-    r"""Prior turns, oldest first, alternating and ending on a user turn: `input` is the assistant reply to it. Conditions delivery, not speaker: set `voice_id` to choose the speaker. Requires `voice_id` to be a preset voice whose `kind` is `pvc`. Cannot be combined with `ref_audio`."""
+    conversation_history: Annotated[
+        OptionalNullable[List[ConversationHistoryUnion]],
+        pydantic.Field(
+            deprecated="warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+        ),
+    ] = UNSET
+    r"""Deprecated: contextual TTS is no longer supported."""
 
     response_format: Optional[SpeechOutputFormat] = None
 
     watermarking: OptionalNullable[bool] = UNSET
     r"""Set to true to mark this output: an audio watermark, plus C2PA content credentials on non-streamed WAV, MP3 and FLAC."""
+
+    voice_locale: OptionalNullable[str] = UNSET
+    r"""Speak a custom professional voice localized to this language or accent, e.g. 'fr', 'en_gb'. Falls back to the voice's own profile when it has not been localized to it."""
+
+    language: OptionalNullable[str] = UNSET
+    r"""Base language code to force the spoken language (for example 'en', 'hi', 'fr', 'zh', 'yue'). Must be supported by the target model."""
 
     @property
     def additional_properties(self):
@@ -117,6 +132,8 @@ class SpeechRequest(BaseModel):
                 "conversation_history",
                 "response_format",
                 "watermarking",
+                "voice_locale",
+                "language",
             ]
         )
         nullable_fields = set(
@@ -130,6 +147,8 @@ class SpeechRequest(BaseModel):
                 "phoneme_hints",
                 "conversation_history",
                 "watermarking",
+                "voice_locale",
+                "language",
             ]
         )
         exclude_none = current_exclude_none()

@@ -11,6 +11,7 @@ from .evaluatorv2 import EvaluatorV2, EvaluatorV2TypedDict
 from .goalresult import GoalResult, GoalResultTypedDict
 from .principaltype import PrincipalType
 from .runoptimizationref import RunOptimizationRef, RunOptimizationRefTypedDict
+from .runprogresssnapshot import RunProgressSnapshot, RunProgressSnapshotTypedDict
 from .systemv2 import SystemV2, SystemV2TypedDict
 from datetime import datetime
 from mistralai.client.types import (
@@ -45,6 +46,14 @@ class EvaluationRunV2ResponseTypedDict(TypedDict):
     creator_type: NotRequired[PrincipalType]
     run_info: NotRequired[Nullable[Dict[str, Any]]]
     status: NotRequired[str]
+    last_heartbeat_at: NotRequired[Nullable[datetime]]
+    r"""Timestamp of the most recent liveness heartbeat while the run is in flight. Null when the client never sent a heartbeat."""
+    input_record_count: NotRequired[Nullable[int]]
+    r"""Expected total number of input records in this run. Null for runs created before this counter existed."""
+    status_reason: NotRequired[Nullable[str]]
+    r"""Short machine-readable reason when a run settled abnormally (for example 'heartbeat_timeout' when cancelled by the staleness reaper)."""
+    progress_snapshot: NotRequired[Nullable[RunProgressSnapshotTypedDict]]
+    r"""Ephemeral live progress snapshot reported by the running worker (generation counters and up to 50 currently active records). Cleared once the run reaches a terminal status."""
     record_count: NotRequired[Nullable[int]]
     r"""Records whose results were uploaded so far, failed or not. Null for runs created before this counter existed."""
     failed_record_count: NotRequired[Nullable[int]]
@@ -91,6 +100,18 @@ class EvaluationRunV2Response(BaseModel):
 
     status: Optional[str] = "completed"
 
+    last_heartbeat_at: OptionalNullable[datetime] = UNSET
+    r"""Timestamp of the most recent liveness heartbeat while the run is in flight. Null when the client never sent a heartbeat."""
+
+    input_record_count: OptionalNullable[int] = UNSET
+    r"""Expected total number of input records in this run. Null for runs created before this counter existed."""
+
+    status_reason: OptionalNullable[str] = UNSET
+    r"""Short machine-readable reason when a run settled abnormally (for example 'heartbeat_timeout' when cancelled by the staleness reaper)."""
+
+    progress_snapshot: OptionalNullable[RunProgressSnapshot] = UNSET
+    r"""Ephemeral live progress snapshot reported by the running worker (generation counters and up to 50 currently active records). Cleared once the run reaches a terminal status."""
+
     record_count: OptionalNullable[int] = UNSET
     r"""Records whose results were uploaded so far, failed or not. Null for runs created before this counter existed."""
 
@@ -125,6 +146,10 @@ class EvaluationRunV2Response(BaseModel):
                 "creator_type",
                 "run_info",
                 "status",
+                "last_heartbeat_at",
+                "input_record_count",
+                "status_reason",
+                "progress_snapshot",
                 "record_count",
                 "failed_record_count",
                 "dataset_id",
@@ -143,6 +168,10 @@ class EvaluationRunV2Response(BaseModel):
                 "deleted_at",
                 "description",
                 "run_info",
+                "last_heartbeat_at",
+                "input_record_count",
+                "status_reason",
+                "progress_snapshot",
                 "record_count",
                 "failed_record_count",
                 "dataset_id",

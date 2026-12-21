@@ -22,3 +22,5 @@ This is an open enum. Unrecognized values will not fail type checks.
 - `"connector_in_another_workspace"`
 - `"connection_in_another_workspace"`
 - `"shared_connector_urls_locked"`
+- `"service_account_share_not_supported"`
+- `"shared_credentials_ambiguous"`

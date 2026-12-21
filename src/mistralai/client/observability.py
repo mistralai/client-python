@@ -3,6 +3,7 @@
 from .basesdk import BaseSDK
 from .sdkconfiguration import SDKConfiguration
 from mistralai.client.datasets import Datasets
+from mistralai.client.destinations import Destinations
 from mistralai.client.evaluations import Evaluations
 from mistralai.client.logs import Logs
 from mistralai.client.spans import Spans
@@ -16,6 +17,7 @@ class Observability(BaseSDK):
     logs: Logs
     traces: Traces
     spans: Spans
+    destinations: Destinations
 
     def __init__(
         self, sdk_config: SDKConfiguration, parent_ref: Optional[object] = None
@@ -32,3 +34,6 @@ class Observability(BaseSDK):
         self.logs = Logs(self.sdk_configuration, parent_ref=self.parent_ref)
         self.traces = Traces(self.sdk_configuration, parent_ref=self.parent_ref)
         self.spans = Spans(self.sdk_configuration, parent_ref=self.parent_ref)
+        self.destinations = Destinations(
+            self.sdk_configuration, parent_ref=self.parent_ref
+        )

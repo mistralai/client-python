@@ -39,7 +39,6 @@ class ThinkChunkTypedDict(TypedDict):
     signature: NotRequired[Nullable[str]]
     r"""Signature to replay some reasoning blocks across turns."""
     closed: NotRequired[bool]
-    r"""Whether the thinking chunk is closed or not. Currently only used for prefixing."""
 
 
 class ThinkChunk(BaseModel):
@@ -56,7 +55,6 @@ class ThinkChunk(BaseModel):
     r"""Signature to replay some reasoning blocks across turns."""
 
     closed: Optional[bool] = None
-    r"""Whether the thinking chunk is closed or not. Currently only used for prefixing."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

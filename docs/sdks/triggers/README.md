@@ -229,6 +229,7 @@ with Mistral(
 
 Deactivate a trigger: its events don't run its action, and its schedule doesn't run, until it is activated again.
 
+Any workspace member who sees the trigger and holds the `activate_triggers` workspace permission may deactivate it.
 A trigger already deactivated is returned unchanged, including one deactivated after repeated failures.
 
 ### Example Usage
@@ -270,8 +271,9 @@ with Mistral(
 
 ## activate
 
-Activate a trigger, whether a user deactivated it or it was deactivated after repeated failures.
+Activate a trigger, whether a user deactivated it or it was deactivated after repeated failures. Creator only.
 
+Its runs act as its creator, so only the creator restarts them.
 A deactivated scheduled trigger is scheduled again from now: runs missed while it was deactivated don't run. An
 active trigger is returned unchanged.
 

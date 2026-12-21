@@ -15,6 +15,8 @@ ConnectorErrorCode = Union[
         "connector_in_another_workspace",
         "connection_in_another_workspace",
         "shared_connector_urls_locked",
+        "service_account_share_not_supported",
+        "shared_credentials_ambiguous",
     ],
     UnrecognizedStr,
 ]

@@ -7,6 +7,7 @@ from .contentsearchfiltergroup import (
 )
 from .fieldsortinput import FieldSortInput, FieldSortInputTypedDict
 from .goalstatusfiltergroup import GoalStatusFilterGroup, GoalStatusFilterGroupTypedDict
+from .recordexecutionstatus import RecordExecutionStatus
 from .scorefiltergroup import ScoreFilterGroup, ScoreFilterGroupTypedDict
 from .scoresortinput import ScoreSortInput, ScoreSortInputTypedDict
 from mistralai.client.types import (
@@ -20,7 +21,7 @@ from mistralai.client.types import (
 )
 from mistralai.client.types.basemodel import current_filtered_dump
 from pydantic import Field, SerializeAsAny, model_serializer
-from typing import Union
+from typing import List, Union
 from typing_extensions import Annotated, NotRequired, TypeAliasType, TypedDict
 
 
@@ -37,6 +38,8 @@ class EvaluationRunRecordFilterInputTypedDict(TypedDict):
     output_filters: NotRequired[Nullable[ContentSearchFilterGroupTypedDict]]
     score_filters: NotRequired[Nullable[ScoreFilterGroupTypedDict]]
     goal_filters: NotRequired[Nullable[GoalStatusFilterGroupTypedDict]]
+    statuses: NotRequired[Nullable[List[RecordExecutionStatus]]]
+    r"""Keep records whose execution status is one of these values."""
     sort: NotRequired[Nullable[SortTypedDict]]
 
 
@@ -49,6 +52,9 @@ class EvaluationRunRecordFilterInput(BaseModel):
 
     goal_filters: OptionalNullable[GoalStatusFilterGroup] = UNSET
 
+    statuses: OptionalNullable[List[RecordExecutionStatus]] = UNSET
+    r"""Keep records whose execution status is one of these values."""
+
     sort: SerializeAsAny[OptionalNullable[Sort]] = UNSET
 
     @model_serializer(mode="wrap")
@@ -57,10 +63,24 @@ class EvaluationRunRecordFilterInput(BaseModel):
 
     def serialize_model(self, handler):
         optional_fields = set(
-            ["input_filters", "output_filters", "score_filters", "goal_filters", "sort"]
+            [
+                "input_filters",
+                "output_filters",
+                "score_filters",
+                "goal_filters",
+                "statuses",
+                "sort",
+            ]
         )
         nullable_fields = set(
-            ["input_filters", "output_filters", "score_filters", "goal_filters", "sort"]
+            [
+                "input_filters",
+                "output_filters",
+                "score_filters",
+                "goal_filters",
+                "statuses",
+                "sort",
+            ]
         )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()

@@ -1,6 +1,6 @@
 # ModerationRequestInputs
 
-Text to moderate.
+Text or content chunks to moderate: one input, or a batch of inputs.
 
 
 ## Supported Types
@@ -15,5 +15,17 @@ value: str = /* values here */
 
 ```python
 value: List[str] = /* values here */
+```
+
+### `List[models.ModerationContentChunk]`
+
+```python
+value: List[models.ModerationContentChunk] = /* values here */
+```
+
+### `List[List[models.ModerationContentChunk]]`
+
+```python
+value: List[List[models.ModerationContentChunk]] = /* values here */
 ```
 

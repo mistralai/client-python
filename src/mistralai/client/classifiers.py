@@ -29,7 +29,7 @@ class Classifiers(BaseSDK):
         r"""Moderations
 
         :param model: ID of the model to use.
-        :param inputs: Text to moderate.
+        :param inputs: Text or content chunks to moderate: one input, or a batch of inputs.
         :param metadata:
         :param queries: Named moderation queries to evaluate.
         :param retries: Override the default retry configuration for this method
@@ -54,7 +54,7 @@ class Classifiers(BaseSDK):
             model=model,
             metadata=utils.unmarshal(metadata, OptionalNullable[Dict[str, Any]]),
             queries=utils.unmarshal(queries, OptionalNullable[Dict[str, str]]),
-            inputs=utils.unmarshal(inputs, models.ModerationRequestInputs),
+            inputs=utils.get_pydantic_model(inputs, models.ModerationRequestInputs),
         )
 
         req = self._build_request(
@@ -136,7 +136,7 @@ class Classifiers(BaseSDK):
         r"""Moderations
 
         :param model: ID of the model to use.
-        :param inputs: Text to moderate.
+        :param inputs: Text or content chunks to moderate: one input, or a batch of inputs.
         :param metadata:
         :param queries: Named moderation queries to evaluate.
         :param retries: Override the default retry configuration for this method
@@ -161,7 +161,7 @@ class Classifiers(BaseSDK):
             model=model,
             metadata=utils.unmarshal(metadata, OptionalNullable[Dict[str, Any]]),
             queries=utils.unmarshal(queries, OptionalNullable[Dict[str, str]]),
-            inputs=utils.unmarshal(inputs, models.ModerationRequestInputs),
+            inputs=utils.get_pydantic_model(inputs, models.ModerationRequestInputs),
         )
 
         req = self._build_request_async(

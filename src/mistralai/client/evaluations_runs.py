@@ -1007,6 +1007,7 @@ class EvaluationsRuns(BaseSDK):
         goal_filters: OptionalNullable[
             Union[models.GoalStatusFilterGroup, models.GoalStatusFilterGroupTypedDict]
         ] = UNSET,
+        statuses: OptionalNullable[Iterable[models.RecordExecutionStatus]] = UNSET,
         sort: OptionalNullable[Union[models.Sort, models.SortTypedDict]] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1020,6 +1021,7 @@ class EvaluationsRuns(BaseSDK):
         :param output_filters:
         :param score_filters:
         :param goal_filters:
+        :param statuses: Keep records whose execution status is one of these values.
         :param sort:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1053,6 +1055,9 @@ class EvaluationsRuns(BaseSDK):
                 ),
                 goal_filters=utils.get_pydantic_model(
                     goal_filters, OptionalNullable[models.GoalStatusFilterGroup]
+                ),
+                statuses=utils.unmarshal(
+                    statuses, OptionalNullable[List[models.RecordExecutionStatus]]
                 ),
                 sort=utils.get_pydantic_model(sort, OptionalNullable[models.Sort]),
             ),
@@ -1150,6 +1155,7 @@ class EvaluationsRuns(BaseSDK):
         goal_filters: OptionalNullable[
             Union[models.GoalStatusFilterGroup, models.GoalStatusFilterGroupTypedDict]
         ] = UNSET,
+        statuses: OptionalNullable[Iterable[models.RecordExecutionStatus]] = UNSET,
         sort: OptionalNullable[Union[models.Sort, models.SortTypedDict]] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1163,6 +1169,7 @@ class EvaluationsRuns(BaseSDK):
         :param output_filters:
         :param score_filters:
         :param goal_filters:
+        :param statuses: Keep records whose execution status is one of these values.
         :param sort:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1196,6 +1203,9 @@ class EvaluationsRuns(BaseSDK):
                 ),
                 goal_filters=utils.get_pydantic_model(
                     goal_filters, OptionalNullable[models.GoalStatusFilterGroup]
+                ),
+                statuses=utils.unmarshal(
+                    statuses, OptionalNullable[List[models.RecordExecutionStatus]]
                 ),
                 sort=utils.get_pydantic_model(sort, OptionalNullable[models.Sort]),
             ),

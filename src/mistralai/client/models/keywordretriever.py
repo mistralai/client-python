@@ -58,7 +58,7 @@ class KeywordRetrieverTypedDict(TypedDict):
     """
 
     query: str
-    r"""The query string from which to match keywords: at most 20 whitespace-separated words."""
+    r"""The query string from which to match keywords: at most 20 words, punctuation separating words as spaces do."""
     top_k: NotRequired[int]
     type: Literal["keyword"]
     operator: NotRequired[Operator]
@@ -73,7 +73,7 @@ class KeywordRetriever(BaseModel):
     """
 
     query: str
-    r"""The query string from which to match keywords: at most 20 whitespace-separated words."""
+    r"""The query string from which to match keywords: at most 20 words, punctuation separating words as spaces do."""
 
     top_k: Optional[int] = 20
 

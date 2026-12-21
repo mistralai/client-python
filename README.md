@@ -671,6 +671,14 @@ print(res.choices[0].message.content)
 * [update_payload](docs/sdks/datasetsrecords/README.md#update_payload) - Update a dataset record payload
 * [update_properties](docs/sdks/datasetsrecords/README.md#update_properties) - Update dataset record properties
 
+### [Beta.Observability.Destinations](docs/sdks/destinations/README.md)
+
+* [create](docs/sdks/destinations/README.md#create) - Create a destination
+* [list](docs/sdks/destinations/README.md#list) - List destinations
+* [get](docs/sdks/destinations/README.md#get) - Get a destination
+* [update](docs/sdks/destinations/README.md#update) - Update a destination
+* [delete](docs/sdks/destinations/README.md#delete) - Delete a destination
+
 ### [Beta.Observability.Evaluations](docs/sdks/evaluations/README.md)
 
 * [create_pipeline](docs/sdks/evaluations/README.md#create_pipeline) - Create a pipeline
@@ -1187,6 +1195,10 @@ with Mistral(
         # Depending on the method different errors may be thrown
         if isinstance(e, errors.HTTPValidationError):
             print(e.data.detail)  # Optional[List[models.ValidationError]]
+            print(e.data.object)  # Optional[str]
+            print(e.data.message)  # Optional[str]
+            print(e.data.type)  # Optional[str]
+            print(e.data.code)  # Optional[models.HTTPValidationErrorCode]
 ```
 
 ### Error Classes
@@ -1204,12 +1216,12 @@ with Mistral(
 
 
 **Inherit from [`MistralError`](./src/mistralai/client/errors/mistralerror.py)**:
-* [`HTTPValidationError`](./src/mistralai/client/errors/httpvalidationerror.py): Status code `422`. Applicable to 197 of 316 methods.*
-* [`ObservabilityError`](./src/mistralai/client/errors/observabilityerror.py): Bad Request - Invalid request parameters or data. Applicable to 67 of 316 methods.*
-* [`ConnectorErrorResponse`](./src/mistralai/client/errors/connectorerrorresponse.py): Applicable to 4 of 316 methods.*
-* [`DocumentNotFoundResponseError`](./src/mistralai/client/errors/documentnotfoundresponseerror.py): The index holds no document with this id. Status code `404`. Applicable to 1 of 316 methods.*
-* [`IndexNotFoundResponseError`](./src/mistralai/client/errors/indexnotfoundresponseerror.py): The index does not exist, or the caller may not see it. Status code `404`. Applicable to 1 of 316 methods.*
-* [`IndexRefusedResponseError`](./src/mistralai/client/errors/indexrefusedresponseerror.py): The index refused the request; the detail says why. Applicable to 1 of 316 methods.*
+* [`HTTPValidationError`](./src/mistralai/client/errors/httpvalidationerror.py): Status code `422`. Applicable to 197 of 321 methods.*
+* [`ObservabilityError`](./src/mistralai/client/errors/observabilityerror.py): Bad Request - Invalid request parameters or data. Applicable to 72 of 321 methods.*
+* [`ConnectorErrorResponse`](./src/mistralai/client/errors/connectorerrorresponse.py): Applicable to 4 of 321 methods.*
+* [`DocumentNotFoundResponseError`](./src/mistralai/client/errors/documentnotfoundresponseerror.py): The index holds no document with this id. Status code `404`. Applicable to 1 of 321 methods.*
+* [`IndexNotFoundResponseError`](./src/mistralai/client/errors/indexnotfoundresponseerror.py): The index does not exist, or the caller may not see it. Status code `404`. Applicable to 1 of 321 methods.*
+* [`IndexRefusedResponseError`](./src/mistralai/client/errors/indexrefusedresponseerror.py): The index refused the request; the detail says why. Applicable to 1 of 321 methods.*
 * [`ResponseValidationError`](./src/mistralai/client/errors/responsevalidationerror.py): Type mismatch between the response data and the expected Pydantic model. Provides access to the Pydantic validation error via the `cause` attribute.
 
 </details>

@@ -1019,6 +1019,7 @@ class Triggers(BaseSDK):
 
         Deactivate a trigger: its events don't run its action, and its schedule doesn't run, until it is activated again.
 
+        Any workspace member who sees the trigger and holds the `activate_triggers` workspace permission may deactivate it.
         A trigger already deactivated is returned unchanged, including one deactivated after repeated failures.
 
         :param trigger_id:
@@ -1116,6 +1117,7 @@ class Triggers(BaseSDK):
 
         Deactivate a trigger: its events don't run its action, and its schedule doesn't run, until it is activated again.
 
+        Any workspace member who sees the trigger and holds the `activate_triggers` workspace permission may deactivate it.
         A trigger already deactivated is returned unchanged, including one deactivated after repeated failures.
 
         :param trigger_id:
@@ -1211,8 +1213,9 @@ class Triggers(BaseSDK):
     ) -> models.Trigger:
         r"""Activate Trigger
 
-        Activate a trigger, whether a user deactivated it or it was deactivated after repeated failures.
+        Activate a trigger, whether a user deactivated it or it was deactivated after repeated failures. Creator only.
 
+        Its runs act as its creator, so only the creator restarts them.
         A deactivated scheduled trigger is scheduled again from now: runs missed while it was deactivated don't run. An
         active trigger is returned unchanged.
 
@@ -1289,7 +1292,7 @@ class Triggers(BaseSDK):
                 errors.HTTPValidationErrorData, http_res
             )
             raise errors.HTTPValidationError(response_data, http_res)
-        if utils.match_response(http_res, ["409", "4XX"], "*"):
+        if utils.match_response(http_res, ["403", "409", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.SDKError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):
@@ -1309,8 +1312,9 @@ class Triggers(BaseSDK):
     ) -> models.Trigger:
         r"""Activate Trigger
 
-        Activate a trigger, whether a user deactivated it or it was deactivated after repeated failures.
+        Activate a trigger, whether a user deactivated it or it was deactivated after repeated failures. Creator only.
 
+        Its runs act as its creator, so only the creator restarts them.
         A deactivated scheduled trigger is scheduled again from now: runs missed while it was deactivated don't run. An
         active trigger is returned unchanged.
 
@@ -1387,7 +1391,7 @@ class Triggers(BaseSDK):
                 errors.HTTPValidationErrorData, http_res
             )
             raise errors.HTTPValidationError(response_data, http_res)
-        if utils.match_response(http_res, ["409", "4XX"], "*"):
+        if utils.match_response(http_res, ["403", "409", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.SDKError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):

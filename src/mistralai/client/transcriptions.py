@@ -20,6 +20,7 @@ class Transcriptions(BaseSDK):
         file_url: OptionalNullable[str] = UNSET,
         file_id: OptionalNullable[str] = UNSET,
         language: OptionalNullable[str] = UNSET,
+        languages: OptionalNullable[Iterable[str]] = UNSET,
         temperature: OptionalNullable[float] = UNSET,
         diarize: Optional[bool] = False,
         context_bias: Optional[Iterable[str]] = None,
@@ -37,6 +38,7 @@ class Transcriptions(BaseSDK):
         :param file_url: Url of a file to be transcribed
         :param file_id: ID of a file uploaded to /v1/files
         :param language: Language of the audio, e.g. 'en'. Providing the language can boost accuracy.
+        :param languages: BCP 47 language tags of the candidate languages when the audio is known to be in one of them. Exclusive with language.
         :param temperature:
         :param diarize:
         :param context_bias:
@@ -66,6 +68,7 @@ class Transcriptions(BaseSDK):
             file_url=file_url,
             file_id=file_id,
             language=language,
+            languages=utils.unmarshal(languages, OptionalNullable[List[str]]),
             temperature=temperature,
             diarize=diarize,
             context_bias=utils.unmarshal(context_bias, Optional[List[str]]),
@@ -141,6 +144,7 @@ class Transcriptions(BaseSDK):
         file_url: OptionalNullable[str] = UNSET,
         file_id: OptionalNullable[str] = UNSET,
         language: OptionalNullable[str] = UNSET,
+        languages: OptionalNullable[Iterable[str]] = UNSET,
         temperature: OptionalNullable[float] = UNSET,
         diarize: Optional[bool] = False,
         context_bias: Optional[Iterable[str]] = None,
@@ -158,6 +162,7 @@ class Transcriptions(BaseSDK):
         :param file_url: Url of a file to be transcribed
         :param file_id: ID of a file uploaded to /v1/files
         :param language: Language of the audio, e.g. 'en'. Providing the language can boost accuracy.
+        :param languages: BCP 47 language tags of the candidate languages when the audio is known to be in one of them. Exclusive with language.
         :param temperature:
         :param diarize:
         :param context_bias:
@@ -187,6 +192,7 @@ class Transcriptions(BaseSDK):
             file_url=file_url,
             file_id=file_id,
             language=language,
+            languages=utils.unmarshal(languages, OptionalNullable[List[str]]),
             temperature=temperature,
             diarize=diarize,
             context_bias=utils.unmarshal(context_bias, Optional[List[str]]),
@@ -262,6 +268,7 @@ class Transcriptions(BaseSDK):
         file_url: OptionalNullable[str] = UNSET,
         file_id: OptionalNullable[str] = UNSET,
         language: OptionalNullable[str] = UNSET,
+        languages: OptionalNullable[Iterable[str]] = UNSET,
         temperature: OptionalNullable[float] = UNSET,
         diarize: Optional[bool] = False,
         context_bias: Optional[Iterable[str]] = None,
@@ -279,6 +286,7 @@ class Transcriptions(BaseSDK):
         :param file_url: Url of a file to be transcribed
         :param file_id: ID of a file uploaded to /v1/files
         :param language: Language of the audio, e.g. 'en'. Providing the language can boost accuracy.
+        :param languages: BCP 47 language tags of the candidate languages when the audio is known to be in one of them. Exclusive with language.
         :param temperature:
         :param diarize:
         :param context_bias:
@@ -308,6 +316,7 @@ class Transcriptions(BaseSDK):
             file_url=file_url,
             file_id=file_id,
             language=language,
+            languages=utils.unmarshal(languages, OptionalNullable[List[str]]),
             temperature=temperature,
             diarize=diarize,
             context_bias=utils.unmarshal(context_bias, Optional[List[str]]),
@@ -395,6 +404,7 @@ class Transcriptions(BaseSDK):
         file_url: OptionalNullable[str] = UNSET,
         file_id: OptionalNullable[str] = UNSET,
         language: OptionalNullable[str] = UNSET,
+        languages: OptionalNullable[Iterable[str]] = UNSET,
         temperature: OptionalNullable[float] = UNSET,
         diarize: Optional[bool] = False,
         context_bias: Optional[Iterable[str]] = None,
@@ -412,6 +422,7 @@ class Transcriptions(BaseSDK):
         :param file_url: Url of a file to be transcribed
         :param file_id: ID of a file uploaded to /v1/files
         :param language: Language of the audio, e.g. 'en'. Providing the language can boost accuracy.
+        :param languages: BCP 47 language tags of the candidate languages when the audio is known to be in one of them. Exclusive with language.
         :param temperature:
         :param diarize:
         :param context_bias:
@@ -441,6 +452,7 @@ class Transcriptions(BaseSDK):
             file_url=file_url,
             file_id=file_id,
             language=language,
+            languages=utils.unmarshal(languages, OptionalNullable[List[str]]),
             temperature=temperature,
             diarize=diarize,
             context_bias=utils.unmarshal(context_bias, Optional[List[str]]),

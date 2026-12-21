@@ -27,6 +27,8 @@ class AuthenticationConfigurationTypedDict(TypedDict):
     status: NotRequired[Nullable[CredentialsStatusTypedDict]]
     is_default: NotRequired[bool]
     creator_id: NotRequired[Nullable[str]]
+    scopes_outdated: NotRequired[bool]
+    r"""The connector now requests OAuth2 scopes these credentials were not obtained with. Reconnecting obtains credentials for the current scopes."""
 
 
 class AuthenticationConfiguration(BaseModel):
@@ -44,12 +46,17 @@ class AuthenticationConfiguration(BaseModel):
 
     creator_id: OptionalNullable[str] = UNSET
 
+    scopes_outdated: Optional[bool] = False
+    r"""The connector now requests OAuth2 scopes these credentials were not obtained with. Reconnecting obtains credentials for the current scopes."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["title", "status", "is_default", "creator_id"])
+        optional_fields = set(
+            ["title", "status", "is_default", "creator_id", "scopes_outdated"]
+        )
         nullable_fields = set(["title", "status", "creator_id"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()

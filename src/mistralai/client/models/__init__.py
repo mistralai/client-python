@@ -23,6 +23,10 @@ if TYPE_CHECKING:
         ActivateTriggerV1TriggersTriggerIDActivatePostRequest,
         ActivateTriggerV1TriggersTriggerIDActivatePostRequestTypedDict,
     )
+    from .activerecordprogress import (
+        ActiveRecordProgress,
+        ActiveRecordProgressTypedDict,
+    )
     from .activitytaskcompletedattributesresponse import (
         ActivityTaskCompletedAttributesResponse,
         ActivityTaskCompletedAttributesResponseTypedDict,
@@ -902,6 +906,11 @@ if TYPE_CHECKING:
         CreateDeploymentRequest,
         CreateDeploymentRequestTypedDict,
     )
+    from .createdestinationrequest import (
+        CreateDestinationRequest,
+        CreateDestinationRequestProtocol,
+        CreateDestinationRequestTypedDict,
+    )
     from .createfileresponse import CreateFileResponse, CreateFileResponseTypedDict
     from .createhttpconnectorrequest import (
         CreateHTTPConnectorRequest,
@@ -1121,6 +1130,10 @@ if TYPE_CHECKING:
         DeleteDeploymentV1WorkflowsDeploymentsNameDeleteRequest,
         DeleteDeploymentV1WorkflowsDeploymentsNameDeleteRequestTypedDict,
     )
+    from .delete_destination_v1_observability_destinations_destination_id_deleteop import (
+        DeleteDestinationV1ObservabilityDestinationsDestinationIDDeleteRequest,
+        DeleteDestinationV1ObservabilityDestinationsDestinationIDDeleteRequestTypedDict,
+    )
     from .delete_documents_by_filter_v1_context_search_indexes_index_name_documents_delete_postop import (
         DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostRequest,
         DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostRequestTypedDict,
@@ -1284,6 +1297,11 @@ if TYPE_CHECKING:
         DeploymentWorkerSpecResponseTypedDict,
         UnknownBackendSpec,
     )
+    from .destinationsresponse import (
+        DestinationsResponse,
+        DestinationsResponseTypedDict,
+    )
+    from .destinationsscope import DestinationsScope
     from .detectiondefinitionv1 import (
         DetectionDefinitionV1,
         DetectionDefinitionV1TypedDict,
@@ -1314,6 +1332,7 @@ if TYPE_CHECKING:
         LocationTypedDict,
     )
     from .documentlibrarytool import DocumentLibraryTool, DocumentLibraryToolTypedDict
+    from .documentprocesserrorcode import DocumentProcessErrorCode
     from .documenttextcontent import DocumentTextContent, DocumentTextContentTypedDict
     from .documenturlchunk import DocumentURLChunk, DocumentURLChunkTypedDict
     from .edit_scorer_v1_observability_scorers_scorer_slug_patchop import (
@@ -1619,6 +1638,10 @@ if TYPE_CHECKING:
         GetDeploymentV1WorkflowsDeploymentsNameGetRequest,
         GetDeploymentV1WorkflowsDeploymentsNameGetRequestTypedDict,
     )
+    from .get_destination_v1_observability_destinations_destination_id_getop import (
+        GetDestinationV1ObservabilityDestinationsDestinationIDGetRequest,
+        GetDestinationV1ObservabilityDestinationsDestinationIDGetRequestTypedDict,
+    )
     from .get_evaluation_run_record_v2_v1_observability_evaluation_runs_v2_run_id_records_record_id_getop import (
         GetEvaluationRunRecordV2V1ObservabilityEvaluationRunsV2RunIDRecordsRecordIDGetRequest,
         GetEvaluationRunRecordV2V1ObservabilityEvaluationRunsV2RunIDRecordsRecordIDGetRequestTypedDict,
@@ -1908,6 +1931,10 @@ if TYPE_CHECKING:
     from .histogrambin import HistogramBin, HistogramBinTypedDict
     from .httpconnector import HTTPConnector, HTTPConnectorTypedDict
     from .httpstatus import HTTPStatus
+    from .httpvalidationerrorcode import (
+        HTTPValidationErrorCode,
+        HTTPValidationErrorCodeTypedDict,
+    )
     from .imagecontent import ImageContent, ImageContentTypedDict
     from .imagedetail import ImageDetail
     from .imagegenerationtool import ImageGenerationTool, ImageGenerationToolTypedDict
@@ -2148,6 +2175,10 @@ if TYPE_CHECKING:
         ListDeploymentsV1WorkflowsDeploymentsGetOrderBy,
         ListDeploymentsV1WorkflowsDeploymentsGetRequest,
         ListDeploymentsV1WorkflowsDeploymentsGetRequestTypedDict,
+    )
+    from .list_destinations_v1_observability_destinations_getop import (
+        ListDestinationsV1ObservabilityDestinationsGetRequest,
+        ListDestinationsV1ObservabilityDestinationsGetRequestTypedDict,
     )
     from .list_indexes_v1_context_search_indexes_getop import (
         ListIndexesV1ContextSearchIndexesGetRequest,
@@ -2433,6 +2464,10 @@ if TYPE_CHECKING:
         ModelListTypedDict,
         UnknownModelListData,
     )
+    from .moderationcontentchunk import (
+        ModerationContentChunk,
+        ModerationContentChunkTypedDict,
+    )
     from .moderationdefinitionv1 import (
         ModerationDefinitionV1,
         ModerationDefinitionV1TypedDict,
@@ -2513,6 +2548,11 @@ if TYPE_CHECKING:
     from .oauth2tokenauth import OAuth2TokenAuth, OAuth2TokenAuthTypedDict
     from .oauth2tokenendpointauthmethod import OAuth2TokenEndpointAuthMethod
     from .oauthmetadatasource import OAuthMetadataSource
+    from .observabilitydestination import (
+        ObservabilityDestination,
+        ObservabilityDestinationProtocol,
+        ObservabilityDestinationTypedDict,
+    )
     from .observabilityerrorcode import ObservabilityErrorCode
     from .observabilityerrordetail import (
         ObservabilityErrorDetail,
@@ -2618,6 +2658,10 @@ if TYPE_CHECKING:
     from .paginatedresultdatasetrecord import (
         PaginatedResultDatasetRecord,
         PaginatedResultDatasetRecordTypedDict,
+    )
+    from .paginatedresultdestination import (
+        PaginatedResultDestination,
+        PaginatedResultDestinationTypedDict,
     )
     from .paginatedresultevaluationrunrecordv2response import (
         PaginatedResultEvaluationRunRecordV2Response,
@@ -2873,6 +2917,10 @@ if TYPE_CHECKING:
         RealtimeTranscriptionInputAudioFlush,
         RealtimeTranscriptionInputAudioFlushTypedDict,
     )
+    from .realtimetranscriptioninputaudioflushnow import (
+        RealtimeTranscriptionInputAudioFlushNow,
+        RealtimeTranscriptionInputAudioFlushNowTypedDict,
+    )
     from .realtimetranscriptionsession import (
         RealtimeTranscriptionSession,
         RealtimeTranscriptionSessionTypedDict,
@@ -2894,6 +2942,7 @@ if TYPE_CHECKING:
         RealtimeTranscriptionSessionUpdatePayloadTypedDict,
     )
     from .reasoningeffort import ReasoningEffort
+    from .recordexecutionstatus import RecordExecutionStatus
     from .recordsortfield import RecordSortField
     from .referencechunk import (
         ReferenceChunk,
@@ -3249,6 +3298,7 @@ if TYPE_CHECKING:
     )
     from .runoptimizationref import RunOptimizationRef, RunOptimizationRefTypedDict
     from .runownershipfilter import RunOwnershipFilter, RunOwnershipFilterTypedDict
+    from .runprogresssnapshot import RunProgressSnapshot, RunProgressSnapshotTypedDict
     from .runprojectsummary import RunProjectSummary, RunProjectSummaryTypedDict
     from .runstatisticsresponse import (
         RunStatisticsResponse,
@@ -3814,6 +3864,10 @@ if TYPE_CHECKING:
         UnknownTranscriptionStreamEventsData,
     )
     from .transcriptionstreameventtypes import TranscriptionStreamEventTypes
+    from .transcriptionstreamflushdone import (
+        TranscriptionStreamFlushDone,
+        TranscriptionStreamFlushDoneTypedDict,
+    )
     from .transcriptionstreamlanguage import (
         TranscriptionStreamLanguage,
         TranscriptionStreamLanguageTypedDict,
@@ -3914,6 +3968,10 @@ if TYPE_CHECKING:
         UpdateDeploymentV1WorkflowsDeploymentsNamePatchRequest,
         UpdateDeploymentV1WorkflowsDeploymentsNamePatchRequestTypedDict,
     )
+    from .update_destination_v1_observability_destinations_destination_id_putop import (
+        UpdateDestinationV1ObservabilityDestinationsDestinationIDPutRequest,
+        UpdateDestinationV1ObservabilityDestinationsDestinationIDPutRequestTypedDict,
+    )
     from .update_document_v1_context_search_indexes_index_name_documents_document_id_patchop import (
         UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIDPatchRequest,
         UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIDPatchRequestTypedDict,
@@ -3976,6 +4034,11 @@ if TYPE_CHECKING:
     from .updatedeploymentrequest import (
         UpdateDeploymentRequest,
         UpdateDeploymentRequestTypedDict,
+    )
+    from .updatedestinationrequest import (
+        UpdateDestinationRequest,
+        UpdateDestinationRequestProtocol,
+        UpdateDestinationRequestTypedDict,
     )
     from .updatedocumentrequest import (
         Attributes,
@@ -4410,6 +4473,8 @@ __all__ = [
     "AcceptedDocumentResponseTypedDict",
     "ActivateTriggerV1TriggersTriggerIDActivatePostRequest",
     "ActivateTriggerV1TriggersTriggerIDActivatePostRequestTypedDict",
+    "ActiveRecordProgress",
+    "ActiveRecordProgressTypedDict",
     "ActivityTaskCompletedAttributesResponse",
     "ActivityTaskCompletedAttributesResponseTypedDict",
     "ActivityTaskCompletedResponse",
@@ -5002,6 +5067,9 @@ __all__ = [
     "CreateDeploymentArchiveRequestTypedDict",
     "CreateDeploymentRequest",
     "CreateDeploymentRequestTypedDict",
+    "CreateDestinationRequest",
+    "CreateDestinationRequestProtocol",
+    "CreateDestinationRequestTypedDict",
     "CreateFileResponse",
     "CreateFileResponseTypedDict",
     "CreateHTTPConnectorRequest",
@@ -5154,6 +5222,8 @@ __all__ = [
     "DeleteDatasetV1ObservabilityDatasetsDatasetIDDeleteRequestTypedDict",
     "DeleteDeploymentV1WorkflowsDeploymentsNameDeleteRequest",
     "DeleteDeploymentV1WorkflowsDeploymentsNameDeleteRequestTypedDict",
+    "DeleteDestinationV1ObservabilityDestinationsDestinationIDDeleteRequest",
+    "DeleteDestinationV1ObservabilityDestinationsDestinationIDDeleteRequestTypedDict",
     "DeleteDocumentsByFilterRequest",
     "DeleteDocumentsByFilterRequestFilter",
     "DeleteDocumentsByFilterRequestFilterTypedDict",
@@ -5245,6 +5315,9 @@ __all__ = [
     "DeploymentWorkerSpecResponseTypedDict",
     "Destination",
     "DestinationTypedDict",
+    "DestinationsResponse",
+    "DestinationsResponseTypedDict",
+    "DestinationsScope",
     "DetectionDefinitionV1",
     "DetectionDefinitionV1TypedDict",
     "DetectionFileRequest",
@@ -5266,6 +5339,7 @@ __all__ = [
     "DocumentFieldsTypedDict",
     "DocumentLibraryTool",
     "DocumentLibraryToolTypedDict",
+    "DocumentProcessErrorCode",
     "DocumentTextContent",
     "DocumentTextContentTypedDict",
     "DocumentTypedDict",
@@ -5484,6 +5558,8 @@ __all__ = [
     "GetDeploymentLogsRequestTypedDict",
     "GetDeploymentV1WorkflowsDeploymentsNameGetRequest",
     "GetDeploymentV1WorkflowsDeploymentsNameGetRequestTypedDict",
+    "GetDestinationV1ObservabilityDestinationsDestinationIDGetRequest",
+    "GetDestinationV1ObservabilityDestinationsDestinationIDGetRequestTypedDict",
     "GetEvaluationRunRecordV2V1ObservabilityEvaluationRunsV2RunIDRecordsRecordIDGetRequest",
     "GetEvaluationRunRecordV2V1ObservabilityEvaluationRunsV2RunIDRecordsRecordIDGetRequestTypedDict",
     "GetEvaluationRunV2V1ObservabilityEvaluationRunsV2RunIDGetRequest",
@@ -5673,6 +5749,8 @@ __all__ = [
     "HTTPConnector",
     "HTTPConnectorTypedDict",
     "HTTPStatus",
+    "HTTPValidationErrorCode",
+    "HTTPValidationErrorCodeTypedDict",
     "HangUpTool",
     "HangUpToolFiller",
     "HangUpToolFillerTypedDict",
@@ -5844,6 +5922,8 @@ __all__ = [
     "ListDeploymentsV1WorkflowsDeploymentsGetOrderBy",
     "ListDeploymentsV1WorkflowsDeploymentsGetRequest",
     "ListDeploymentsV1WorkflowsDeploymentsGetRequestTypedDict",
+    "ListDestinationsV1ObservabilityDestinationsGetRequest",
+    "ListDestinationsV1ObservabilityDestinationsGetRequestTypedDict",
     "ListDocumentsResponse",
     "ListDocumentsResponseTypedDict",
     "ListEvaluationRunRecordsResponse",
@@ -6042,6 +6122,8 @@ __all__ = [
     "ModelListData",
     "ModelListDataTypedDict",
     "ModelListTypedDict",
+    "ModerationContentChunk",
+    "ModerationContentChunkTypedDict",
     "ModerationDefinitionV1",
     "ModerationDefinitionV1TypedDict",
     "ModerationLLMAction",
@@ -6155,6 +6237,9 @@ __all__ = [
     "OTLPDestinationTypedDict",
     "Oauth2MetadataSecrets",
     "Oauth2MetadataSecretsTypedDict",
+    "ObservabilityDestination",
+    "ObservabilityDestinationProtocol",
+    "ObservabilityDestinationTypedDict",
     "ObservabilityErrorCode",
     "ObservabilityErrorDetail",
     "ObservabilityErrorDetailTypedDict",
@@ -6207,6 +6292,8 @@ __all__ = [
     "PaginatedResultDatasetPreviewTypedDict",
     "PaginatedResultDatasetRecord",
     "PaginatedResultDatasetRecordTypedDict",
+    "PaginatedResultDestination",
+    "PaginatedResultDestinationTypedDict",
     "PaginatedResultEvaluationRunRecordV2Response",
     "PaginatedResultEvaluationRunRecordV2ResponseTypedDict",
     "PaginatedResultEvaluationRunV2Response",
@@ -6386,6 +6473,8 @@ __all__ = [
     "RealtimeTranscriptionInputAudioEnd",
     "RealtimeTranscriptionInputAudioEndTypedDict",
     "RealtimeTranscriptionInputAudioFlush",
+    "RealtimeTranscriptionInputAudioFlushNow",
+    "RealtimeTranscriptionInputAudioFlushNowTypedDict",
     "RealtimeTranscriptionInputAudioFlushTypedDict",
     "RealtimeTranscriptionSession",
     "RealtimeTranscriptionSessionCreated",
@@ -6398,6 +6487,7 @@ __all__ = [
     "RealtimeTranscriptionSessionUpdated",
     "RealtimeTranscriptionSessionUpdatedTypedDict",
     "ReasoningEffort",
+    "RecordExecutionStatus",
     "RecordSortField",
     "ReferenceChunk",
     "ReferenceChunkTypedDict",
@@ -6666,6 +6756,8 @@ __all__ = [
     "RunOptimizationRefTypedDict",
     "RunOwnershipFilter",
     "RunOwnershipFilterTypedDict",
+    "RunProgressSnapshot",
+    "RunProgressSnapshotTypedDict",
     "RunProjectSummary",
     "RunProjectSummaryTypedDict",
     "RunStatisticsResponse",
@@ -7119,6 +7211,8 @@ __all__ = [
     "TranscriptionStreamEventsData",
     "TranscriptionStreamEventsDataTypedDict",
     "TranscriptionStreamEventsTypedDict",
+    "TranscriptionStreamFlushDone",
+    "TranscriptionStreamFlushDoneTypedDict",
     "TranscriptionStreamLanguage",
     "TranscriptionStreamLanguageTypedDict",
     "TranscriptionStreamSegmentDelta",
@@ -7238,6 +7332,11 @@ __all__ = [
     "UpdateDeploymentRequestTypedDict",
     "UpdateDeploymentV1WorkflowsDeploymentsNamePatchRequest",
     "UpdateDeploymentV1WorkflowsDeploymentsNamePatchRequestTypedDict",
+    "UpdateDestinationRequest",
+    "UpdateDestinationRequestProtocol",
+    "UpdateDestinationRequestTypedDict",
+    "UpdateDestinationV1ObservabilityDestinationsDestinationIDPutRequest",
+    "UpdateDestinationV1ObservabilityDestinationsDestinationIDPutRequestTypedDict",
     "UpdateDocumentRequest",
     "UpdateDocumentRequestTypedDict",
     "UpdateDocumentResponse",
@@ -7535,6 +7634,8 @@ _dynamic_imports: dict[str, str] = {
     "AcceptedDocumentResponseTypedDict": ".accepteddocumentresponse",
     "ActivateTriggerV1TriggersTriggerIDActivatePostRequest": ".activate_trigger_v1_triggers_trigger_id_activate_postop",
     "ActivateTriggerV1TriggersTriggerIDActivatePostRequestTypedDict": ".activate_trigger_v1_triggers_trigger_id_activate_postop",
+    "ActiveRecordProgress": ".activerecordprogress",
+    "ActiveRecordProgressTypedDict": ".activerecordprogress",
     "ActivityTaskCompletedAttributesResponse": ".activitytaskcompletedattributesresponse",
     "ActivityTaskCompletedAttributesResponseTypedDict": ".activitytaskcompletedattributesresponse",
     "ActivityTaskCompletedResponse": ".activitytaskcompletedresponse",
@@ -8129,6 +8230,9 @@ _dynamic_imports: dict[str, str] = {
     "CreateDeploymentArchiveRequestTypedDict": ".createdeploymentarchiverequest",
     "CreateDeploymentRequest": ".createdeploymentrequest",
     "CreateDeploymentRequestTypedDict": ".createdeploymentrequest",
+    "CreateDestinationRequest": ".createdestinationrequest",
+    "CreateDestinationRequestProtocol": ".createdestinationrequest",
+    "CreateDestinationRequestTypedDict": ".createdestinationrequest",
     "CreateFileResponse": ".createfileresponse",
     "CreateFileResponseTypedDict": ".createfileresponse",
     "CreateHTTPConnectorRequest": ".createhttpconnectorrequest",
@@ -8300,6 +8404,8 @@ _dynamic_imports: dict[str, str] = {
     "DeleteDatasetV1ObservabilityDatasetsDatasetIDDeleteRequestTypedDict": ".delete_dataset_v1_observability_datasets_dataset_id_deleteop",
     "DeleteDeploymentV1WorkflowsDeploymentsNameDeleteRequest": ".delete_deployment_v1_workflows_deployments_name_deleteop",
     "DeleteDeploymentV1WorkflowsDeploymentsNameDeleteRequestTypedDict": ".delete_deployment_v1_workflows_deployments_name_deleteop",
+    "DeleteDestinationV1ObservabilityDestinationsDestinationIDDeleteRequest": ".delete_destination_v1_observability_destinations_destination_id_deleteop",
+    "DeleteDestinationV1ObservabilityDestinationsDestinationIDDeleteRequestTypedDict": ".delete_destination_v1_observability_destinations_destination_id_deleteop",
     "DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostRequest": ".delete_documents_by_filter_v1_context_search_indexes_index_name_documents_delete_postop",
     "DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostRequestTypedDict": ".delete_documents_by_filter_v1_context_search_indexes_index_name_documents_delete_postop",
     "DeleteDocumentsV1ContextSearchIndexesIndexNameDocumentsDeleteRequest": ".delete_documents_v1_context_search_indexes_index_name_documents_deleteop",
@@ -8395,6 +8501,9 @@ _dynamic_imports: dict[str, str] = {
     "DeploymentWorkerSpecResponse": ".deploymentworkerspecresponse",
     "DeploymentWorkerSpecResponseTypedDict": ".deploymentworkerspecresponse",
     "UnknownBackendSpec": ".deploymentworkerspecresponse",
+    "DestinationsResponse": ".destinationsresponse",
+    "DestinationsResponseTypedDict": ".destinationsresponse",
+    "DestinationsScope": ".destinationsscope",
     "DetectionDefinitionV1": ".detectiondefinitionv1",
     "DetectionDefinitionV1TypedDict": ".detectiondefinitionv1",
     "DetectionPattern": ".detectionpattern",
@@ -8419,6 +8528,7 @@ _dynamic_imports: dict[str, str] = {
     "LocationTypedDict": ".documentfielderrorresponse",
     "DocumentLibraryTool": ".documentlibrarytool",
     "DocumentLibraryToolTypedDict": ".documentlibrarytool",
+    "DocumentProcessErrorCode": ".documentprocesserrorcode",
     "DocumentTextContent": ".documenttextcontent",
     "DocumentTextContentTypedDict": ".documenttextcontent",
     "DocumentURLChunk": ".documenturlchunk",
@@ -8640,6 +8750,8 @@ _dynamic_imports: dict[str, str] = {
     "GetDeploymentLogsRequestTypedDict": ".get_deployment_logsop",
     "GetDeploymentV1WorkflowsDeploymentsNameGetRequest": ".get_deployment_v1_workflows_deployments_name_getop",
     "GetDeploymentV1WorkflowsDeploymentsNameGetRequestTypedDict": ".get_deployment_v1_workflows_deployments_name_getop",
+    "GetDestinationV1ObservabilityDestinationsDestinationIDGetRequest": ".get_destination_v1_observability_destinations_destination_id_getop",
+    "GetDestinationV1ObservabilityDestinationsDestinationIDGetRequestTypedDict": ".get_destination_v1_observability_destinations_destination_id_getop",
     "GetEvaluationRunRecordV2V1ObservabilityEvaluationRunsV2RunIDRecordsRecordIDGetRequest": ".get_evaluation_run_record_v2_v1_observability_evaluation_runs_v2_run_id_records_record_id_getop",
     "GetEvaluationRunRecordV2V1ObservabilityEvaluationRunsV2RunIDRecordsRecordIDGetRequestTypedDict": ".get_evaluation_run_record_v2_v1_observability_evaluation_runs_v2_run_id_records_record_id_getop",
     "GetEvaluationRunV2V1ObservabilityEvaluationRunsV2RunIDGetRequest": ".get_evaluation_run_v2_v1_observability_evaluation_runs_v2_run_id_getop",
@@ -8839,6 +8951,8 @@ _dynamic_imports: dict[str, str] = {
     "HTTPConnector": ".httpconnector",
     "HTTPConnectorTypedDict": ".httpconnector",
     "HTTPStatus": ".httpstatus",
+    "HTTPValidationErrorCode": ".httpvalidationerrorcode",
+    "HTTPValidationErrorCodeTypedDict": ".httpvalidationerrorcode",
     "ImageContent": ".imagecontent",
     "ImageContentTypedDict": ".imagecontent",
     "ImageDetail": ".imagedetail",
@@ -9003,6 +9117,8 @@ _dynamic_imports: dict[str, str] = {
     "ListDeploymentsV1WorkflowsDeploymentsGetOrderBy": ".list_deployments_v1_workflows_deployments_getop",
     "ListDeploymentsV1WorkflowsDeploymentsGetRequest": ".list_deployments_v1_workflows_deployments_getop",
     "ListDeploymentsV1WorkflowsDeploymentsGetRequestTypedDict": ".list_deployments_v1_workflows_deployments_getop",
+    "ListDestinationsV1ObservabilityDestinationsGetRequest": ".list_destinations_v1_observability_destinations_getop",
+    "ListDestinationsV1ObservabilityDestinationsGetRequestTypedDict": ".list_destinations_v1_observability_destinations_getop",
     "ListIndexesV1ContextSearchIndexesGetRequest": ".list_indexes_v1_context_search_indexes_getop",
     "ListIndexesV1ContextSearchIndexesGetRequestTypedDict": ".list_indexes_v1_context_search_indexes_getop",
     "ListIndexesV1ContextSearchIndexesGetResponse": ".list_indexes_v1_context_search_indexes_getop",
@@ -9215,6 +9331,8 @@ _dynamic_imports: dict[str, str] = {
     "ModelListDataTypedDict": ".modellist",
     "ModelListTypedDict": ".modellist",
     "UnknownModelListData": ".modellist",
+    "ModerationContentChunk": ".moderationcontentchunk",
+    "ModerationContentChunkTypedDict": ".moderationcontentchunk",
     "ModerationDefinitionV1": ".moderationdefinitionv1",
     "ModerationDefinitionV1TypedDict": ".moderationdefinitionv1",
     "ModerationLLMAction": ".moderationllmaction",
@@ -9275,6 +9393,9 @@ _dynamic_imports: dict[str, str] = {
     "OAuth2TokenAuthTypedDict": ".oauth2tokenauth",
     "OAuth2TokenEndpointAuthMethod": ".oauth2tokenendpointauthmethod",
     "OAuthMetadataSource": ".oauthmetadatasource",
+    "ObservabilityDestination": ".observabilitydestination",
+    "ObservabilityDestinationProtocol": ".observabilitydestination",
+    "ObservabilityDestinationTypedDict": ".observabilitydestination",
     "ObservabilityErrorCode": ".observabilityerrorcode",
     "ObservabilityErrorDetail": ".observabilityerrordetail",
     "ObservabilityErrorDetailTypedDict": ".observabilityerrordetail",
@@ -9376,6 +9497,8 @@ _dynamic_imports: dict[str, str] = {
     "PaginatedResultDatasetPreviewTypedDict": ".paginatedresultdatasetpreview",
     "PaginatedResultDatasetRecord": ".paginatedresultdatasetrecord",
     "PaginatedResultDatasetRecordTypedDict": ".paginatedresultdatasetrecord",
+    "PaginatedResultDestination": ".paginatedresultdestination",
+    "PaginatedResultDestinationTypedDict": ".paginatedresultdestination",
     "PaginatedResultEvaluationRunRecordV2Response": ".paginatedresultevaluationrunrecordv2response",
     "PaginatedResultEvaluationRunRecordV2ResponseTypedDict": ".paginatedresultevaluationrunrecordv2response",
     "PaginatedResultEvaluationRunV2Response": ".paginatedresultevaluationrunv2response",
@@ -9556,6 +9679,8 @@ _dynamic_imports: dict[str, str] = {
     "RealtimeTranscriptionInputAudioEndTypedDict": ".realtimetranscriptioninputaudioend",
     "RealtimeTranscriptionInputAudioFlush": ".realtimetranscriptioninputaudioflush",
     "RealtimeTranscriptionInputAudioFlushTypedDict": ".realtimetranscriptioninputaudioflush",
+    "RealtimeTranscriptionInputAudioFlushNow": ".realtimetranscriptioninputaudioflushnow",
+    "RealtimeTranscriptionInputAudioFlushNowTypedDict": ".realtimetranscriptioninputaudioflushnow",
     "RealtimeTranscriptionSession": ".realtimetranscriptionsession",
     "RealtimeTranscriptionSessionTypedDict": ".realtimetranscriptionsession",
     "RealtimeTranscriptionSessionCreated": ".realtimetranscriptionsessioncreated",
@@ -9567,6 +9692,7 @@ _dynamic_imports: dict[str, str] = {
     "RealtimeTranscriptionSessionUpdatePayload": ".realtimetranscriptionsessionupdatepayload",
     "RealtimeTranscriptionSessionUpdatePayloadTypedDict": ".realtimetranscriptionsessionupdatepayload",
     "ReasoningEffort": ".reasoningeffort",
+    "RecordExecutionStatus": ".recordexecutionstatus",
     "RecordSortField": ".recordsortfield",
     "ReferenceChunk": ".referencechunk",
     "ReferenceChunkTypedDict": ".referencechunk",
@@ -9810,6 +9936,8 @@ _dynamic_imports: dict[str, str] = {
     "RunOptimizationRefTypedDict": ".runoptimizationref",
     "RunOwnershipFilter": ".runownershipfilter",
     "RunOwnershipFilterTypedDict": ".runownershipfilter",
+    "RunProgressSnapshot": ".runprogresssnapshot",
+    "RunProgressSnapshotTypedDict": ".runprogresssnapshot",
     "RunProjectSummary": ".runprojectsummary",
     "RunProjectSummaryTypedDict": ".runprojectsummary",
     "RunStatisticsResponse": ".runstatisticsresponse",
@@ -10260,6 +10388,8 @@ _dynamic_imports: dict[str, str] = {
     "TranscriptionStreamEventsTypedDict": ".transcriptionstreamevents",
     "UnknownTranscriptionStreamEventsData": ".transcriptionstreamevents",
     "TranscriptionStreamEventTypes": ".transcriptionstreameventtypes",
+    "TranscriptionStreamFlushDone": ".transcriptionstreamflushdone",
+    "TranscriptionStreamFlushDoneTypedDict": ".transcriptionstreamflushdone",
     "TranscriptionStreamLanguage": ".transcriptionstreamlanguage",
     "TranscriptionStreamLanguageTypedDict": ".transcriptionstreamlanguage",
     "TranscriptionStreamSegmentDelta": ".transcriptionstreamsegmentdelta",
@@ -10328,6 +10458,8 @@ _dynamic_imports: dict[str, str] = {
     "UpdateDatasetV1ObservabilityDatasetsDatasetIDPatchRequestTypedDict": ".update_dataset_v1_observability_datasets_dataset_id_patchop",
     "UpdateDeploymentV1WorkflowsDeploymentsNamePatchRequest": ".update_deployment_v1_workflows_deployments_name_patchop",
     "UpdateDeploymentV1WorkflowsDeploymentsNamePatchRequestTypedDict": ".update_deployment_v1_workflows_deployments_name_patchop",
+    "UpdateDestinationV1ObservabilityDestinationsDestinationIDPutRequest": ".update_destination_v1_observability_destinations_destination_id_putop",
+    "UpdateDestinationV1ObservabilityDestinationsDestinationIDPutRequestTypedDict": ".update_destination_v1_observability_destinations_destination_id_putop",
     "UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIDPatchRequest": ".update_document_v1_context_search_indexes_index_name_documents_document_id_patchop",
     "UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIDPatchRequestTypedDict": ".update_document_v1_context_search_indexes_index_name_documents_document_id_patchop",
     "UpdateIndexV1ContextSearchIndexesIndexNamePutRequest": ".update_index_v1_context_search_indexes_index_name_putop",
@@ -10362,6 +10494,9 @@ _dynamic_imports: dict[str, str] = {
     "UpdateDefinitionTypedDict": ".updatedefinition",
     "UpdateDeploymentRequest": ".updatedeploymentrequest",
     "UpdateDeploymentRequestTypedDict": ".updatedeploymentrequest",
+    "UpdateDestinationRequest": ".updatedestinationrequest",
+    "UpdateDestinationRequestProtocol": ".updatedestinationrequest",
+    "UpdateDestinationRequestTypedDict": ".updatedestinationrequest",
     "Attributes": ".updatedocumentrequest",
     "AttributesTypedDict": ".updatedocumentrequest",
     "UpdateDocumentRequest": ".updatedocumentrequest",

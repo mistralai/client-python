@@ -239,6 +239,7 @@ class TestRealtimeSpeech(unittest.IsolatedAsyncioTestCase):
             connect_mock.call_args.args[0],
             "wss://example.com/v1/audio/speech/realtime?model=voxtral-mini-tts-3",
         )
+        self.assertIsNone(connect_mock.call_args.kwargs["compression"])
         self.assertEqual(
             ws.sent,
             [
