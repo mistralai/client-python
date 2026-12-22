@@ -157,6 +157,7 @@ class RealtimeSpeechConnection:
         self,
         *,
         voice_id: Optional[str] = None,
+        voice_locale: Optional[str] = None,
         ref_audio: Optional[str] = None,
         response_format: Optional[SpeechOutputFormat] = None,
         streaming_mode: Optional[RealtimeSpeechStreamingMode] = None,
@@ -170,6 +171,7 @@ class RealtimeSpeechConnection:
 
         fields = {
             "voice": voice_id,
+            "voice_locale": voice_locale,
             "ref_audio": ref_audio,
             "response_format": response_format,
             "streaming_mode": streaming_mode,
@@ -259,6 +261,7 @@ class RealtimeSpeech:
         model: str,
         *,
         voice_id: Optional[str] = None,
+        voice_locale: Optional[str] = None,
         ref_audio: Optional[str] = None,
         response_format: Optional[SpeechOutputFormat] = None,
         streaming_mode: Optional[RealtimeSpeechStreamingMode] = None,
@@ -332,6 +335,7 @@ class RealtimeSpeech:
 
             session_fields = (
                 voice_id,
+                voice_locale,
                 ref_audio,
                 response_format,
                 streaming_mode,
@@ -343,6 +347,7 @@ class RealtimeSpeech:
             if any(value is not None for value in session_fields):
                 await connection.update_session(
                     voice_id=voice_id,
+                    voice_locale=voice_locale,
                     ref_audio=ref_audio,
                     response_format=response_format,
                     streaming_mode=streaming_mode,
@@ -369,6 +374,7 @@ class RealtimeSpeech:
         model: str,
         *,
         voice_id: Optional[str] = None,
+        voice_locale: Optional[str] = None,
         ref_audio: Optional[str] = None,
         response_format: Optional[SpeechOutputFormat] = None,
         streaming_mode: Optional[RealtimeSpeechStreamingMode] = None,
@@ -383,6 +389,7 @@ class RealtimeSpeech:
         async with await self.connect(
             model,
             voice_id=voice_id,
+            voice_locale=voice_locale,
             ref_audio=ref_audio,
             response_format=response_format,
             streaming_mode=streaming_mode,

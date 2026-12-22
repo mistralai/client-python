@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from functools import lru_cache
-from importlib import import_module
 from types import ModuleType
 
 from pydantic import TypeAdapter, ValidationError
@@ -15,6 +14,13 @@ from mistralai.extra.workflows.encoding.config import (
 )
 
 _ALGORITHM_CONFIG_ADAPTER: TypeAdapter[AlgorithmConfig] = TypeAdapter(AlgorithmConfig)
+
+try:
+    import zstandard as _zstandard_mod
+
+    _zstandard: ModuleType | None = _zstandard_mod
+except ImportError:
+    _zstandard = None
 
 
 class Compressor(ABC):
@@ -31,12 +37,11 @@ class Compressor(ABC):
 
 
 def _require_zstandard() -> ModuleType:
-    try:
-        return import_module("zstandard")
-    except ImportError:
+    if _zstandard is None:
         raise WorkflowPayloadCompressionException(
             "Payload compression requires installing mistralai[workflow_payload_compression]"
-        ) from None
+        )
+    return _zstandard
 
 
 class ZstdCompressor(Compressor):

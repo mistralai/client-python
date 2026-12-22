@@ -9,6 +9,7 @@ ServiceAccountKind = Union[
     Literal[
         "service",
         "agent",
+        "app",
     ],
     UnrecognizedStr,
 ]

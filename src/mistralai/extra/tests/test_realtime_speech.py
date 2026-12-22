@@ -168,6 +168,19 @@ class TestConnection(unittest.IsolatedAsyncioTestCase):
             ],
         )
 
+    async def test_update_session_sends_voice_locale(self) -> None:
+        ws = FakeWebSocket()
+        await _connection(ws).update_session(voice_id="my-voice", voice_locale="fr")
+        self.assertEqual(
+            ws.sent,
+            [
+                {
+                    "type": "session.update",
+                    "session": {"voice": "my-voice", "voice_locale": "fr"},
+                }
+            ],
+        )
+
     async def test_update_session_sends_phoneme_hints(self) -> None:
         ws = FakeWebSocket()
         await _connection(ws).update_session(phoneme_hints={"Dab": ["d", "a", "b"]})
