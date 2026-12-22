@@ -36,6 +36,8 @@ class RealtimeSpeechSessionUpdatePayloadTypedDict(TypedDict):
     r"""Pronunciation hints mapping a (case-sensitive) word to its ordered list of IPA phones. Replaces the current hints; an empty object clears them."""
     language: NotRequired[Nullable[str]]
     r"""Base language code to force the spoken language (for example 'en', 'hi', 'fr', 'zh', 'yue'). Must be supported by the target model."""
+    voice_locale: NotRequired[Nullable[str]]
+    r"""Speak a custom professional voice localized to this language or accent, e.g. 'fr', 'en_gb'. Falls back to the voice's own profile when it has not been localized to it."""
 
 
 class RealtimeSpeechSessionUpdatePayload(BaseModel):
@@ -63,6 +65,9 @@ class RealtimeSpeechSessionUpdatePayload(BaseModel):
     language: OptionalNullable[str] = UNSET
     r"""Base language code to force the spoken language (for example 'en', 'hi', 'fr', 'zh', 'yue'). Must be supported by the target model."""
 
+    voice_locale: OptionalNullable[str] = UNSET
+    r"""Speak a custom professional voice localized to this language or accent, e.g. 'fr', 'en_gb'. Falls back to the voice's own profile when it has not been localized to it."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -78,6 +83,7 @@ class RealtimeSpeechSessionUpdatePayload(BaseModel):
                 "watermarking",
                 "phoneme_hints",
                 "language",
+                "voice_locale",
             ]
         )
         nullable_fields = set(
@@ -90,6 +96,7 @@ class RealtimeSpeechSessionUpdatePayload(BaseModel):
                 "watermarking",
                 "phoneme_hints",
                 "language",
+                "voice_locale",
             ]
         )
         exclude_none = current_exclude_none()

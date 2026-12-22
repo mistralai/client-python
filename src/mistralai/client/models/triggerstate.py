@@ -10,6 +10,7 @@ TriggerState = Union[
         "active",
         "deactivated_by_user",
         "deactivated_after_repeated_failures",
+        "deactivated_by_mistral",
     ],
     UnrecognizedStr,
 ]

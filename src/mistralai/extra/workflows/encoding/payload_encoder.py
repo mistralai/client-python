@@ -4,7 +4,6 @@ import base64
 import functools
 import hashlib
 import hmac
-from importlib import import_module
 import json
 import logging
 import os
@@ -40,6 +39,7 @@ from mistralai.extra.workflows.encoding.config import (
     WorkflowEncodingConfig,
 )
 from mistralai.extra.workflows.encoding.payload_compressor import (
+    Compressor,
     build_compressor,
     compressor_from_config,
 )
@@ -80,13 +80,20 @@ class OffloadedPayloadData(BaseModel):
     key: str
 
 
+try:
+    import msgpack as _msgpack_mod
+
+    _msgpack: ModuleType | None = _msgpack_mod
+except ImportError:
+    _msgpack = None
+
+
 def _require_msgpack() -> ModuleType:
-    try:
-        return import_module("msgpack")
-    except ImportError:
+    if _msgpack is None:
         raise WorkflowPayloadCompressionException(
             "Payload compression requires installing mistralai[workflow_payload_compression]"
-        ) from None
+        )
+    return _msgpack
 
 
 class CompressedPayloadData(BaseModel):
@@ -141,6 +148,14 @@ class PayloadEncoder:
 
     BLOB_STORAGE_KEY_PREFIX = "temporal-payload"
     _NONCE_SIZE = 12
+    _TAG_SIZE = 16
+    _ENCRYPTED_OVERHEAD = _NONCE_SIZE + _TAG_SIZE
+    # Conservative margin covering random AES-GCM ciphertext compression variance
+    # when PARTIAL encryption substitutes deterministic placeholder bytes before
+    # compression: scales with encrypted field count, added to inline upper-bound
+    # estimates and subtracted from the offloading cutoff.
+    _PARTIAL_COMPRESSED_VARIANCE_MARGIN = 4096
+    _PARTIAL_COMPRESSED_PER_FIELD_MARGIN = 4
     # Domain separation for the blob-name key derived from the encryption key.
     # The TS client must use the exact same value.
     _BLOB_KEY_HKDF_INFO = b"mistralai-workflows/blob-key/v1"
@@ -367,6 +382,37 @@ class PayloadEncoder:
 
         return json.dumps(obj).encode(), len(encrypted_fields) > 0
 
+    def _simulate_partially_encrypt_fields(self, data: bytes) -> tuple[bytes, int]:
+        if not self._may_hold_encrypted_fields(data):
+            return data, 0
+        try:
+            obj = json.loads(data)
+        except json.decoder.JSONDecodeError:
+            return data, 0
+
+        payload_seed = hashlib.blake2b(data, digest_size=16).digest()
+        encrypted_fields = self._extract_encrypted_fields(obj)
+        for index, encrypted_field in enumerate(encrypted_fields):
+            cipher_len = (
+                len(encrypted_field["data"].encode()) + self._ENCRYPTED_OVERHEAD
+            )
+            placeholder = hashlib.shake_128(
+                payload_seed + index.to_bytes(8, "big")
+            ).digest(cipher_len)
+            encrypted_field["data"] = base64.b64encode(placeholder).decode()
+
+        serialized = json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+        return serialized.encode("utf-8", "backslashreplace"), len(encrypted_fields)
+
+    def _compress_with(self, data: bytes, compressor: Compressor) -> tuple[bytes, bool]:
+        compressed = compressor.compress(data)
+        if len(compressed) >= len(data):
+            return data, False
+        compressed_payload = CompressedPayloadData.from_payload(
+            compressed, compressor.algorithm_config
+        )
+        return compressed_payload.to_msgpack(), True
+
     def _compress(self, data: bytes) -> tuple[bytes, bool]:
         if (
             self.compression_config is None
@@ -377,13 +423,111 @@ class PayloadEncoder:
             "This should never be reached: compression is enabled in config "
             "but PayloadEncoder.__init__ did not build a compressor"
         )
-        compressed = self.compressor.compress(data)
-        if len(compressed) >= len(data):
-            return data, False
-        compressed_payload = CompressedPayloadData.from_payload(
-            compressed, self.compressor.algorithm_config
+        return self._compress_with(data, self.compressor)
+
+    def estimate_encoded_payload_size(
+        self,
+        data: Union[bytes, str],
+        context: Optional[WorkflowContext] = None,
+        *,
+        allow_offloading: bool = True,
+        force_offload: bool = False,
+    ) -> tuple[int, list[EncodedPayloadOptions]]:
+        """Deterministically estimate the encoded byte size and options without I/O.
+
+        Returns an exact byte count when no encryption is configured, for FULL
+        encryption, for PARTIAL payloads below the compression threshold, and
+        for offloaded payloads. When PARTIAL encryption seals at least one field
+        and compression is attempted, applies an empirical conservative variance
+        margin (returning ``max(inline_bound, offloaded_size)`` near the offload
+        cutoff) and reports ``EncodedPayloadOptions.OFFLOADED`` only once the
+        estimated size clears the cutoff beyond that margin;
+        ``EncodedPayloadOptions.COMPRESSED`` is provisional right at the
+        compression benefit cutoff. Uses no random nonces, never mutates
+        ``self.compressor``, performs no lazy imports or I/O, and is safe inside
+        deterministic workflow replay code. Replay stability of compressed sizes
+        assumes a pinned ``zstandard``/``libzstd`` version and compression
+        config.
+
+        Runs synchronously and performs a full JSON serialization (when PARTIAL
+        encryption is active) and compression pass at the configured compression
+        level when compression applies. Callers should avoid estimating large
+        payloads under high compression levels (e.g. zstd level >= 19) in
+        latency-sensitive or deadlock-guarded workflow code.
+        """
+        if isinstance(data, str):
+            data = data.encode()
+
+        encoding_options: list[EncodedPayloadOptions] = []
+        full_encryption = (
+            self.encryption_config is not None
+            and self.encryption_config.mode == PayloadEncryptionMode.FULL
         )
-        return compressed_payload.to_msgpack(), True
+
+        encrypted_field_count = 0
+        if (
+            self.encryption_config is not None
+            and self.encryption_config.mode == PayloadEncryptionMode.PARTIAL
+        ):
+            data, encrypted_field_count = self._simulate_partially_encrypt_fields(data)
+            if encrypted_field_count > 0:
+                encoding_options.append(EncodedPayloadOptions.PARTIALLY_ENCRYPTED)
+
+        pre_compression_size = len(data)
+        compression_config = self.compression_config
+        compression_attempted = False
+        if (
+            compression_config is not None
+            and pre_compression_size >= compression_config.min_size_bytes
+        ):
+            compression_attempted = True
+            fresh_compressor = compressor_from_config(
+                compression_config.algorithm_config
+            )
+            data, compressed = self._compress_with(data, fresh_compressor)
+            if compressed:
+                encoding_options.append(EncodedPayloadOptions.COMPRESSED)
+
+        variance_margin = (
+            self._PARTIAL_COMPRESSED_VARIANCE_MARGIN
+            + self._PARTIAL_COMPRESSED_PER_FIELD_MARGIN * encrypted_field_count
+            if encrypted_field_count > 0 and compression_attempted
+            else 0
+        )
+        measured_size = len(data)
+        if full_encryption:
+            measured_size += self._ENCRYPTED_OVERHEAD
+            encoding_options.append(EncodedPayloadOptions.ENCRYPTED)
+
+        inline_bound = measured_size + variance_margin
+        if (
+            allow_offloading
+            and self.offloading_config is not None
+            and self.offloading_config.storage_config is not None
+            and context is not None
+            and (force_offload or inline_bound >= self.offloading_config.min_size_bytes)
+        ):
+            digest_prefix = "hmac-sha256:" if full_encryption else "sha256:"
+            placeholder_key = (
+                f"{self.blob_storage_key_prefix(context)}/{digest_prefix}{'0' * 64}"
+            )
+            offloaded_size = len(
+                OffloadedPayloadData(key=placeholder_key).model_dump_json().encode()
+            )
+            if full_encryption:
+                offloaded_size += self._ENCRYPTED_OVERHEAD
+            if (
+                force_offload
+                or measured_size - variance_margin
+                >= self.offloading_config.min_size_bytes
+            ):
+                encoding_options.append(EncodedPayloadOptions.OFFLOADED)
+                if full_encryption:
+                    encoding_options.append(EncodedPayloadOptions.ENCRYPTED)
+                return offloaded_size, encoding_options
+            return max(inline_bound, offloaded_size), encoding_options
+
+        return inline_bound, encoding_options
 
     def _decompress(self, data: bytes) -> bytes:
         compressed_payload = CompressedPayloadData.from_msgpack(data)

@@ -42,7 +42,7 @@ targets:
         sourceRevisionDigest: sha256:7db804c38a750297d553e764de6998e8ffb80e96a8f04bc97b94e11c21528dac
         sourceBlobDigest: sha256:c9ed98c9433161c3e867c481af698dd95e6151f5c6656e914abb405cf8db5b6d
         codeSamplesNamespace: mistral-openapi-python-code-samples
-        codeSamplesRevisionDigest: sha256:3dbab94473574bf877058bba2f29209fb57fa1a273e89b4c1c998b1d63a8719c
+        codeSamplesRevisionDigest: sha256:bce88aff05d433978722802e7ebfc4464a4209ec38a63522fc5b866f87a03689
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: 1.807.0
